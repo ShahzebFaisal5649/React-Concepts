@@ -162,10 +162,10 @@ export function SsrBasicsDemo() {
 
   return (
     <div className="demo-box">
-      <p>Simulate how clients download and render pages using Client Side vs Server Side rendering models:</p>
+      <p>An illustrated timeline of how browsers download and render pages using Client Side vs Server Side rendering models:</p>
       
       <button className="demo-btn" onClick={runSimulation} disabled={simRunning} style={{ marginBottom: "15px" }}>
-        {simRunning ? "Simulating..." : "Run Loading Speed Test"}
+        {simRunning ? "Simulating..." : "Play the loading timeline"}
       </button>
 
       <div className="flex-row" style={{ gap: "20px" }}>

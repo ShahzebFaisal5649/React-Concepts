@@ -11,17 +11,17 @@ export function PreloadDemo() {
     const url = "https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=300";
     
     // Check if link already exists
-    let existingLink = document.querySelector('link[data-demo="preload-demo"]');
+    let existingLink = document.querySelector('link[data-lesson="preload"]');
     if (!existingLink) {
       const link = document.createElement("link");
       link.rel = "preload";
       link.as = "image";
       link.href = url;
-      link.setAttribute("data-demo", "preload-demo");
+      link.setAttribute("data-lesson", "preload");
       document.head.appendChild(link);
       setPreloadActive(true);
     } else {
-      alert("Preload link was already injected!");
+      setPreloadActive(true);
     }
   };
 
@@ -40,8 +40,9 @@ export function PreloadDemo() {
 
       {preloadActive && (
         <div style={{ marginTop: "10px", backgroundColor: "var(--ok-bg)", border: "1px solid var(--ok-solid)", padding: "10px", borderRadius: "6px", fontSize: "12px" }}>
+          <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=300" alt="The preloaded picture, now in use" width="150" style={{ display: "block", borderRadius: 6, marginBottom: 8 }} />
           <strong>Preload injected!</strong> Open DevTools → Network tab → filter by "Img" and look for the unsplash.com request.
-          It loaded at <strong>high priority</strong> before you even rendered the image tag!
+          It loaded at <strong>high priority</strong> before the image below asked for it.
           <br />
           <code style={{ fontSize: "11px" }}>{"<link rel=\"preload\" as=\"image\" href=\"unsplash.com/...\"/>"}</code>
         </div>
@@ -80,7 +81,7 @@ export function PrefetchDemo() {
         const link = document.createElement("link");
         link.rel = "prefetch";
         link.href = url;
-        link.setAttribute("data-demo", "prefetch-demo");
+        link.setAttribute("data-lesson", "prefetch");
         document.head.appendChild(link);
 
         // Method 2: also manually fetch so we can confirm in the log + Network tab
@@ -104,12 +105,13 @@ export function PrefetchDemo() {
   return (
     <div className="demo-box">
       <p>
-        Open your Network tab. <strong>Gently hover your mouse</strong> over the zone below (simulating hovering sidebar topics). 
+        Open your Network tab. <strong>Gently hover your mouse</strong> over the zone below (standing in for hovering a link). 
         You will see <em>low-priority</em> prefetch network requests trigger in the log.
       </p>
       
       <div 
         onMouseEnter={handleHoverZoneEnter}
+        onClick={handleHoverZoneEnter}
         onMouseLeave={() => setHovered(false)}
         style={{ 
           border: `2px dashed ${hovered ? "var(--ok-solid)" : "var(--warn-solid)"}`, 
@@ -122,11 +124,11 @@ export function PrefetchDemo() {
         }}
       >
         <strong style={{ fontSize: "14px" }}>
-          {hovered ? "Hover detected! Prefetching sidebar topics in background..." : "Hover here to simulate sidebar topic prefetch"}
+          {hovered ? "Hover detected. Prefetching in the background." : "Hover or tap here to prefetch"}
         </strong>
         <br />
         <small style={{ color: "var(--text-muted)" }}>
-          In our real sidebar, hovering over topic links would prefetch their JSON data
+          An app can do this when the pointer reaches a link, so the next page opens sooner
         </small>
       </div>
 
@@ -144,7 +146,7 @@ export function PrefetchDemo() {
         }}>
           <strong>Prefetch Network Log:</strong>
           {prefetchLog.map((entry, i) => (
-            <div key={i} style={{ marginTop: "4px", color: entry.startsWith("") ? "var(--ok)" : "inherit" }}>{entry}</div>
+            <div key={i} style={{ marginTop: "4px", color: entry.startsWith("Prefetched") ? "var(--ok-solid)" : "inherit" }}>{entry}</div>
           ))}
         </div>
       )}
@@ -187,7 +189,7 @@ export function PreflightRequestDemo() {
     fetch("https://jsonplaceholder.typicode.com/posts/1", {
       method: "DELETE",
       headers: {
-        "X-Custom-Auth": "student-preflight-demo-value",
+        "X-Custom-Auth": "preflight-lesson",
         "Content-Type": "application/json"
       }
     })
@@ -231,7 +233,7 @@ export function PreloadPrefetchPreflightDiffDemo() {
   const [simRunning, setSimRunning] = useState(false);
   const [simStep, setSimStep] = useState(0);
   const [simLog, setSimLog] = useState([]);
-  const timerRef = useRef(null);
+  const timerRef = useRef([]);
 
   // Simulation timeline steps
   const SIM_STEPS = [
@@ -243,7 +245,7 @@ export function PreloadPrefetchPreflightDiffDemo() {
     { time: 2300, label: "User makes cross-origin request with custom header...", color: "var(--bad-solid)", type: "preflight" },
     { time: 2600, label: "Preflight: Browser sends OPTIONS check FIRST (blocks request!)", color: "var(--bad-solid)", type: "preflight" },
     { time: 3100, label: "✓ OPTIONS approved → actual request sent → response arrives", color: "var(--bad-solid)", type: "preflight" },
-    { time: 3500, label: "Simulation complete! Total delay from preflight: ~800ms extra", color: "var(--ok-solid)", type: "done" },
+    { time: 3500, label: "Timeline complete. The preflight added a whole extra round trip.", color: "var(--ok-solid)", type: "done" },
   ];
 
   const startSimulation = () => {
@@ -263,13 +265,13 @@ export function PreloadPrefetchPreflightDiffDemo() {
           setSimRunning(false);
         }
       }, step.time);
-      timerRef.current = t; // store last timer (simplified)
+      timerRef.current.push(t);
     });
   };
 
   const clearAllTimers = () => {
-    // Clear by resetting (simplified — in real apps, store all timer IDs in an array)
-    for (let i = 1; i < 9999; i++) clearTimeout(i);
+    timerRef.current.forEach(clearTimeout);
+    timerRef.current = [];
   };
 
   const resetSimulation = () => {
@@ -391,8 +393,8 @@ export function PreloadPrefetchPreflightDiffDemo() {
 
       {simStep >= SIM_STEPS.length && (
         <div style={{ marginTop: "10px", padding: "10px", backgroundColor: "var(--ok-bg)", borderRadius: "6px", fontSize: "12px" }}>
-          <strong>Key Takeaway:</strong> Preload starts at 0ms. Prefetch waits until idle (~800ms). 
-          Preflight adds ~600ms of blocking delay before your actual request is even sent!
+          <strong>Key Takeaway:</strong> Preload starts at 0ms. Prefetch waits until idle (800ms here). 
+          The preflight is an extra round trip before your request is even sent. Times on this timeline are illustrative.
         </div>
       )}
     </div>

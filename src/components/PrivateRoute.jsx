@@ -1,17 +1,13 @@
-import React from "react";
-import { Navigate, Outlet } from "react-router-dom";
+import { useContext } from "react";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
+import { UserContext } from "../context/UserContext";
 
-// This component acts as a shield for private pages that only logged-in users should see.
-// In App.jsx, we wrap private routes inside this component.
-export function PrivateRoute({ isLoggedIn }) {
-  // If the user is logged in, we render the 'Outlet' component.
-  // The <Outlet /> is a placeholder that tells React Router to render the child route component here.
-  // If they are NOT logged in, we use <Navigate /> to redirect them back to the login page.
-  
-  if (isLoggedIn) {
-    return <Outlet />;
-  } else {
-    return <Navigate to="/login" replace />;
-  }
+// A guard for pages that need an account. While the session is still being checked it shows a
+// placeholder: redirecting too early would sign people out on every reload.
+export function PrivateRoute() {
+  const { user, loading } = useContext(UserContext);
+  const location = useLocation();
+  if (loading) return <div className="page skeleton" aria-busy="true"><span /><span /><span /></div>;
+  return user ? <Outlet /> : <Navigate to="/login" replace state={{ from: location.pathname }} />;
 }
 export default PrivateRoute;

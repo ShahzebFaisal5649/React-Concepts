@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { setCookie, getCookie, deleteCookie } from "../../utils/cookies";
+import { toast } from "../../store/toast";
 
 // ==========================================
 // 1. LocalStorage Demo
@@ -10,16 +11,16 @@ export function LocalStorageDemo() {
 
   useEffect(() => {
     // Load from storage on mount
-    const saved = localStorage.getItem("demo_local_text");
+    const saved = localStorage.getItem("lesson_local_text");
     if (saved) {
       setSavedText(saved);
     }
   }, []);
 
   const handleSave = () => {
-    localStorage.setItem("demo_local_text", inputText);
+    localStorage.setItem("lesson_local_text", inputText);
     setSavedText(inputText);
-    alert("Saved to localStorage!");
+    toast("Saved to localStorage.", "ok");
   };
 
   return (
@@ -54,16 +55,16 @@ export function SessionStorageDemo() {
 
   useEffect(() => {
     // Load from storage on mount
-    const saved = sessionStorage.getItem("demo_session_text");
+    const saved = sessionStorage.getItem("lesson_session_text");
     if (saved) {
       setSavedText(saved);
     }
   }, []);
 
   const handleSave = () => {
-    sessionStorage.setItem("demo_session_text", inputText);
+    sessionStorage.setItem("lesson_session_text", inputText);
     setSavedText(inputText);
-    alert("Saved to sessionStorage!");
+    toast("Saved to sessionStorage.", "ok");
   };
 
   return (
@@ -97,7 +98,7 @@ export function CookieStorageDemo() {
   const [cookieValue, setCookieValue] = useState("");
 
   const refreshCookieValue = () => {
-    const saved = getCookie("demo_cookie_val");
+    const saved = getCookie("lesson_cookie");
     setCookieValue(saved || "");
   };
 
@@ -107,13 +108,13 @@ export function CookieStorageDemo() {
 
   const handleSaveCookie = () => {
     // Set cookie to expire in 1 day
-    setCookie("demo_cookie_val", inputValue, 1);
+    setCookie("lesson_cookie", inputValue, 1);
     refreshCookieValue();
-    alert("Cookie set!");
+    toast("Cookie set for one day.", "ok");
   };
 
   const handleClearCookie = () => {
-    deleteCookie("demo_cookie_val");
+    deleteCookie("lesson_cookie");
     refreshCookieValue();
   };
 
@@ -135,7 +136,7 @@ export function CookieStorageDemo() {
         <button className="demo-btn" style={{ backgroundColor: "var(--bad-solid)" }} onClick={handleClearCookie}>Delete</button>
       </div>
       <div style={{ marginTop: "12px", fontSize: "13px" }}>
-        Parsed Cookie Value (demo_cookie_val): <strong style={{ color: "var(--info-solid)" }}>"{cookieValue || "empty"}"</strong>
+        Parsed Cookie Value (lesson_cookie): <strong style={{ color: "var(--info-solid)" }}>"{cookieValue || "empty"}"</strong>
       </div>
     </div>
   );

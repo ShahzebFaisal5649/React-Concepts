@@ -146,7 +146,7 @@ export function TypesOfHooksDemo() {
           </tr>
           <tr style={{ borderBottom: "1px solid var(--border-color)" }}>
             <td style={{ padding: "8px" }}><strong>useContext</strong></td>
-            <td style={{ padding: "8px" }}>Provides global styling theme and mock logged-in user details</td>
+            <td style={{ padding: "8px" }}>Provides global styling theme and the signed-in account</td>
             <td style={{ padding: "8px" }}><code>src/context/ThemeContext.jsx</code>, <code>src/context/UserContext.jsx</code></td>
           </tr>
         </tbody>
@@ -456,7 +456,7 @@ export function UseRefDemo() {
         no state change needed, no re-render triggered!
       </p>
       <div className="flex-row">
-        <label htmlFor="focus-demo-input" style={{ display: "none" }}>Focus demo field</label>
+        <label htmlFor="focus-demo-input" style={{ display: "none" }}>Focus field</label>
         <input 
           id="focus-demo-input"
           name="focus-demo-input"

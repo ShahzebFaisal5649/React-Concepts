@@ -46,92 +46,43 @@ export function LazySuspenseDemo() {
 // 2. Code Splitting Demo
 // ==========================================
 export function CodeSplittingDemo() {
-  const [activeChunk, setActiveChunk] = useState("app");
+  const [chunks, setChunks] = useState(null);
+  // The browser's own record of the script files this site has downloaded.
+  const read = () => setChunks(performance.getEntriesByType("resource")
+    .filter((r) => new URL(r.name).origin === location.origin && /\.(js|jsx)($|\?)/.test(r.name))
+    .map((r) => ({ name: r.name.split("?")[0].split("/").pop(), kb: r.decodedBodySize / 1024 })));
 
   return (
     <div className="demo-box">
-      <p>Modern bundlers divide codebases into smaller files loaded when accessing paths. Select a route to see requested chunks:</p>
-      
-      <div className="flex-row" style={{ gap: "10px", marginBottom: "15px" }}>
-        <button className="demo-btn" style={{ backgroundColor: activeChunk === "app" ? "var(--primary-color)" : "" }} onClick={() => setActiveChunk("app")}>Path: / (Home)</button>
-        <button className="demo-btn" style={{ backgroundColor: activeChunk === "notes" ? "var(--primary-color)" : "" }} onClick={() => setActiveChunk("notes")}>Path: /notes (Notes)</button>
-        <button className="demo-btn" style={{ backgroundColor: activeChunk === "next" ? "var(--primary-color)" : "" }} onClick={() => setActiveChunk("next")}>Path: /nextjs (Next.js)</button>
-      </div>
-
-      <div style={{ display: "flex", gap: "15px", alignItems: "center" }}>
-        {/* Visual code chunks container */}
-        <div style={{ flex: 1 }}>
-          <strong>Assets Directory:</strong>
-          <div style={{ border: "1px solid var(--border-color)", padding: "10px", borderRadius: "6px", backgroundColor: "var(--tint)", fontFamily: "monospace", fontSize: "11.5px", display: "flex", flexDirection: "column", gap: "5px" }}>
-            <div style={{ padding: "4px", backgroundColor: "#e0e0e0", color: "#333", borderRadius: "3px" }}>main.js (120KB)</div>
-            <div style={{ padding: "4px", backgroundColor: activeChunk === "notes" ? "var(--primary-color)" : "#e0e0e0", color: activeChunk === "notes" ? "#fff" : "#333", borderRadius: "3px", transition: "all 0.3s" }}>notes-chunk.js (25KB)</div>
-            <div style={{ padding: "4px", backgroundColor: activeChunk === "next" ? "var(--primary-color)" : "#e0e0e0", color: activeChunk === "next" ? "#fff" : "#333", borderRadius: "3px", transition: "all 0.3s" }}>nextjs-chunk.js (45KB)</div>
-          </div>
-        </div>
-
-        {/* Network Monitor */}
-        <div style={{ flex: 1, padding: "10px", backgroundColor: "var(--tint)", borderRadius: "6px" }}>
-          <h5>Network Stream Requests:</h5>
-          <div style={{ fontFamily: "monospace", fontSize: "11px" }}>
-            <div>GET /index.html (200 OK)</div>
-            <div>GET /assets/main.js (200 OK)</div>
-            {activeChunk === "notes" && <div style={{ color: "var(--accent-color)" }}>GET /assets/notes-chunk.js (200 OK) [lazy load]</div>}
-            {activeChunk === "next" && <div style={{ color: "var(--accent-color)" }}>GET /assets/nextjs-chunk.js (200 OK) [lazy load]</div>}
-          </div>
-        </div>
-      </div>
+      <p>Each page of this site is a separate chunk, downloaded the first time you visit it. List what has arrived, then open the quiz or the render lab, come back and list again.</p>
+      <div className="flex-row"><button className="demo-btn" onClick={read}>List loaded scripts</button></div>
+      {chunks && (
+        <ul className="chunk-list">
+          {chunks.map((c, i) => <li key={c.name + i}><code>{c.name}</code><span>{c.kb ? `${c.kb.toFixed(1)} KB` : "from cache"}</span></li>)}
+        </ul>
+      )}
     </div>
   );
 }
 
-// ==========================================
-// 3. Vite vs CRA Demo
-// ==========================================
 export function ViteVsCraDemo() {
+  const rows = [
+    ["Dev server start", "Serves source modules on demand", "Bundles the whole app first"],
+    ["Hot updates", "Replaces the edited module", "Rebuilds the affected bundle"],
+    ["Production build", "Rollup or Rolldown", "webpack"],
+    ["Status", "Actively developed", "Deprecated in 2025"],
+  ];
   return (
     <div className="demo-box">
-      <p>Performance comparison benchmarks between modern Vite and legacy Create React App (CRA):</p>
-      
-      <div style={{ display: "flex", flexDirection: "column", gap: "10px", fontSize: "13px" }}>
-        
-        {/* Startup Speed */}
-        <div>
-          <strong>Server Startup Speed (seconds):</strong>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "4px" }}>
-            <span style={{ width: "80px" }}>Vite:</span>
-            <div style={{ flex: 1, height: "15px", backgroundColor: "var(--ok-solid)", width: "15%", borderRadius: "3px" }}></div>
-            <span>0.3s </span>
-          </div>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "4px" }}>
-            <span style={{ width: "80px" }}>CRA:</span>
-            <div style={{ flex: 1, height: "15px", backgroundColor: "var(--warn-solid)", width: "80%", borderRadius: "3px" }}></div>
-            <span>8.5s </span>
-          </div>
-        </div>
-
-        {/* Hot Module Reload speed */}
-        <div style={{ marginTop: "10px" }}>
-          <strong>Hot Module Replacement (HMR) Time (ms):</strong>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "4px" }}>
-            <span style={{ width: "80px" }}>Vite:</span>
-            <div style={{ flex: 1, height: "15px", backgroundColor: "var(--ok-solid)", width: "5%", borderRadius: "3px" }}></div>
-            <span>15ms</span>
-          </div>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "4px" }}>
-            <span style={{ width: "80px" }}>CRA:</span>
-            <div style={{ flex: 1, height: "15px", backgroundColor: "var(--warn-solid)", width: "65%", borderRadius: "3px" }}></div>
-            <span>1200ms</span>
-          </div>
-        </div>
-
-      </div>
+      <p>How Vite differs from Create React App:</p>
+      <table className="demo-table">
+        <thead><tr><th>Area</th><th>Vite</th><th>Create React App</th></tr></thead>
+        <tbody>{rows.map(([area, vite, cra]) => <tr key={area}><th scope="row">{area}</th><td>{vite}</td><td>{cra}</td></tr>)}</tbody>
+      </table>
     </div>
   );
 }
 
-// ==========================================
-// 4. Environment Variables Demo
-// ==========================================
 export function EnvVariablesDemo() {
   const envMode = import.meta.env.MODE;
   const devStatus = import.meta.env.DEV;

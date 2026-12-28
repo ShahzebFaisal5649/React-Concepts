@@ -147,8 +147,8 @@ export function SsrSsgDataFetchingDemo() {
 
     const delay = mode === "ssg" ? 0 : 1200; // SSG is instant because cached, SSR requires request generation time
     setTimeout(() => {
-      setDataAge(mode === "ssg" ? "Build time (10 hours ago)" : "Fresh: request time (just now!)");
-      setLoadTime(mode === "ssg" ? "0ms (Cached CDN hit)" : "1200ms (Generated dynamically)");
+      setDataAge(mode === "ssg" ? "Build time (when the site was deployed)" : "Fresh: request time (just now!)");
+      setLoadTime(mode === "ssg" ? "Immediate (already built, served from cache)" : "After the server builds it (slowed here to 1.2s)");
       setFetching(false);
     }, delay);
   };
@@ -280,7 +280,7 @@ export function ImageOptimizationDemo() {
 
         {/* Image Performance Metadata */}
         <div style={{ flex: 1, fontSize: "13px" }}>
-          <div><strong>File Download Weight:</strong> {optimize ? "18 KB (Optimized WebP)" : "2.4 MB (Raw original PNG)"}</div>
+          <div><strong>File weight:</strong> {optimize ? "Small (resized, modern format)" : "Large (full-size original)"}</div>
           <div style={{ marginTop: "4px" }}><strong>Dimensions rendering:</strong> {optimize ? "Custom scaled to fit container" : "Original full-size dimensions loaded"}</div>
           <div style={{ marginTop: "4px" }}><strong>Lazy loading status:</strong> {optimize ? "Yes (Deferred until scrolling)" : "No (Fetched immediately)"}</div>
         </div>
@@ -306,7 +306,7 @@ export function VercelDeploymentDemo() {
       "Vercel: Running build build-script: 'next build'...",
       "✓ Vercel: Serverless API routes compiled successfully.",
       "✓ Vercel: Static pages built and cached onto CDN edges.",
-      "Vercel: Deployment published! Live URL: https://react-concepts.vercel.app "
+      "Vercel: Deployment published! Live URL: https://your-project.vercel.app"
     ];
 
     buildSteps.forEach((step, index) => {
@@ -321,7 +321,7 @@ export function VercelDeploymentDemo() {
 
   return (
     <div className="demo-box">
-      <p>Simulate deploying the Next.js application onto Vercel cloud servers:</p>
+      <p>An illustration of the steps Vercel runs after a push. Nothing is deployed when you press the button.</p>
       
       <button className="demo-btn" onClick={startDeploy} disabled={deploying}>
         {deploying ? "Deploying..." : "Push to Deploy on Vercel"}

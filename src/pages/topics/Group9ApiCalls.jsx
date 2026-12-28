@@ -369,15 +369,15 @@ export function FetchErrorCodesDemo() {
         description = "GET /posts/99999 (404 Not Found)";
         break;
       case "404-custom":
-        url = "https://httpstat.us/404"; // guaranteed 404
-        description = "GET httpstat.us/404 (guaranteed 404)";
+        url = `${import.meta.env.BASE_URL}api/status/404`; // guaranteed 404
+        description = "GET /api/status/404 (this site, always 404)";
         break;
       case "500":
-        url = "https://httpstat.us/500"; // guaranteed 500
-        description = "GET httpstat.us/500 (guaranteed 500)";
+        url = `${import.meta.env.BASE_URL}api/status/500`; // guaranteed 500
+        description = "GET /api/status/500 (this site, always 500)";
         break;
       case "network-error":
-        url = "https://this-domain-does-not-exist-xyz.com/data";
+        url = "https://no-such-host.invalid/data";
         description = "GET non-existent domain (network error)";
         break;
       default:

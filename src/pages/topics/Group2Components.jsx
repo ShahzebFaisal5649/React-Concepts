@@ -6,14 +6,16 @@ import styled from "styled-components";
 // ==========================================
 // Helper Child Component:
 function SimpleAlertButton({ alertText, buttonLabel }) {
-  const triggerAlert = () => {
-    alert(`Child Component says: ${alertText}`);
-  };
+  const [said, setSaid] = useState("");
+  const triggerAlert = () => setSaid(`Child component says: ${alertText}`);
 
   return (
-    <button className="demo-btn" onClick={triggerAlert}>
-      {buttonLabel}
-    </button>
+    <div>
+      <button className="demo-btn" onClick={triggerAlert}>
+        {buttonLabel}
+      </button>
+      <p role="status">{said}</p>
+    </div>
   );
 }
 

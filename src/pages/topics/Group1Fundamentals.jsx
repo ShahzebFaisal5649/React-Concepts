@@ -49,7 +49,7 @@ export function SpaDemo() {
     <div className="demo-box">
       <p>A Single Page Application doesn't reload the HTML document when clicking links.</p>
       <div className="network-log-sim">
-        <div className="sim-header">Network Requests (Mock Monitor)</div>
+        <div className="sim-header">What the Network tab shows</div>
         <div className="sim-body">
           <p className="success-log">✓ Initial Load: index.html downloaded (1 request)</p>
           <p className="success-log">✓ Initial Load: main.jsx + assets downloaded</p>

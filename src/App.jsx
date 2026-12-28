@@ -1,152 +1,119 @@
-import { useState, useMemo, useCallback, useContext, useEffect } from "react";
+import { useState, useMemo, useCallback, useContext, useEffect, lazy, Suspense } from "react";
 import { Routes, Route, Navigate, Outlet, useLocation } from "react-router-dom";
 import { topics } from "./data/topics";
 import { useLocalStorage } from "./hooks/useLocalStorage";
 import { ThemeContext } from "./context/ThemeContext";
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
-import TopicPage from './components/TopicPage';
-import LoginPage from "./pages/LoginPage";
-import NotesPage from "./pages/NotesPage";
+import CommandPalette from "./components/CommandPalette";
+import Toasts from "./components/Toasts";
 import PrivateRoute from "./components/PrivateRoute";
-import HomePage from "./pages/HomePage";
-import QuizPage from "./pages/QuizPage";
 
-// ============================================================================
-// MAIN LAYOUT COMPONENT
-// ============================================================================
-// It defines the persistent frame (Header & Sidebar) and mounts child routes in the Outlet.
-function DashboardLayout({ filteredTopics, onTopicSelect, isLoggedIn, onLoginToggle, setSearchQuery }) {
+// Code splitting: each page is downloaded the first time it is visited.
+const HomePage = lazy(() => import("./pages/HomePage"));
+const TopicPage = lazy(() => import("./components/TopicPage"));
+const PracticePage = lazy(() => import("./pages/PracticePage"));
+const ExercisePage = lazy(() => import("./pages/ExercisePage"));
+const LabPage = lazy(() => import("./pages/LabPage"));
+const QuizPage = lazy(() => import("./pages/QuizPage"));
+const ProgressPage = lazy(() => import("./pages/ProgressPage"));
+const LibraryPage = lazy(() => import("./pages/LibraryPage"));
+const AuthPage = lazy(() => import("./pages/AuthPage"));
+const SettingsPage = lazy(() => import("./pages/SettingsPage"));
+
+const TITLES = { practice: "Practice", lab: "Render lab", quiz: "Quiz", progress: "Progress", library: "Notes", login: "Sign in", signup: "Create account", settings: "Account" };
+
+// The persistent frame: header, the topic sidebar on topic pages, and the Outlet for the page.
+function Layout({ filteredTopics, onTopicSelect, setSearchQuery }) {
   const { theme } = useContext(ThemeContext);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [palette, setPalette] = useState(false);
   const { pathname } = useLocation();
   const toggleMenu = useCallback(() => setMenuOpen((open) => !open), []);
+  const openPalette = useCallback(() => setPalette(true), []);
+  const closePalette = useCallback(() => setPalette(false), []);
+  const [, section, id] = pathname.split("/");
+  const withSidebar = section === "topic";
 
   // A new page starts at the top, with the mobile topic list closed.
-  useEffect(() => { setMenuOpen(false); window.scrollTo(0, 0); }, [pathname]);
+  useEffect(() => {
+    setMenuOpen(false);
+    window.scrollTo(0, 0);
+    const name = section === "topic" ? topics.find((t) => t.id === id)?.title : TITLES[section];
+    document.title = name ? `${name} | React Concepts` : "React Concepts: learn React by watching it work";
+  }, [pathname, section, id]);
+
+  useEffect(() => {
+    const onKey = (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setPalette((p) => !p); }
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   return (
-    // Apply global dark or light theme class based on ThemeContext
-    <div className={`app-container ${theme}-theme ${menuOpen ? "menu-open" : ""}`}>
-      {/* Persistent Header */}
-      <Header 
-        onSearchChange={setSearchQuery} 
-        isLoggedIn={isLoggedIn} 
-        onLoginToggle={onLoginToggle} 
-        onMenuToggle={toggleMenu}
-      />
+    <div className={`app-container ${theme}-theme ${menuOpen ? "menu-open" : ""} ${withSidebar ? "with-sidebar" : ""}`}>
+      <a className="skip" href="#content" onClick={(e) => { e.preventDefault(); document.getElementById("content").focus(); }}>Skip to content</a>
+      <Header onSearchChange={setSearchQuery} onMenuToggle={toggleMenu} onPalette={openPalette} withSidebar={withSidebar} />
 
       <div className="app-body">
-        {/* Persistent Sidebar (memoized, won't re-render on page switches) */}
-        <Sidebar 
-          topics={filteredTopics} 
-          onTopicSelect={onTopicSelect} 
-        />
+        {/* Memoised: it does not re-render when you switch topics. */}
+        {withSidebar && <Sidebar topics={filteredTopics} onTopicSelect={onTopicSelect} />}
+        {menuOpen && <button className="scrim" aria-label="Close topic list" onClick={toggleMenu} />}
 
-        {/* Dynamic content viewport */}
-        <main className="main-content">
-          <div className="content-container">
-            {/* Swapped sub-pages render here */}
-            <Outlet />
+        <main className="main-content" id="content" tabIndex={-1}>
+          <div className="route" key={pathname}>
+            <Suspense fallback={<div className="page skeleton" aria-busy="true"><span /><span /><span /></div>}>
+              <Outlet />
+            </Suspense>
           </div>
         </main>
       </div>
+
+      <CommandPalette open={palette} onClose={closePalette} />
+      <Toasts />
     </div>
   );
 }
 
-// ============================================================================
-// APP ENTRY POINT COMPONENT
-// ============================================================================
 export function App() {
-  // navigate removed (useNavigate kept in import only if used elsewhere, otherwise remove it too)
-
-
-  // 1. Persistent User authentication state (saved in localStorage)
-  const [isLoggedIn, setIsLoggedIn] = useState(() => {
-    return localStorage.getItem("student_logged_in") === "true";
-  });
-
-  // useCallback ensures handleLoginToggle is the same function reference between renders,
-  // so Header (wrapped in React.memo) won't re-render just because App re-rendered.
-  const handleLoginToggle = useCallback(() => {
-    const nextLoginState = !isLoggedIn;
-    setIsLoggedIn(nextLoginState);
-    localStorage.setItem("student_logged_in", String(nextLoginState));
-  }, [isLoggedIn]);
-
-  // 2. Persistent last visited topic (loads from our custom useLocalStorage hook)
-  // Defaults to "reconciliation" if no previous page was visited
+  // Last visited topic, kept by our own useLocalStorage hook.
   const [lastVisitedTopic, setLastVisitedTopic] = useLocalStorage("last_topic_id", "reconciliation");
 
-  // 3. Search query state (propagated from Header and used to filter Sidebar)
-  // Starts from the saved value so the list matches what the search box shows after a refresh.
+  // Search query from the header, used to filter the sidebar. Starts from the saved value.
   const [searchQuery, setSearchQuery] = useState(() => sessionStorage.getItem("search_query") || "");
 
-  // 4. Memoized topic selection click callback (child-parent interaction)
-  // Wrapping this in useCallback ensures the Sidebar (wrapped in React.memo)
-  // does not re-render every time the URL path changes!
-  const handleTopicSelect = useCallback((topicId) => {
-    // If it's a real topic ID, update our last-read storage tracker
-    if (topicId !== "notes" && topicId !== "login") {
-      setLastVisitedTopic(topicId);
-    }
-  }, [setLastVisitedTopic]);
+  // useCallback keeps this stable so the memoised Sidebar does not re-render on every page change.
+  const handleTopicSelect = useCallback((topicId) => setLastVisitedTopic(topicId), [setLastVisitedTopic]);
 
-  // 5. useMemo to optimize sidebar filtering
-  // This loop only executes when searchQuery or the static topics array changes,
-  // preventing calculation runs on theme switches or page clicks.
+  // useMemo: filtering runs only when the query changes, not on theme switches or clicks.
   const filteredTopics = useMemo(() => {
     console.log("useMemo: Filtering topics list based on query: ", searchQuery);
-    
-    return topics.filter((topic) => {
-      const titleMatch = topic.title.toLowerCase().includes(searchQuery.toLowerCase());
-      const summaryMatch = topic.summary.toLowerCase().includes(searchQuery.toLowerCase());
-      const groupMatch = topic.group.toLowerCase().includes(searchQuery.toLowerCase());
-      return titleMatch || summaryMatch || groupMatch;
-    });
+    const q = searchQuery.toLowerCase();
+    return topics.filter((t) => [t.title, t.summary, t.group].some((text) => text.toLowerCase().includes(q)));
   }, [searchQuery]);
 
   return (
     <Routes>
-      {/* We nest all paths inside our DashboardLayout */}
-      <Route 
-        path="/" 
-        element={
-          <DashboardLayout 
-            filteredTopics={filteredTopics}
-            onTopicSelect={handleTopicSelect}
-            isLoggedIn={isLoggedIn}
-            onLoginToggle={handleLoginToggle}
-            searchQuery={searchQuery}
-            setSearchQuery={setSearchQuery}
-          />
-        }
-      >
-        {/* Home: overview, render lab and a link back to the last topic */}
+      <Route path="/" element={<Layout filteredTopics={filteredTopics} onTopicSelect={handleTopicSelect} setSearchQuery={setSearchQuery} />}>
         <Route index element={<HomePage lastTopicId={lastVisitedTopic} />} />
-        <Route path="quiz" element={<QuizPage />} />
-        
-        {/* Public dynamic topic route */}
         <Route path="topic/:id" element={<TopicPage />} />
+        <Route path="practice" element={<PracticePage />} />
+        <Route path="practice/:id" element={<ExercisePage />} />
+        <Route path="lab" element={<LabPage />} />
+        <Route path="quiz" element={<QuizPage />} />
+        <Route path="progress" element={<ProgressPage />} />
+        <Route path="library" element={<LibraryPage />} />
+        <Route path="notes" element={<Navigate to="/library" replace />} />
+        <Route path="login" element={<AuthPage mode="signin" />} />
+        <Route path="signup" element={<AuthPage mode="signup" />} />
 
-        {/* Public login page */}
-        <Route 
-          path="login" 
-          element={
-            <LoginPage 
-              isLoggedIn={isLoggedIn} 
-              onLoginToggle={handleLoginToggle} 
-            />
-          } 
-        />
-
-        {/* Protected private route block */}
-        <Route element={<PrivateRoute isLoggedIn={isLoggedIn} />}>
-          <Route path="notes" element={<NotesPage />} />
+        {/* Private route: needs an account */}
+        <Route element={<PrivateRoute />}>
+          <Route path="settings" element={<SettingsPage />} />
         </Route>
-        
-        {/* Fallback route for unknown paths redirects to index */}
+
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

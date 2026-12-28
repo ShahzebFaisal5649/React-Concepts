@@ -17,7 +17,7 @@ export function ReactRouterDemo() {
         <span className="dot" style={{ color: "#ffca28" }}>●</span>
         <span className="dot" style={{ color: "var(--ok-solid)" }}>●</span>
         <div className="mock-address-input" style={{ flex: 1, backgroundColor: "var(--main-bg)", padding: "4px 8px", borderRadius: "4px", border: "1px solid var(--border-color)" }}>
-          http://localhost:5173/mock-site/<strong>{mockRoute.toLowerCase()}</strong>
+          https://example.com/<strong>{mockRoute.toLowerCase()}</strong>
         </div>
       </div>
 
@@ -55,16 +55,16 @@ export function RoutesPublicPrivateDemo() {
         </Link>
         
         {/* Link to protected notes */}
-        <Link to="/notes" className="demo-btn" style={{ textDecoration: "none", textAlign: "center", backgroundColor: "var(--accent-color)" }}>
-          Visit Protected Route (My Notes)
+        <Link to="/settings" className="demo-btn" style={{ textDecoration: "none", textAlign: "center", backgroundColor: "var(--accent-color)" }}>
+          Visit Protected Route (Account)
         </Link>
       </div>
 
       <p className="demo-instruction">
-        <strong>Security Check:</strong> Click the <strong>Fake Login/Logout</strong> button in the top header. 
+        <strong>Security Check:</strong> The account page is a private route. 
         When logged out, try clicking the <strong>Visit Protected Route</strong> button above. 
-        The app intercepts your navigation and forces you onto the <code>/login</code> page. 
-        If you log in, accessing `/notes` loads the study notebook successfully!
+        The guard redirects you to <code>/login</code>. 
+        Once you are signed in, <code>/settings</code> loads.
       </p>
     </div>
   );

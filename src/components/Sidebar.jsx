@@ -1,7 +1,8 @@
 import React, { useContext } from "react";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import styled from "styled-components";
 import { UserContext } from "../context/UserContext";
+import { useLearner } from "../store/learner";
 
 // ============================================================================
 // STYLED COMPONENTS - Using styled-components library for the Sidebar
@@ -13,10 +14,10 @@ const SidebarContainer = styled.aside`
   border-right: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
-  height: calc(100vh - 70px);
+  height: calc(100dvh - 64px);
   position: fixed;
   left: 0;
-  top: 70px;
+  top: 64px;
   overflow-y: auto;
   z-index: 100;
 `;
@@ -109,6 +110,8 @@ const UserProfileBox = styled.div`
 // React.memo ensures TopicItem only re-renders if its props actually change —
 // meaning only the old-active and new-active items update (at most 2 items).
 const TopicItem = React.memo(function TopicItem({ topic, onClick }) {
+  // Each item selects only its own flag, so marking one topic re-renders one item.
+  const learned = useLearner((s) => !!s.data.learned[topic.id]);
   return (
     <StyledTopicItem>
       <SidebarLink
@@ -116,6 +119,7 @@ const TopicItem = React.memo(function TopicItem({ topic, onClick }) {
         onClick={() => onClick(topic.id)}
       >
         {topic.title}
+        {learned && <span className="tick" aria-label="learned" />}
       </SidebarLink>
     </StyledTopicItem>
   );
@@ -153,7 +157,7 @@ export const Sidebar = React.memo(function Sidebar({ topics, onTopicSelect }) {
         {topics.length === 0 && <p style={{ color: "var(--text-muted)" }}>No topics match your search.</p>}
         {Object.keys(groupedTopics).map((groupName) => (
           <GroupSection key={groupName}>
-            <GroupHeader>{groupName}</GroupHeader>
+            <GroupHeader>{groupName.replace("Group", "Part").replace(" —", ".")}</GroupHeader>
             <SidebarList>
               {groupedTopics[groupName].map((topic) => {
                 return (
@@ -168,32 +172,20 @@ export const Sidebar = React.memo(function Sidebar({ topics, onTopicSelect }) {
           </GroupSection>
         ))}
 
-        {/* Private Notes page link */}
-        <GroupSection style={{ marginTop: "20px" }}>
-          <GroupHeader>My Work</GroupHeader>
-          <SidebarList>
-            <StyledTopicItem>
-              <SidebarLink to="/notes" onClick={() => onTopicSelect("notes")}>
-                My Notes (Private)
-              </SidebarLink>
-            </StyledTopicItem>
-          </SidebarList>
-        </GroupSection>
       </SidebarScrollArea>
 
-      {/* User profile in footer — reads from UserContext with no prop drilling */}
+      {/* Account box, read from UserContext with no prop drilling */}
       <SidebarFooter>
         {user ? (
           <UserProfileBox>
-            <div className="profile-title">Sample user from jsonplaceholder</div>
-            <div>{user.name}</div>
+            <div className="profile-title">Saving to your account</div>
             <div className="profile-email">{user.email}</div>
-            <div className="profile-email">{user.company.name}</div>
           </UserProfileBox>
         ) : (
-          <div style={{ color: "var(--text-muted)", fontSize: "11px" }}>
-            Loading user profile...
-          </div>
+          <UserProfileBox>
+            <div className="profile-title">Saved on this device</div>
+            <Link to="/signup">Create an account to keep it</Link>
+          </UserProfileBox>
         )}
       </SidebarFooter>
     </SidebarContainer>

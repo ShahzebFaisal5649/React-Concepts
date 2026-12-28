@@ -30,8 +30,8 @@ function ParentComponent() {
     </div>
   );
 }`,
-    howThisAppUsesIt: "Our app uses reconciliation every time you click a sidebar topic. The URL changes (which triggers a re-render of the content area), but the Header and Sidebar components stay mounted. React diffing compares the Virtual DOM trees and determines that only the <Outlet /> content slot changed, so only that part of the real DOM is updated. The demo below shows an isolated counter that updates without touching the sidebar.",
-    outcomeToCheck: "Click the 'Increment Content Counter' button in the demo below. The counter updates. Now look at the left sidebar — it never flickers or reloads. This is reconciliation working: React only patches the single element that changed in the real DOM."
+    howThisAppUsesIt: "Our app uses reconciliation every time you click a sidebar topic. The URL changes (which triggers a re-render of the content area), but the Header and Sidebar components stay mounted. React diffing compares the Virtual DOM trees and determines that only the <Outlet /> content slot changed, so only that part of the real DOM is updated. The example below shows an isolated counter that updates without touching the sidebar.",
+    outcomeToCheck: "Click the 'Increment Content Counter' button in the example below. The counter updates. Now look at the left sidebar — it never flickers or reloads. This is reconciliation working: React only patches the single element that changed in the real DOM."
   },
   {
     id: "virtual-vs-real-dom",
@@ -192,8 +192,8 @@ const DangerButton = styled.button\`
 function Confirm() {
   return <DangerButton>Delete Account</DangerButton>;
 }`,
-    howThisAppUsesIt: "We installed the `styled-components` library and used it in the live demo below to create a `CustomStyledButton`. The button gets its styles through a tagged template literal attached directly to the component, generating a unique hashed class name automatically.",
-    outcomeToCheck: "Right-click the 'Styled Component Button' in the demo below and click 'Inspect'. Look at its class attribute. You will see auto-generated hashed class names like `sc-bczRLJ bGugvY` instead of a hand-written class name."
+    howThisAppUsesIt: "We installed the `styled-components` library and used it in the live example below to create a `CustomStyledButton`. The button gets its styles through a tagged template literal attached directly to the component, generating a unique hashed class name automatically.",
+    outcomeToCheck: "Right-click the 'Styled Component Button' in the example below and click 'Inspect'. Look at its class attribute. You will see auto-generated hashed class names like `sc-bczRLJ bGugvY` instead of a hand-written class name."
   },
   {
     id: "jsx-vs-js-syntax",
@@ -208,7 +208,7 @@ const jsxBtn = <button className="btn">Hello</button>;
 // What runs in the browser (JS):
 const jsBtn = React.createElement('button', { className: 'btn' }, 'Hello');`,
     howThisAppUsesIt: "On this topic's page (src/pages/topics/Group2Components.jsx), we have rendered two buttons. One is created using standard JSX, and the other is created using raw `React.createElement()` function calls. Both behave identically.",
-    outcomeToCheck: "Look at the interactive demo below on this page. Click both buttons. Both of them update a counter successfully, proving JSX compiles down to raw JS createElement functions."
+    outcomeToCheck: "Look at the interactive example below on this page. Click both buttons. Both of them update a counter successfully, proving JSX compiles down to raw JS createElement functions."
   },
   {
     id: "jsx-vs-js-difference",
@@ -296,8 +296,8 @@ function Child(props) {
     </div>
   );
 }`,
-    howThisAppUsesIt: "Our app uses state in multiple places: `App.jsx` stores `selectedTopic` and the theme toggle; `Header.jsx` stores the sidebar search input filter; and we have live interactive states inside each demo page.",
-    outcomeToCheck: "Look at the lightbulb interactive demo on the Group 3 page. Click the switch. The color turns yellow when ON, proving that updating state immediately re-renders the component to show new data."
+    howThisAppUsesIt: "Our app uses state in several places: `App.jsx` holds the search query, `ThemeContext` holds the theme, `Header.jsx` holds the text in the filter box, and every lesson on this site keeps its own.",
+    outcomeToCheck: "Look at the lightbulb interactive example on the Group 3 page. Click the switch. The color turns yellow when ON, proving that updating state immediately re-renders the component to show new data."
   },
   {
     id: "what-is-props",
@@ -386,8 +386,8 @@ function SimpleCounter() {
     </div>
   );
 }`,
-    howThisAppUsesIt: "We use `useState` in App.jsx to track the active sidebar page, and in Header.jsx to track the text entered in the search filter box.",
-    outcomeToCheck: "Play with the live useState counter demo below. Click '+' and '-' to watch the numbers update instantly in real-time."
+    howThisAppUsesIt: "`Header.jsx` uses `useState` for the text in the topic filter box, and `App.jsx` uses it for the query that filters the sidebar.",
+    outcomeToCheck: "Play with the live useState counter example below. Click '+' and '-' to watch the numbers update instantly in real-time."
   },
   {
     id: "useeffect-hook",
@@ -413,8 +413,8 @@ useEffect(() => {
     window.removeEventListener('resize', onResize);
   };
 }, []);`,
-    howThisAppUsesIt: "We use `useEffect` to: 1. Fetch user data in `UserContext.jsx` on mount. 2. Register a global keydown event listener in `Header.jsx` so that pressing '/' focuses the search box, with a cleanup function to remove it on unmount. 3. The demo below shows three different useEffect patterns: updating a tab title, a timer with cleanup, and a window resize listener with cleanup.",
-    outcomeToCheck: "1. Look at your browser's tab title at the top when you click the tab buttons in Demo A — it updates live. 2. Click 'Start Timer' in Demo B, wait a few seconds, then click 'Stop Timer' — the cleanup runs and the timer stops. 3. Click 'Add Resize Listener' in Demo C then drag your browser window edge — the width updates live. Click 'Remove Listener' — it stops tracking."
+    howThisAppUsesIt: "We use `useEffect` to: 1. Ask who is signed in when `UserContext.jsx` mounts. 2. Register the '/' keyboard shortcut in `Header.jsx`, with a cleanup that removes it. 3. Start and stop the 3D views.",
+    outcomeToCheck: "1. Look at your browser's tab title at the top when you click the tab buttons in example A — it updates live. 2. Click 'Start Timer' in example B, wait a few seconds, then click 'Stop Timer' — the cleanup runs and the timer stops. 3. Click 'Add Resize Listener' in Example C then drag your browser window edge — the width updates live. Click 'Remove Listener' — it stops tracking."
   },
   {
     id: "useref-hook",
@@ -438,7 +438,7 @@ function InputFocus() {
     </div>
   );
 }`,
-    howThisAppUsesIt: "We use `useRef` to: 1. Automatically focus the header search box when you press the '/' key. 2. Keep track of the previously selected topic so we can display a 'Previously reading: [X]' label in the content panel.",
+    howThisAppUsesIt: "We use `useRef` to: 1. Focus the topic filter box when you press '/'. 2. Count header renders without causing more renders. 3. Remember the previous topic for the line at the bottom of the page.",
     outcomeToCheck: "1. Press the '/' key on your keyboard. The search bar at the top gets focused immediately. 2. Switch topics in the sidebar and look at the bottom of the content panel to see your previously visited page name."
   },
   {
@@ -455,8 +455,8 @@ function InputFocus() {
 const handleClick = useCallback(() => {
   doSomething(id);
 }, [id]); // Only recreate function if 'id' changes`,
-    howThisAppUsesIt: "Our `onTopicSelect` handler in App.jsx is wrapped in `useCallback`. This keeps its function reference stable so the Sidebar (wrapped in React.memo) won't re-render when unrelated state changes like the theme toggle. The demo below shows the direct comparison: toggle useCallback off and click 'Increment Parent' — the memoized child re-renders because the callback reference changed. Toggle it back on — the child stops re-rendering.",
-    outcomeToCheck: "In the demo below: 1. Make sure 'Enable useCallback' checkbox is CHECKED. Click 'Increment Parent Count' several times — the Memoized Child's render count stays frozen. 2. Now UNCHECK the checkbox and click 'Increment Parent Count' — the child's render count goes up every time because it receives a new function reference each render!"
+    howThisAppUsesIt: "Our `onTopicSelect` handler in App.jsx is wrapped in `useCallback`. This keeps its function reference stable so the Sidebar (wrapped in React.memo) won't re-render when unrelated state changes like the theme toggle. The example below shows the direct comparison: toggle useCallback off and click 'Increment Parent' — the memoized child re-renders because the callback reference changed. Toggle it back on — the child stops re-rendering.",
+    outcomeToCheck: "In the example below: 1. Make sure 'Enable useCallback' checkbox is CHECKED. Click 'Increment Parent Count' several times — the Memoized Child's render count stays frozen. 2. Now UNCHECK the checkbox and click 'Increment Parent Count' — the child's render count goes up every time because it receives a new function reference each render!"
   },
   {
     id: "usememo-hook",
@@ -492,8 +492,8 @@ function Profile() {
   const user = useContext(UserContext); // Retrieves { name: "Sophia" } directly!
   return <p>User: {user.name}</p>;
 }`,
-    howThisAppUsesIt: "We use two contexts in our app: 1. `ThemeContext` (manages theme 'light' vs 'dark' and sets cookies). 2. `UserContext` (fetches a mock user profile from jsonplaceholder on mount). The Header reads the theme and user name, and the Sidebar footer displays the user profile, all without prop drilling.",
-    outcomeToCheck: "Toggle the theme button in the header. The theme shifts immediately across the whole app. In the header and sidebar, you will see 'Logged in as: Leanne Graham', which is fetched from jsonplaceholder API and shared via context."
+    howThisAppUsesIt: "Two contexts: `ThemeContext` shares the light or dark theme and saves it in a cookie. `UserContext` shares the signed-in account. The header reads both, and the sidebar reads the account, with no props passed through.",
+    outcomeToCheck: "Toggle the theme button in the header: the whole app changes at once. Sign in, and your account appears in both the header and the sidebar."
   },
 
   // ==========================================
@@ -533,8 +533,8 @@ sessionStorage.setItem("draft_search", "useEffect");
 
 // Reading:
 const draft = sessionStorage.getItem("draft_search"); // "useEffect"`,
-    howThisAppUsesIt: "We save the search input query in `sessionStorage`. If you type in the search box to filter topics and then hit refresh, the search word remains in the input. But if you close the tab and open it again, the search box resets to empty.",
-    outcomeToCheck: "1. Type 'use' in the header search input. 2. Reload the page (F5). The search text 'use' is still there! 3. Copy the URL, close the tab, open a new tab, paste the URL. The search input is now empty."
+    howThisAppUsesIt: "The text in the topic filter box is kept in `sessionStorage`. Reload and it is still there; open the site in a new tab and the box is empty.",
+    outcomeToCheck: "1. Type 'use' in the topic filter box. 2. Reload the page. The text is still there. 3. Open this page in a new tab: the box is empty."
   },
   {
     id: "cookie-storage",
@@ -633,8 +633,8 @@ function PrivateRoute(props) {
 // <Route element={<PrivateRoute isLoggedIn={isLoggedIn} />}>
 //   <Route path="/notes" element={<NotesPage />} />
 // </Route>`,
-    howThisAppUsesIt: "We have created a Private Route for '/notes' (My Notes page). We also added a fake login toggle in the Header. When logged out, trying to navigate to '/notes' redirects you to '/login'. When logged in, it loads successfully.",
-    outcomeToCheck: "1. Log out (via Header button if logged in). 2. Click the 'My Notes' link at the bottom of the sidebar or type `/notes` in the browser URL. Notice you get redirected to `/login`. 3. Log in, then try again: the notes page loads!"
+    howThisAppUsesIt: "The account settings page, `/settings`, is a private route. `PrivateRoute.jsx` waits while the session is being checked, then either renders the page or sends you to `/login`.",
+    outcomeToCheck: "1. While signed out, open `/settings` or use the button below. You land on the sign-in page. 2. Sign in and you are sent back to the settings page."
   },
 
   // ==========================================
@@ -679,7 +679,7 @@ function MainLayout() {
     realLife: "Calling a restaurant to order food while you are still driving there. When you arrive, the food is already cooked and waiting for you on the table.",
     codeExample: `<!-- Inside index.html head -->
 <link rel="preload" href="/fonts/my-font.woff2" as="font" type="font/woff2" crossorigin>`,
-    howThisAppUsesIt: "In our `index.html`, we have added a `<link rel=\"preload\">` for a Google Web Font to load the primary typography style early. On this topic page, we also provide a button that appends a preload link to the head dynamically to demonstrate the network fetch.",
+    howThisAppUsesIt: "The button below adds a preload link to the document head, so you can watch the request appear in the Network tab.",
     outcomeToCheck: "1. Open browser DevTools Network tab. 2. Reload the page. You will see the web font request fires at the very top of the list, right after the main HTML document, with a high priority."
   },
   {
@@ -694,7 +694,7 @@ const prefetchLink = document.createElement('link');
 prefetchLink.rel = 'prefetch';
 prefetchLink.href = '/details-page-data.json';
 document.head.appendChild(prefetchLink);`,
-    howThisAppUsesIt: "We have built a hover prefetcher on our Sidebar topic items. When you hover your cursor over a topic in the sidebar for more than 300ms, we dynamically inject a prefetch link tag for that topic's mock data.",
+    howThisAppUsesIt: "This site splits its pages into chunks. The box below injects a `prefetch` link for two resources so you can see how the browser schedules them.",
     outcomeToCheck: "Open your Network tab. Gently hover your mouse over sidebar topics without clicking them. You will see low-priority prefetch network requests trigger in the log."
   },
   {
@@ -713,7 +713,7 @@ fetch("https://api.example.com/data", {
   },
   body: JSON.stringify({ item: "new" })
 });`,
-    howThisAppUsesIt: "We provide two buttons on the Group 8 page: Button 1 sends a standard GET request (no preflight). Button 2 sends a mock DELETE request to jsonplaceholder with a custom authorization header. This triggers the browser to fire a preflight OPTIONS request.",
+    howThisAppUsesIt: "Two buttons below: a plain GET that needs no preflight, and a DELETE with a custom header to JSONPlaceholder, which makes the browser send an OPTIONS request first.",
     outcomeToCheck: "Click the 'Trigger Preflight' button on this page. Look at your Network tab. You will see two entries for the same request: first an OPTIONS request (the preflight check) returning status 204 or 200, followed by the actual request."
   },
   {
@@ -726,7 +726,7 @@ fetch("https://api.example.com/data", {
     codeExample: `// Preload: <link rel="preload" href="font.woff2" as="font" />
 // Prefetch: <link rel="prefetch" href="next-page.js" />
 // Preflight: Handled automatically by browser fetch() when headers are present.`,
-    howThisAppUsesIt: "We have built a triple-monitoring panel on this page where you can run all three processes side-by-side and see live visual bars demonstrating their execution timings.",
+    howThisAppUsesIt: "The timeline below plays the three side by side. It is an illustration with made-up timings, so you can see the order rather than measure it.",
     outcomeToCheck: "Look at the visual timing simulator below. Click the start button and compare how early preload executes, when prefetch triggers during idle time, and how preflight delays the actual request."
   },
 
@@ -757,7 +757,7 @@ fetch("https://jsonplaceholder.typicode.com/posts", {
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({ title: "New Post", body: "Content" })
 });`,
-    howThisAppUsesIt: "We created a file `src/services/fetchService.js` that implements all five CRUD methods (GET, POST, PUT, PATCH, DELETE) using the Fetch API. We expose these methods to a demo panel on this page so you can test them.",
+    howThisAppUsesIt: "We created a file `src/services/fetchService.js` that implements all five CRUD methods (GET, POST, PUT, PATCH, DELETE) using the Fetch API. We expose these methods to a panel below on this page so you can test them.",
     outcomeToCheck: "Click the Fetch API method buttons on this page. Read the output box to see how the code handles the raw promise responses and inspect the Network tab to view the payload formats."
   },
   {
@@ -819,7 +819,7 @@ axios.get('/api')
 fetch("https://api.com/delete", { method: "DELETE" });
 axios.delete("https://api.com/delete");`,
     howThisAppUsesIt: "In `src/services/axiosInstance.js`, we have configured a request interceptor that adds an `Authorization` header to every request. This ensures that every Axios request in our application triggers a preflight check when making cross-origin calls.",
-    outcomeToCheck: "Click the API demo triggers below. You will see that both Fetch and Axios trigger preflight requests whenever headers are changed, showing the OPTIONS request in the Network tab."
+    outcomeToCheck: "Click the request buttons below. You will see that both Fetch and Axios trigger preflight requests whenever headers are changed, showing the OPTIONS request in the Network tab."
   },
   {
     id: "conditional-rendering",
@@ -839,8 +839,8 @@ if (isLoading) {
   return <p>Loading...</p>;
 }
 return <Dashboard />;`,
-    howThisAppUsesIt: "We render conditional sections on this demo page. A toggle switch updates state, showing or hiding components using && and ternary operators.",
-    outcomeToCheck: "Click the toggle button in the demo. Observe how the text and badge style changes dynamically based on the state using conditional React rendering."
+    howThisAppUsesIt: "We render conditional sections on this example page. A toggle switch updates state, showing or hiding components using && and ternary operators.",
+    outcomeToCheck: "Click the toggle button in the example. Observe how the text and badge style changes dynamically based on the state using conditional React rendering."
   },
   {
     id: "lists-keys",
@@ -914,7 +914,7 @@ function Parent() {
   );
 }`,
     howThisAppUsesIt: "In our app, we lift the active topic state up to App.jsx. This allows the Sidebar component (sibling A) to show which item is active, and the TopicPage component (sibling B) to render the details for that same topic.",
-    outcomeToCheck: "Play with the double slider demo below. Adjusting slider A immediately updates the value displayed in card B because their state is lifted to their parent container."
+    outcomeToCheck: "Play with the double slider example below. Adjusting slider A immediately updates the value displayed in card B because their state is lifted to their parent container."
   },
   {
     id: "controlled-vs-uncontrolled",
@@ -951,7 +951,7 @@ const submit = () => console.log(inputRef.current.value);
   About Page
 </NavLink>`,
     howThisAppUsesIt: "We use NavLink in Sidebar.jsx to render sidebar topics. The currently active topic automatically highlights in purple because React Router injects the 'active' class into its style tag.",
-    outcomeToCheck: "Hover and click the demo links below. You will notice that NavLink links change color automatically when clicked, while standard Links do not change styling on selection."
+    outcomeToCheck: "Hover and click the example links below. You will notice that NavLink links change color automatically when clicked, while standard Links do not change styling on selection."
   },
   {
     id: "react-router-hooks",
@@ -975,8 +975,8 @@ function UserProfile() {
     </div>
   );
 }`,
-    howThisAppUsesIt: "We use useParams in TopicPage.jsx to fetch the active topic ID from the URL. We use useLocation in Sidebar.jsx to check active links, and useNavigate in LoginPage.jsx to redirect users.",
-    outcomeToCheck: "Check the URL bar info display on the demo board below. It displays the path segments parsed from the live browser location parameters in real-time."
+    howThisAppUsesIt: "`useParams` in `TopicPage.jsx` reads the topic id, `useLocation` in `App.jsx` sets the page title, and `useNavigate` in `CommandPalette.jsx` jumps to the result you choose.",
+    outcomeToCheck: "Check the URL bar info display on the board below. It displays the path segments parsed from the live browser location parameters in real-time."
   },
   {
     id: "private-route-auth-timing",
@@ -989,8 +989,8 @@ function UserProfile() {
   if (isCheckingAuth) return <LoadingSkeleton />; // No flash of private page!
   return isLoggedIn ? <Outlet /> : <Navigate to="/login" />;
 }`,
-    howThisAppUsesIt: "We simulated a slow 3-second authorization check on this route's demo. You can trigger login success or failure to see how the skeleton placeholder is rendered during the check, guaranteeing no secret data leaks.",
-    outcomeToCheck: "Click the buttons in the Private Route Auth Timing simulator. Notice the mock browser displays a pulse skeleton animation during the 3-second check, and only renders the secret data after success."
+    howThisAppUsesIt: "We simulated a slow 3-second authorization check on this route's example. You can trigger login success or failure to see how the skeleton placeholder is rendered during the check, guaranteeing no secret data leaks.",
+    outcomeToCheck: "Click the buttons in the Private Route Auth Timing simulator. Notice the browser displays a pulse skeleton animation during the 3-second check, and only renders the secret data after success."
   },
   {
     id: "async-await-react",
@@ -1012,7 +1012,7 @@ function UserProfile() {
   }
   loadData();
 }, []);`,
-    howThisAppUsesIt: "We utilize async/await functions inside our API service files and demo screens to perform requests and catch network failures cleanly using try/catch.",
+    howThisAppUsesIt: "We utilize async/await functions inside our API service files and lesson screens to perform requests and catch network failures cleanly using try/catch.",
     outcomeToCheck: "Click the Trigger Async Fetch button below. Observe that the UI safely transitions from 'Loading' to displaying the user profile, catching any errors gracefully."
   },
   {
@@ -1035,7 +1035,7 @@ function UsersList() {
 
   return <ul>{data.map(u => <li key={u.id}>{u.name}</li>)}</ul>;
 }`,
-    howThisAppUsesIt: "We configure a QueryClientProvider wrapping our app, and run a query demonstration below fetching items from JSONPlaceholder showing cache status highlights.",
+    howThisAppUsesIt: "We configure a QueryClientProvider wrapping our app, and run a query example below fetching items from JSONPlaceholder showing cache status highlights.",
     outcomeToCheck: "Trigger the query fetch below. Switch topics and return here: notice that the table loads instantly from the cache while showing a subtle background sync indicator."
   },
   {
@@ -1055,7 +1055,7 @@ function UsersList() {
   .catch(err => {
     console.error("Caught error:", err);
   });`,
-    howThisAppUsesIt: "Our demo page lets you send requests that return status 200, 404, 500, or a domain-not-found network error. It logs the step-by-step resolution of the promise, proving that only manual throws handle HTTP errors.",
+    howThisAppUsesIt: "This page lets you send requests that return status 200, 404, 500, or a domain-not-found network error. It logs the step-by-step resolution of the promise, proving that only manual throws handle HTTP errors.",
     outcomeToCheck: "Click the HTTP 404 or 500 buttons in the simulator below. Note in the log that the fetch promise resolves, and our code manually catches the status to trigger the catch block."
   },
   {
@@ -1073,7 +1073,7 @@ function UsersList() {
   };
 }, []); // Empty array limits this to Mount & Unmount`,
     howThisAppUsesIt: "Our topic page logs mount statements. The arrow-keys navigation listener is cleaned up when switching pages, executing unmount operations.",
-    outcomeToCheck: "Toggle the sub-component in the logger demo box. Look at the printed event lists showing Mount, Update, and Unmount logs trigger in real-time."
+    outcomeToCheck: "Toggle the sub-component in the logger example box. Look at the printed event lists showing Mount, Update, and Unmount logs trigger in real-time."
   },
   {
     id: "react-memo",
@@ -1107,7 +1107,7 @@ function cartReducer(state, action) {
 // In parent:
 const [state, dispatch] = useReducer(cartReducer, { items: [] });
 <CartContext.Provider value={{ state, dispatch }}>...`,
-    howThisAppUsesIt: "We provide a mock shopping cart demonstration below, where clicking items dispatches actions to add or remove items using Context + useReducer.",
+    howThisAppUsesIt: "The basket below is managed with Context and `useReducer`; clicking items dispatches actions.",
     outcomeToCheck: "Add items to the shopping cart. You will see state objects update and dispatch actions logged in the history list."
   },
   {
@@ -1129,8 +1129,8 @@ const counterSlice = createSlice({
 
 export const { increment } = counterSlice.actions;
 export const store = configureStore({ reducer: counterSlice.reducer });`,
-    howThisAppUsesIt: "We configured a standard Redux Slice inside this page's demo. Clicking buttons dispatches standard Redux actions to show how store variables are updated.",
-    outcomeToCheck: "Click the Redux buttons on the demo panel. Inspect the state viewer showing the store updates triggered by the Redux dispatcher."
+    howThisAppUsesIt: "We configured a standard Redux Slice inside this page's example. Clicking buttons dispatches standard Redux actions to show how store variables are updated.",
+    outcomeToCheck: "Click the Redux buttons on the panel below. Inspect the state viewer showing the store updates triggered by the Redux dispatcher."
   },
   {
     id: "zustand",
@@ -1148,7 +1148,7 @@ const useStore = create((set) => ({
 
 // Inside component:
 const { count, increase } = useStore();`,
-    howThisAppUsesIt: "We implement a Zustand global store on this demo page. Toggling count updates state values, demonstrating how simple global state is accessed.",
+    howThisAppUsesIt: "We implement a Zustand global store on this example page. Toggling count updates state values, demonstrating how simple global state is accessed.",
     outcomeToCheck: "Change state in the Zustand control panel. Notice that multiple independent cards on the page update immediately, without any Context provider setup."
   },
   {
@@ -1290,7 +1290,7 @@ function App() {
     </Suspense>
   );
 }`,
-    howThisAppUsesIt: "We implement dynamic import bundles on this demo page. Clicking a trigger loads a sub-page component dynamically with a visible loading delay.",
+    howThisAppUsesIt: "Every page of this site is loaded with `React.lazy` behind a `Suspense` boundary. The example below adds an artificial delay so you can see the fallback.",
     outcomeToCheck: "Click the 'Load Dynamic Chart' button. Observe that a loader spinner appears briefly while the code segment is requested and rendered."
   },
   {
@@ -1330,7 +1330,7 @@ VITE_API_KEY=my-super-secret-key-123
 
 // Inside React code:
 const key = import.meta.env.VITE_API_KEY;`,
-    howThisAppUsesIt: "We showcase how environment parameters are configured. A mock control panel displays env variables currently loaded.",
+    howThisAppUsesIt: "We showcase how environment parameters are configured. A control panel displays env variables currently loaded.",
     outcomeToCheck: "View the environment variable dashboard below. It displays the app's current environment mode (e.g. development) and active port config."
   },
   {
@@ -1347,7 +1347,7 @@ const key = import.meta.env.VITE_API_KEY;`,
 ├── pages/       (routed view screens)
 └── services/    (api calls, axios configurations)`,
     howThisAppUsesIt: "Our learning codebase follows layer-based guidelines. You can see folders for hooks, services, contexts, and pages grouped under src/.",
-    outcomeToCheck: "Explore the directory explorer mock below. Select folders to view their contents and trace file relationship imports."
+    outcomeToCheck: "Explore the folder layouts below. Select folders to view their contents and trace file relationship imports."
   },
   {
     id: "react-testing-library",
@@ -1365,7 +1365,7 @@ test('increments counter on click', () => {
   fireEvent.click(button);
   expect(screen.getByText('Count: 1')).toBeInTheDocument();
 });`,
-    howThisAppUsesIt: "We provide a mock RTL simulator below. You can see RTL test suites run against a counter button, outputting test passes.",
+    howThisAppUsesIt: "We provide a RTL simulator below. You can see RTL test suites run against a counter button, outputting test passes.",
     outcomeToCheck: "Click the 'Run RTL Test' button. Watch the console simulation execute steps: render, locate element, fire click, assert value."
   },
   {
@@ -1384,7 +1384,7 @@ describe('Math utilities', () => {
   });
 });`,
     howThisAppUsesIt: "We showcase how Jest runs assertions. The testing console below simulates Jest test suite executions.",
-    outcomeToCheck: "Click the 'Run Jest Assertions' button. It runs mock calculations tests and prints green PASS checkmarks inside the terminal window."
+    outcomeToCheck: "Click the 'Run Jest Test Runner' button to read, line by line, what a passing run prints."
   },
   {
     id: "unit-testing",
@@ -1414,7 +1414,7 @@ test('renders welcome greeting', () => {
   fireEvent.click(screen.getByText('Submit'));
   expect(await screen.findByText('Thanks, Alex!')).toBeInTheDocument();
 });`,
-    howThisAppUsesIt: "We simulate integration tests for our private notes creation workflow: typing a note and clicking submit updates lists.",
+    howThisAppUsesIt: "The walkthrough below follows a note-taking flow: type a note, save it, and check that the list shows it.",
     outcomeToCheck: "Run the integration test simulation. Watch the step-by-step progress logging form entries and checking output results."
   },
   {
@@ -1494,7 +1494,7 @@ function Parent() {
     </>
   );
 }`,
-    howThisAppUsesIt: "We provide a forwarded input demo below. Clicking the Focus button in the parent card directs focus into the child component's input field.",
+    howThisAppUsesIt: "We provide a forwarded input example below. Clicking the Focus button in the parent card directs focus into the child component's input field.",
     outcomeToCheck: "Click the focus trigger button. You will see focus highlight the custom child input element directly."
   },
   {
@@ -1605,7 +1605,7 @@ export async function GET(request) {
 // File: app/page.js:
 const res = await fetch("/api/user");`,
     howThisAppUsesIt: "We render an interactive console representing an API handler. Submitting names sends mock payloads to show API responses.",
-    outcomeToCheck: "Type your name and click test endpoint. View the mock JSON response generated by the simulated Next.js serverless route handler."
+    outcomeToCheck: "Type your name and click test endpoint. View the JSON response generated by the simulated Next.js serverless route handler."
   },
   {
     id: "image-optimization",
@@ -1642,6 +1642,6 @@ function Banner() {
 // vercel login
 // vercel (runs build and deploys project automatically)`,
     howThisAppUsesIt: "We provide a visual simulation representing Vercel's automated git-push to live-hosting pipeline steps.",
-    outcomeToCheck: "Click the mock 'Trigger Push' button. Observe the step logs showing code compile, serverless function bindings, and deployment generation."
+    outcomeToCheck: "Click the 'Push to Deploy on Vercel' button. Observe the step logs showing code compile, serverless function bindings, and deployment generation."
   }
 ];

@@ -1,60 +1,33 @@
-# React Concepts — Interactive Reference Guide
+# React Concepts
 
-A single-page React application that teaches React concepts by **actually using them live**, not just showing code snippets. Every topic in the sidebar has a working, clickable demonstration built directly into the app.
+Learn React by watching it work: 79 topics with an explanation, code and something to try, exercises that run and check your component in the browser, a 3D render lab, a quiz, notes and progress.
 
-## Live Demo
-
-**Live Website:** <https://shahzebfaisal5649.github.io/React-Concepts/>
-
-**GitHub Repository:** <https://github.com/ShahzebFaisal5649/React-Concepts>
-
----
+Live: <https://shahzebfaisal5649.github.io/React-Concepts/> (static hosting works signed out; accounts need the serverless deployment below)
 
 ## Features
 
-* 3D render lab (three.js): change state on a component tree and see what re-renders, with React.memo and context
-* Progress tracking, self-test quiz, copy buttons on code, previous and next links, mobile topic drawer
-* 79 React topics explained with live demonstrations
-* Interactive examples instead of static code snippets
-* React Router protected and public routes
-* Context API for global state management
-* Local Storage, Session Storage, and Cookies demos
-* Fetch API and Axios examples
-* React Hooks demonstrations
-* Performance optimization examples
-* Responsive dashboard-style UI
-* Notes page with persistent storage
-* Dark/Light theme support
+* Topics with a common mistake, an interview question, bookmarks, "learned" marks and personal notes
+* 13 code exercises run in an isolated frame and checked by clicking and typing in the result
+* Render lab: change state, add `React.memo`, pass new function props and see what re-renders and why
+* Quiz with 50 explained questions by part, plus a "name the topic" mode and score history
+* Progress page with a 3D view of the course, streak and recent activity
+* Search palette (Ctrl+K), light and dark themes, keyboard access
+* Optional accounts that keep everything server-side; signed out, it is saved on this device
 
----
-
-## Quick Start
+## Running it
 
 ```bash
-# Clone repository
-git clone https://github.com/ShahzebFaisal5649/React-Concepts.git
-
-# Open project
-cd React-Concepts
-
-# Install dependencies
 npm install
-
-# Start development server
-npm run dev
+npm run dev      # site and API on an embedded local database
+npm test         # API tests
+npm run build && npm start
 ```
 
-Open: <http://localhost:5173>
+## Deploying
 
----
+Vercel serves the built site and `api/index.js`. Set `DATABASE_URL` (or `POSTGRES_URL`) to a Postgres database; all tables are created in the `react_concepts` schema on first request. Without it the site works signed out and says accounts are unavailable.
 
-## Purpose
-
-Most React learning resources explain concepts theoretically. This project focuses on **learning by interaction**. Every concept includes a practical demonstration so users can observe React behavior directly inside the application.
-
-Whether you're a beginner learning React or someone revising concepts before interviews, this project serves as an interactive React reference guide.
-
-## What It Teaches (26 Topics)
+## What It Teaches (79 topics)
 
 ### Group 1 — React Fundamentals
 
@@ -89,7 +62,7 @@ Whether you're a beginner learning React or someone revising concepts before int
 
 | Topic | What You Will See |
 | --- | --- |
-| What is a Hook? | Simulated rule-violation screen with the exact React error |
+| What is a Hook? | Rule-violation screen with the exact React error |
 | Types of Hooks | Table linking every hook to the exact file it lives in |
 | `useState` | Counter with +, −, and reset buttons |
 | `useEffect` | Local tabs update the browser tab title dynamically |
@@ -112,8 +85,8 @@ Whether you're a beginner learning React or someone revising concepts before int
 | Topic | What You Will See |
 | --- | --- |
 | React Router DOM | URL changes on navigation; paste URL in new tab → opens same page |
-| Public vs Private Routes | Log out → try `/notes` → redirected to login page |
-| Private Route Auth Timing | Simulate slow 3-second authentication check with skeleton loading, ensuring no flashing |
+| Public vs Private Routes | Signed out, open `/settings` and you are sent to the sign-in page |
+| Private Route Auth Timing | A slow 3-second authentication check with skeleton loading, ensuring no flashing |
 
 ### Group 7 — Dashboard Layout
 
@@ -138,118 +111,23 @@ Whether you're a beginner learning React or someone revising concepts before int
 | Axios | Same CRUD buttons — interceptor logs fire in console before each call |
 | Fetch vs Axios (404) | Both hit a broken URL — Fetch resolves, Axios throws immediately |
 | Axios + Preflight | Axios auth header triggers OPTIONS preflight in Network tab |
-| Fetch API 400 & 500 Error Codes | Trigger mock statuses (200, 404, 500, network error) to see why Fetch does not auto-throw |
+| Fetch API 400 & 500 Error Codes | Request each status (200, 404, 500, network error) to see why Fetch does not auto-throw |
 
 ---
 
-## Project Structure
+## Project structure
 
-```text
-src/
-├── data/
-│   └── topics.js               # All 23 topic definitions (summary, code, outcomes)
-├── context/
-│   ├── ThemeContext.jsx         # Global dark/light theme (stored in cookies)
-│   └── UserContext.jsx          # Mock user fetched from jsonplaceholder API
-├── hooks/
-│   └── useLocalStorage.js       # Custom hook: syncs state localStorage
-├── utils/
-│   └── cookies.js               # setCookie / getCookie / deleteCookie helpers
-├── services/
-│   ├── axiosInstance.js         # Axios with baseURL, request/response interceptors
-│   ├── axiosService.js          # GET, POST, PUT, PATCH, DELETE via Axios
-│   └── fetchService.js          # GET, POST, PUT, PATCH, DELETE via native fetch
-├── components/
-│   ├── Header.jsx               # Top bar: search, theme toggle, user, render counter
-│   ├── Sidebar.jsx              # Left nav: styled-components, React.memo, useLocation
-│   ├── TopicPage.jsx            # Content viewer: withLogger HOC, useRef history
-│   └── PrivateRoute.jsx         # Auth guard using <Navigate> and <Outlet>
-└── pages/
-    ├── LoginPage.jsx            # Fake login gate for the private route
-    ├── NotesPage.jsx            # Protected study notebook (localStorage)
-    └── topics/
-        ├── Group1Fundamentals.jsx
-        ├── Group2Components.jsx
-        ├── Group3DataFlow.jsx
-        ├── Group4Hooks.jsx
-        ├── Group5Storage.jsx
-        ├── Group6Routing.jsx
-        ├── Group7Layout.jsx
-        ├── Group8Performance.jsx
-        └── Group9ApiCalls.jsx
+```
+api/            Serverless entry point
+server/         Routes, database access and schema
+src/pages/      Screens and the per-topic examples
+src/components/ Header, sidebar, search palette, topic page
+src/lab/        Render lab (component tree model and 3D scene)
+src/three/      Shared 3D setup, landing and progress scenes
+src/sandbox/    Runs and checks exercise code inside an isolated frame
+src/store/      Sign-in state and saved data
+src/data/       Topics, exercises, questions
+tests/          API tests
 ```
 
----
-
-## Key Concepts Demonstrated Live In the App Itself
-
-| Concept | Where to See It |
-| --- | --- |
-| `React.memo` | `Sidebar.jsx` — prevents re-render on unrelated state changes |
-| `useCallback` | `App.jsx` — `handleTopicSelect` wrapped so Sidebar is stable |
-| `useMemo` | `App.jsx` — topic filter only recalculates when search query changes |
-| `useContext` | `Header.jsx`, `Sidebar.jsx` — read theme and user with no prop drilling |
-| `useRef` | `Header.jsx` (render counter), `TopicPage.jsx` (previous topic), `/` key focus |
-| `useEffect` cleanup | `Header.jsx` — removes keydown listener on unmount |
-| `styled-components` | `Sidebar.jsx` — all sidebar elements use CSS-in-JS with auto-scoped classes |
-| `AbortController` | `UserContext.jsx` — cancels in-flight fetch on component unmount |
-| HOC pattern | `TopicPage.jsx` — `withLogger(RawTopicPage)` wraps page before export |
-| Private routing | `App.jsx` + `PrivateRoute.jsx` — `/notes` redirects to `/login` if logged out |
-| Cookie persistence | `ThemeContext.jsx` — theme preference stored with 7-day expiry |
-| Session persistence | `Header.jsx` — search query survives page refresh via `sessionStorage` |
-| LocalStorage persistence | `App.jsx` — last visited topic restored on reload via `useLocalStorage` hook |
-
----
-
-## Manual Verification Checklist
-
-Open the app and work through these checks:
-
-* [ ] **Console:** Open DevTools, clear logs, navigate topics → `Sidebar Component Rendered!` fires only **once** per search change, not on every topic click
-* [ ] **Header render counter:** Click topics → counter stays **frozen**; toggle theme → counter increments by 1
-* [ ] **`/` key shortcut:** Press `/` from anywhere → search bar auto-focuses
-* [ ] **Reading history:** Click Topic A, then Topic B → bottom of Topic B shows _"Previously reading: [A]"_
-* [ ] **Theme cookie:** Toggle theme → DevTools → Application → Cookies → see `app_theme` cookie
-* [ ] **Private route:** Log out → visit `/notes` → redirected to `/login`; log in → `/notes` loads
-* [ ] **localStorage restore:** Select a topic → refresh page → same topic opens automatically
-* [ ] **sessionStorage search:** Type in search → refresh page (F5) → search text remains; close tab → text gone
-* [ ] **Preflight:** Group 8 → click "Trigger Complex DELETE" → Network tab shows OPTIONS before DELETE
-* [ ] **Axios interceptor:** Group 9 → click any Axios button → console shows `[Axios Request Interceptor]` log
-* [ ] **JSX Runtime & RAFCE:** Group 2 → select compilation and VS Code tabs to check documentation and runtime outputs
-* [ ] **Private route auth timing:** Group 6 → run simulation to verify skeleton loading handles async authorization
-* [ ] **Fetch 400/500 errors:** Group 9 → verify that HTTP 404 and 500 don't cause automatic reject, but are manually handled via response.ok
-
----
-
-## Dependencies
-
-| Package | Version | Purpose |
-| --- | --- | --- |
-| `react` | ^19 | UI library |
-| `react-dom` | ^19 | DOM rendering |
-| `react-router-dom` | ^7 | SPA routing, URL matching |
-| `axios` | ^1 | HTTP client with interceptors |
-| `styled-components` | ^6 | CSS-in-JS scoped styling |
-| `vite` | ^8 | Build tool and dev server |
-
----
-
-## Code Style Notes
-
-This codebase is intentionally written in **student style**:
-
-* Simple variable names — no clever abstractions
-* Short comments explaining **why**, not just what
-* Small focused functions rather than long chains
-* No one-liners — everything written the long, readable way
-* Patterns a beginner can follow without prior React experience
-
----
-
-## External APIs Used
-
-* **[JSONPlaceholder](https://jsonplaceholder.typicode.com)** — Free fake REST API for demos. No API key required.
-  * `GET /users/1` — Loads mock user profile into `UserContext`
-  * `GET /posts/1` — Used in Fetch & Axios demo panels
-  * `POST /posts` — Create demo
-  * `DELETE /posts/1` — Triggers CORS preflight demo
+The API examples in the lessons call [JSONPlaceholder](https://jsonplaceholder.typicode.com), a public placeholder REST API.

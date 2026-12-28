@@ -1,8 +1,12 @@
 import React, { useRef, useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
-import { topics } from "../data/topics";
 import CodeBlock from "./CodeBlock";
 import { useProgress } from "../hooks/useProgress";
+import NoteCard from "./NoteCard";
+import { topics } from "../data/topics";
+import { exercises } from "../data/exercises";
+import { insights } from "../data/insights";
+import { deleteNote, saveNote, setMark, useLearner } from "../store/learner";
 
 // Import all interactive demo components from our pages/topics directory
 import {
@@ -236,113 +240,131 @@ function withLogger(WrappedComponent) {
   };
 }
 
+// Lesson text marks code with backticks: show those parts as code.
+const rich = (text) => text.split("`").map((part, i) => (i % 2 ? <code className="inline" key={i}>{part}</code> : part));
+
+// ============================================================================
+// NOTES FOR ONE TOPIC
+// ============================================================================
+function TopicNotes({ topic }) {
+  const notes = useLearner((s) => s.data.notes);
+  const user = useLearner((s) => s.user);
+  const [body, setBody] = useState("");
+  const mine = Object.values(notes).filter((n) => n.topicId === topic.id).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  return (
+    <section className="topic-section" id="notes" aria-label="Your notes on this topic">
+      <h3>Your notes</h3>
+      <form className="note-form" onSubmit={(e) => { e.preventDefault(); if (body.trim()) { saveNote({ topicId: topic.id, body }); setBody(""); } }}>
+        <textarea rows="2" maxLength="4000" aria-label="New note" placeholder="Write it in your own words" value={body} onChange={(e) => setBody(e.target.value)} />
+        <button className="btn small" disabled={!body.trim()}>Save note</button>
+        <small>{user ? "Saved in your account." : "Saved on this device."}</small>
+      </form>
+      {mine.length > 0 && <ul className="note-grid">{mine.map((n) => <NoteCard key={n.id} note={n} title={topic.title} onSave={saveNote} onDelete={deleteNote} />)}</ul>}
+    </section>
+  );
+}
+
+// The answer stays hidden until the reader has had a go.
+function Interview({ question, answer }) {
+  const [shown, setShown] = useState(false);
+  return (
+    <div className="topic-section interview">
+      <h3>Interview question</h3>
+      <p>{question}</p>
+      {shown ? <p className="answer">{answer}</p> : <button className="btn small ghost" onClick={() => setShown(true)}>Show an answer</button>}
+    </div>
+  );
+}
+
 // ============================================================================
 // MAIN TOPIC PAGE COMPONENT
 // ============================================================================
 function RawTopicPage() {
-  // Get the id parameter from the URL (e.g. /topic/usestate -> id is "usestate")
+  // The id comes from the URL, e.g. /topic/usestate-hook
   const { id } = useParams();
-
-  // Find the details for this specific topic from our database
   const topic = topics.find((t) => t.id === id);
 
-  // 1. Ref to track the previous topic we were reading.
-  // Unlike state, changing a ref does NOT cause the page to re-render.
+  // A ref remembers the previous topic. Changing a ref does not re-render.
   const prevTopicRef = useRef(null);
+  const [prevTopic, setPrevTopic] = useState(null);
   const [learned, toggleLearned] = useProgress();
-  
-  // 2. State to hold the name of the previous topic so we can render it.
-  const [prevTopicTitle, setPrevTopicTitle] = useState(null);
+  const bookmarked = useLearner((s) => !!s.data.bookmark[id]);
 
-  // Whenever the active topic changes (the URL id parameter changes)
   useEffect(() => {
-    // If we have a saved topic in our ref box, that was the PREVIOUS topic!
-    if (prevTopicRef.current) {
-      setPrevTopicTitle(prevTopicRef.current.title);
-    }
-    
-    // Save the current topic into the ref box.
-    // Next time the user clicks a different topic, this will become the previous one!
+    if (prevTopicRef.current && prevTopicRef.current !== topic) setPrevTopic(prevTopicRef.current);
     prevTopicRef.current = topic;
-  }, [id, topic]); // Dependency array: run this code when 'id' or 'topic' changes
+  }, [topic]);
 
-  // If the URL topic ID doesn't exist in our data array
   if (!topic) {
     return (
-      <div className="error-panel">
-        <h2>Topic Not Found</h2>
-        <p>We couldn't find a topic with ID: "{id}". Use the sidebar to choose a valid topic.</p>
-        <Link to="/" className="home-link">Go back to home</Link>
+      <div className="page empty">
+        <h1>Topic not found</h1>
+        <p>There is no topic called “{id}”. Choose one from the list.</p>
+        <Link to="/" className="btn">Go home</Link>
       </div>
     );
   }
 
-  // Retrieve the matching live demo component if we have one defined
   const DemoComponent = DEMO_MAP[topic.id];
+  const [mistake, question, answer] = insights[topic.id];
+  const practice = exercises.find((e) => e.topicId === topic.id);
+  const words = `${topic.summary} ${topic.howItWorks} ${topic.realLife} ${topic.howThisAppUsesIt}`.split(/\s+/).length;
+  const jump = (target) => document.getElementById(target)?.scrollIntoView({ behavior: "smooth" });
 
   return (
-    <div className="topic-page-content">
-      {/* Group Header */}
-      <span className="topic-group-badge">{topic.group}</span>
-      
-      {/* Title */}
-      <h2>{topic.title}</h2>
-      <button className="ghost-btn" aria-pressed={learned.includes(topic.id)} onClick={() => toggleLearned(topic.id)}>
-        {learned.includes(topic.id) ? "Learned ✓" : "Mark as learned"}
-      </button>
+    <article className="topic-page-content">
+      <p className="topic-group-badge">{topic.group.replace("Group", "Part").replace(" —", ",")}</p>
+      <h1>{topic.title}</h1>
+      <p className="meta">About {Math.max(1, Math.round(words / 180))} min read, {topics.indexOf(topic) + 1} of {topics.length}</p>
+      <div className="topic-actions">
+        <button className={`btn small ${learned.includes(topic.id) ? "done" : ""}`} aria-pressed={learned.includes(topic.id)} onClick={() => toggleLearned(topic.id)}>
+          {learned.includes(topic.id) ? "Learned" : "Mark as learned"}
+        </button>
+        <button className="btn small ghost" aria-pressed={bookmarked} onClick={() => setMark("bookmark", topic.id)}>{bookmarked ? "Bookmarked" : "Bookmark"}</button>
+        {DemoComponent && <button className="btn small ghost" onClick={() => jump("try")}>Try it</button>}
+        <button className="btn small ghost" onClick={() => jump("notes")}>Notes</button>
+        {practice && <Link className="btn small amber" to={`/practice/${practice.id}`}>Practise this</Link>}
+      </div>
 
-      {/* Sections 1–3 grouped with React.Fragment — no extra wrapper div in DOM */}
-      <React.Fragment>
-        {/* 1. Quick Summary Section */}
-        <div className="topic-section summary-box">
-          <h3>Quick Summary</h3>
-          <p>{topic.summary}</p>
-        </div>
+      <p className="summary-box">{rich(topic.summary)}</p>
 
-        {/* 2. How it works Section */}
-        <div className="topic-section">
-          <h3>How It Works</h3>
-          <div className="explain-text">
-            {topic.howItWorks.split("\n").map((para, index) => (
-              <p key={index}>{para}</p>
-            ))}
-          </div>
-        </div>
-
-        {/* 3. Real Life Example Section */}
-        <div className="topic-section analogy-box">
-          <h3>Real-Life Analogy</h3>
-          <p>{topic.realLife}</p>
-        </div>
-      </React.Fragment>
-
-      {/* 4. Code Example Section */}
       <div className="topic-section">
-        <h3>Simple Code Example</h3>
+        <h3>How it works</h3>
+        <div className="explain-text">
+          {topic.howItWorks.split("\n").map((para, index) => <p key={index}>{rich(para)}</p>)}
+        </div>
+      </div>
+
+      <div className="topic-section aside">
+        <h3>Real-life analogy</h3>
+        <p>{rich(topic.realLife)}</p>
+      </div>
+
+      <div className="topic-section">
+        <h3>Code</h3>
         <CodeBlock code={topic.codeExample} />
       </div>
 
-      {/* 5. How this app uses it Section */}
-      <div className="topic-section app-usage-box">
-        <h3>How This App Uses It</h3>
-        <p>{topic.howThisAppUsesIt}</p>
+      <div className="topic-section pitfall">
+        <h3>Common mistake</h3>
+        <p>{mistake}</p>
       </div>
 
-      {/* 6. What to check / outcome Section */}
-      <div className="topic-section outcome-box">
-        <h3>What to Check / Expected Outcome</h3>
-        <p>{topic.outcomeToCheck}</p>
+      <div className="topic-section aside">
+        <h3>In this app</h3>
+        <p>{rich(topic.howThisAppUsesIt)}</p>
       </div>
 
-      {/* Interactive Demonstration Area */}
       {DemoComponent && (
-        <div className="topic-section demo-panel">
-          <h3>Live Interactive Demonstration</h3>
-          <div className="demo-content">
-            <DemoComponent key={topic.id} />
-          </div>
+        <div className="topic-section demo-panel" id="try">
+          <h3>Try it here</h3>
+          <p className="try-note"><b>What to check:</b> {rich(topic.outcomeToCheck)}</p>
+          <DemoComponent key={topic.id} />
         </div>
       )}
+
+      <Interview key={`q-${topic.id}`} question={question} answer={answer} />
+      <TopicNotes key={`n-${topic.id}`} topic={topic} />
 
       <nav className="pager" aria-label="Previous and next topic">
         {[-1, 1].map((step) => {
@@ -351,16 +373,11 @@ function RawTopicPage() {
         })}
       </nav>
 
-      {/* Previous Topic Info Box using useRef */}
-      {prevTopicTitle && (
-        <div className="prev-read-footer">
-          You were just reading: <span className="prev-topic-link">{prevTopicTitle}</span>
-        </div>
-      )}
-    </div>
+      {prevTopic && <p className="meta">You were just reading <Link to={`/topic/${prevTopic.id}`}>{prevTopic.title}</Link>.</p>}
+    </article>
   );
 }
 
-// Wrap the RawTopicPage with the HOC logger before exporting it
+// Wrap the page with the higher-order logger before exporting it.
 const TopicPage = withLogger(RawTopicPage);
 export default TopicPage;

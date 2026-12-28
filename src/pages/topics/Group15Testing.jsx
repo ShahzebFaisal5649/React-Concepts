@@ -31,7 +31,7 @@ export function ReactTestingLibraryDemo() {
 
   return (
     <div className="demo-box">
-      <p>Simulate running React Testing Library asserts against a simple counter page:</p>
+      <p>A walkthrough, written out step by step. It shows what a React Testing Library test of a counter reports; it is not a live test run.</p>
       
       <button className="demo-btn" onClick={runTest} disabled={running}>
         {running ? "Testing..." : "Run RTL Test Suite"}
@@ -81,7 +81,7 @@ export function JestDemo() {
 
   return (
     <div className="demo-box">
-      <p>Simulate running a Jest test runner to verify mathematical utility functions:</p>
+      <p>A walkthrough, written out step by step. It shows what Jest for two small maths functions reports; it is not a live test run.</p>
       
       <button className="demo-btn" onClick={triggerJest} disabled={running}>
         {running ? "Running..." : "Run Jest Test Runner"}

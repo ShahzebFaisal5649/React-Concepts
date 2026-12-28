@@ -1,137 +1,91 @@
 import React, { useRef, useEffect, useContext, useState, useCallback } from "react";
+import { Link, NavLink } from "react-router-dom";
 import { ThemeContext } from "../context/ThemeContext";
 import { UserContext } from "../context/UserContext";
-import { Link } from "react-router-dom";
 
-// This header sits at the very top of our dashboard.
-// It receives:
-// - onSearchChange: a callback function to notify the parent (App) when search text changes
-// - isLoggedIn: boolean state representing if the user is authenticated
-// - onLoginToggle: function to log in / log out
-// React.memo prevents Header from re-rendering when its parent re-renders
-// but the props haven't actually changed. Since onSearchChange, isLoggedIn,
-// and onLoginToggle are all stable references (via useState setters / useCallback),
-// the Header will ONLY re-render when theme, user data, or those props truly change.
-export const Header = React.memo(function Header({ onSearchChange, isLoggedIn, onLoginToggle, onMenuToggle }) {
-  // 1. Get the theme and toggle function from our global ThemeContext
+export const NAV = [
+  ["/topic/reconciliation", "Topics"], ["/practice", "Practice"], ["/lab", "Render lab"],
+  ["/quiz", "Quiz"], ["/progress", "Progress"], ["/library", "Notes"],
+];
+
+// This header sits at the very top. React.memo means it renders again only when its props or the
+// contexts it reads change, which is why the counter below stays still while you move between topics.
+export const Header = React.memo(function Header({ onSearchChange, onMenuToggle, onPalette, withSidebar }) {
+  // 1. Theme from context.
   const { theme, toggleTheme } = useContext(ThemeContext);
-  
-  // 2. Get the mock user data from our global UserContext
+  // 2. The signed-in account from context.
   const { user, loading } = useContext(UserContext);
 
-  // 3. Render Counter: We want to show how many times the header renders.
-  // We use a ref to store the count. Since updating a ref does NOT trigger a re-render,
-  // we can increment it during the render cycle without causing an infinite rendering loop!
+  // 3. Render counter. Updating a ref does not cause a render, so counting here cannot loop.
   const renderCount = useRef(0);
   renderCount.current = renderCount.current + 1;
 
-  // 4. Local state for the search input, loaded initially from sessionStorage
-  const [searchVal, setSearchVal] = useState(() => {
-    const saved = sessionStorage.getItem("search_query");
-    return saved ? saved : "";
-  });
+  // 4. The search box value survives a reload through sessionStorage.
+  const [searchVal, setSearchVal] = useState(() => sessionStorage.getItem("search_query") || "");
 
-  // 5. Ref to focus the input box when the "/" key is pressed
+  // 5. Ref used to focus the box when "/" is pressed.
   const searchInputRef = useRef(null);
 
-  // Run this effect when the component mounts to register a keypress listener
   useEffect(() => {
     const handleKeyDown = (event) => {
-      if (event.key === "/") {
-        const active = document.activeElement;
-        
-        // If the search input is already focused, let the '/' key be typed normally
-        if (active === searchInputRef.current) {
-          return;
-        }
-
-        // If the user is typing in some OTHER input/textarea, do not intercept '/'
-        if (
-          active &&
-          (active.tagName === "INPUT" ||
-            active.tagName === "TEXTAREA" ||
-            active.isContentEditable)
-        ) {
-          return;
-        }
-
-        // For body or non-input elements: focus search input and prevent typing '/'
-        event.preventDefault();
-        searchInputRef.current?.focus();
-      }
+      if (event.key !== "/" || event.ctrlKey || event.metaKey) return;
+      const active = document.activeElement;
+      if (active && (active.tagName === "INPUT" || active.tagName === "TEXTAREA" || active.isContentEditable)) return;
+      event.preventDefault();
+      if (searchInputRef.current?.offsetParent) searchInputRef.current.focus();
+      else onPalette();
     };
-
-    // Add keydown listener to the whole document
     window.addEventListener("keydown", handleKeyDown);
+    // Cleanup removes the listener when the component unmounts.
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onPalette]);
 
-    // CLEANUP: We return a function that runs when the component unmounts.
-    // This is crucial to prevent memory leaks and duplicate event listeners!
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, []); // Empty array = run only once on mount
-
-  // Handle changes in the input field
-  // useCallback keeps a stable reference so the <input> element doesn't get a new
-  // onChange prop object on every render (minor optimization for controlled inputs).
   const handleInputChange = useCallback((event) => {
     const newVal = event.target.value;
-    setSearchVal(newVal); // Update local input state
-    sessionStorage.setItem("search_query", newVal); // Save to sessionStorage
-    onSearchChange(newVal); // Tell the parent (App.jsx) to filter the sidebar
+    setSearchVal(newVal);
+    sessionStorage.setItem("search_query", newVal);
+    onSearchChange(newVal);
   }, [onSearchChange]);
 
   return (
     <header className="app-header">
-      <div className="header-left">
-        <button className="menu-btn" onClick={onMenuToggle} aria-label="Show topics">Topics</button>
-        <Link to="/" className="brand">React Concepts</Link>
-        <div className="render-badge">
-          Header Renders: <span>{renderCount.current}</span>
-        </div>
-      </div>
+      {withSidebar && <button className="menu-btn" onClick={onMenuToggle} aria-label="Show topic list">Topics</button>}
+      <Link to="/" className="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" /><path d="M10 8h8a5 5 0 0 1 1 10l4 6h-4l-4-6h-1v6h-4zm4 3v4h4a2 2 0 0 0 0-4z" /></svg>
+        <span>React Concepts</span>
+      </Link>
 
-      <div className="header-center">
-        <div className="search-wrapper">
-          <input
-            id="search-topics"
-            name="search-topics"
-            ref={searchInputRef}
-            type="text"
-            placeholder="Search topics ( / )"
-            aria-label="Search topics"
-            value={searchVal}
-            onChange={handleInputChange}
-            className="search-input"
-          />
-        </div>
-      </div>
+      <nav className="top-nav" aria-label="Main">
+        {NAV.map(([to, label]) => <NavLink key={to} to={to}>{label}</NavLink>)}
+      </nav>
 
-      <div className="header-right">
-        {/* User Profile display reading from UserContext */}
-        {loading ? (
-          <span className="user-loading">Loading user...</span>
-        ) : user ? (
-          <span className="user-name">{user.name}</span>
-        ) : (
-          <span className="user-error">No User</span>
+      <div className="header-tools">
+        {withSidebar && (
+          <>
+            <span className="render-badge" title="How many times this header has rendered">Header renders <b>{renderCount.current}</b></span>
+            <input
+              id="search-topics" name="search-topics" ref={searchInputRef} type="search" className="search-input"
+              placeholder="Filter topics" aria-label="Filter the topic list" value={searchVal} onChange={handleInputChange}
+            />
+          </>
         )}
-
-        {/* Theme Toggle Button */}
-        <button className="theme-toggle-btn" onClick={toggleTheme}>
-          {theme === "light" ? "Dark Mode" : "Light Mode"}
+        <button className="tool-btn palette-btn" onClick={onPalette} aria-label="Search everything (Ctrl K)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+          <kbd>Ctrl K</kbd>
         </button>
-
-        {/* Fake Auth Login Toggle */}
-        <button 
-          className={`login-btn ${isLoggedIn ? "logged-in" : "logged-out"}`}
-          onClick={onLoginToggle}
-        >
-          {isLoggedIn ? "Log out" : "Demo login"}
+        <button className="tool-btn" onClick={toggleTheme} aria-label={theme === "light" ? "Switch to dark theme" : "Switch to light theme"}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            {theme === "light"
+              ? <path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5z" />
+              : <><circle cx="12" cy="12" r="4" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" /></>}
+          </svg>
         </button>
+        {!loading && (user
+          ? <Link to="/settings" className="account-chip" aria-label={`Account settings for ${user.name}`}><i>{user.name[0].toUpperCase()}</i><span>{user.name.split(" ")[0]}</span></Link>
+          : <Link to="/login" className="btn small login-btn">Sign in</Link>)}
       </div>
     </header>
   );
-}); // end React.memo
+});
 
 export default Header;
