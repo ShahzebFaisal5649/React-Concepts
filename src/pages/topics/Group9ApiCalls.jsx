@@ -42,10 +42,10 @@ export function FetchApiDemo() {
       <div className="flex-row">
         <button className="demo-btn" onClick={handleFetchGet}>GET Post 1</button>
         <button className="demo-btn" onClick={handleFetchPost}>POST New Post</button>
-        <button className="demo-btn" style={{ backgroundColor: "#ef5350" }} onClick={handleFetchDelete}>DELETE Post 1</button>
+        <button className="demo-btn" style={{ backgroundColor: "var(--bad-solid)" }} onClick={handleFetchDelete}>DELETE Post 1</button>
       </div>
 
-      <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "rgba(0,0,0,0.05)", borderRadius: "4px", fontSize: "11px", fontFamily: "monospace", minHeight: "80px" }}>
+      <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "var(--tint)", borderRadius: "4px", fontSize: "11px", fontFamily: "monospace", minHeight: "80px" }}>
         <strong>Response Outputs:</strong>
         {loading ? (
           <div>Loading request...</div>
@@ -101,10 +101,10 @@ export function AxiosApiDemo() {
       <div className="flex-row">
         <button className="demo-btn" onClick={handleAxiosGet}>GET Post 2</button>
         <button className="demo-btn" onClick={handleAxiosPost}>POST New Post</button>
-        <button className="demo-btn" style={{ backgroundColor: "#ef5350" }} onClick={handleAxiosDelete}>DELETE Post 2</button>
+        <button className="demo-btn" style={{ backgroundColor: "var(--bad-solid)" }} onClick={handleAxiosDelete}>DELETE Post 2</button>
       </div>
 
-      <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "rgba(0,0,0,0.05)", borderRadius: "4px", fontSize: "11px", fontFamily: "monospace", minHeight: "80px" }}>
+      <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "var(--tint)", borderRadius: "4px", fontSize: "11px", fontFamily: "monospace", minHeight: "80px" }}>
         <strong>Response Outputs:</strong>
         {loading ? (
           <div>Loading Axios request...</div>
@@ -166,14 +166,14 @@ export function AxiosVsFetchDemo() {
       <div className="flex-row">
         <div style={{ flex: 1 }}>
           <button className="demo-btn" style={{ width: "100%" }} onClick={testFetch404}>Test Fetch 404</button>
-          <div className="sim-log-box" style={{ marginTop: "8px", fontSize: "11px", minHeight: "50px", backgroundColor: "#fffde7" }}>
+          <div className="sim-log-box" style={{ marginTop: "8px", fontSize: "11px", minHeight: "50px", backgroundColor: "var(--warn-bg)" }}>
             <strong>Fetch Result:</strong> <br /> {fetchOutput || "Waiting..."}
           </div>
         </div>
 
         <div style={{ flex: 1 }}>
           <button className="demo-btn" style={{ width: "100%" }} onClick={testAxios404}>Test Axios 404</button>
-          <div className="sim-log-box" style={{ marginTop: "8px", fontSize: "11px", minHeight: "50px", backgroundColor: "#ffebee" }}>
+          <div className="sim-log-box" style={{ marginTop: "8px", fontSize: "11px", minHeight: "50px", backgroundColor: "var(--bad-bg)" }}>
             <strong>Axios Result:</strong> <br /> {axiosOutput || "Waiting..."}
           </div>
         </div>
@@ -246,12 +246,12 @@ export function AsyncAwaitDemo() {
         {loading ? "Awaiting..." : "Trigger Async Fetch (await)"}
       </button>
 
-      <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "rgba(0,0,0,0.05)", borderRadius: "4px", fontSize: "11px", fontFamily: "monospace", minHeight: "60px" }}>
-        {loading && <div>⏳ Awaiting network promise...</div>}
-        {error && <div style={{ color: "#ef5350" }}>❌ Error: {error}</div>}
+      <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "var(--tint)", borderRadius: "4px", fontSize: "11px", fontFamily: "monospace", minHeight: "60px" }}>
+        {loading && <div>Awaiting network promise...</div>}
+        {error && <div style={{ color: "var(--bad-solid)" }}>Error: {error}</div>}
         {data && (
           <div>
-            <h5>✅ Success Fetch:</h5>
+            <h5>Success Fetch:</h5>
             <div>Name: <strong>{data.name}</strong></div>
             <div>Email: {data.email}</div>
             <div>Company: {data.company?.name}</div>
@@ -290,7 +290,7 @@ export function ReactQueryDemo() {
       <div style={{ display: "flex", gap: "10px", alignItems: "center", marginBottom: "12px", flexWrap: "wrap" }}>
         <button className="demo-btn" onClick={() => refetch()}>Force Refetch</button>
         <span style={{ fontSize: "12px" }}>
-          {isFetching ? "⏳ Fetching/Syncing..." : "🟢 Idle (Using cached)"}
+          {isFetching ? "Fetching/Syncing..." : "Idle (Using cached)"}
         </span>
         {cachedAgo && (
           <span style={{ fontSize: "11px", color: "var(--text-muted)", fontFamily: "monospace" }}>
@@ -306,12 +306,12 @@ export function ReactQueryDemo() {
         alignItems: "center",
         padding: "6px 10px",
         backgroundColor: isFetching ? "rgba(255,152,0,0.1)" : "rgba(76,175,80,0.1)",
-        border: `1px solid ${isFetching ? "#ff9800" : "#4caf50"}`,
+        border: `1px solid ${isFetching ? "var(--warn-solid)" : "var(--ok-solid)"}`,
         borderRadius: "6px",
         fontSize: "11px",
         marginBottom: "12px"
       }}>
-        <span>{isFetching ? "🔄" : "📦"}</span>
+        <span>{isFetching ? "Fetching" : "Idle"}</span>
         <span>
           {isLoading
             ? "No cached data yet — making first network request..."
@@ -321,14 +321,14 @@ export function ReactQueryDemo() {
         </span>
       </div>
 
-      <div className="sim-log-box" style={{ padding: "8px", backgroundColor: "rgba(0,0,0,0.05)", borderRadius: "4px", fontSize: "11px", fontFamily: "monospace", minHeight: "70px" }}>
+      <div className="sim-log-box" style={{ padding: "8px", backgroundColor: "var(--tint)", borderRadius: "4px", fontSize: "11px", fontFamily: "monospace", minHeight: "70px" }}>
         {isLoading && <div>Loading query (no cache yet, fetching from network)...</div>}
-        {error && <div style={{ color: "#ef5350" }}>Error: {error.message}</div>}
+        {error && <div style={{ color: "var(--bad-solid)" }}>Error: {error.message}</div>}
         {data && (
           <div>
             <h5>Todo item #1:</h5>
             <div>Title: <strong>{data.title}</strong></div>
-            <div>Completed status: {data.completed ? "✅ True" : "❌ False"}</div>
+            <div>Completed status: {data.completed ? "True" : "False"}</div>
           </div>
         )}
       </div>
@@ -384,7 +384,7 @@ export function FetchErrorCodesDemo() {
         return;
     }
 
-    addLog(`⏳ Sending: ${description}`);
+    addLog(`Sending: ${description}`);
 
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(6000) });
@@ -397,18 +397,18 @@ export function FetchErrorCodesDemo() {
       }
 
       const data = await response.json();
-      addLog(`✅ Success! Status: ${response.status} — Data: ${JSON.stringify(data).slice(0, 60)}...`);
+      addLog(`Success! Status: ${response.status} — Data: ${JSON.stringify(data).slice(0, 60)}...`);
     } catch (err) {
       if (err.name === "AbortError" || err.name === "TimeoutError") {
-        addLog(`⏱️ Timeout! Request took too long. (${description})`);
+        addLog(`Timeout! Request took too long. (${description})`);
       } else if (err.message.startsWith("HTTP Error")) {
         // This is from our manual throw above (4xx/5xx)
-        addLog(`🔴 HTTP Error caught in catch(): ${err.message} — ${description}`);
-        addLog(`💡 Note: Fetch did NOT auto-throw this! We had to check response.ok manually.`);
+        addLog(`HTTP Error caught in catch(): ${err.message} — ${description}`);
+        addLog(`Note: Fetch did NOT auto-throw this! We had to check response.ok manually.`);
       } else {
         // This is a real network error (DNS failure, no internet, CORS block)
-        addLog(`❌ Network Error! catch() triggered automatically: ${err.message}`);
-        addLog(`💡 Note: Only real network failures trigger the catch() block automatically in Fetch!`);
+        addLog(`Network Error! catch() triggered automatically: ${err.message}`);
+        addLog(`Note: Only real network failures trigger the catch() block automatically in Fetch!`);
       }
     } finally {
       setLoading(false);
@@ -426,8 +426,8 @@ export function FetchErrorCodesDemo() {
 
       {/* Concept explanation */}
       <div style={{ display: "flex", gap: "10px", marginBottom: "14px" }}>
-        <div style={{ flex: 1, backgroundColor: "#ffebee", border: "1px solid #ef5350", padding: "10px", borderRadius: "6px", fontSize: "12px" }}>
-          <strong style={{ color: "#c62828" }}>❌ Common Mistake</strong>
+        <div style={{ flex: 1, backgroundColor: "var(--bad-bg)", border: "1px solid var(--bad-solid)", padding: "10px", borderRadius: "6px", fontSize: "12px" }}>
+          <strong style={{ color: "var(--bad)" }}>Common Mistake</strong>
           <pre style={{ fontSize: "10px", margin: "6px 0 0", overflow: "auto" }}>{`fetch(url)
   .then(res => res.json()) // ← runs even on 404/500!
   .catch(err => {
@@ -435,8 +435,8 @@ export function FetchErrorCodesDemo() {
     // Only called for network errors
   });`}</pre>
         </div>
-        <div style={{ flex: 1, backgroundColor: "#e8f5e9", border: "1px solid #4caf50", padding: "10px", borderRadius: "6px", fontSize: "12px" }}>
-          <strong style={{ color: "#2e7d32" }}>✅ Correct Pattern</strong>
+        <div style={{ flex: 1, backgroundColor: "var(--ok-bg)", border: "1px solid var(--ok-solid)", padding: "10px", borderRadius: "6px", fontSize: "12px" }}>
+          <strong style={{ color: "var(--ok)" }}>Correct Pattern</strong>
           <pre style={{ fontSize: "10px", margin: "6px 0 0", overflow: "auto" }}>{`fetch(url)
   .then(res => {
     if (!res.ok) {
@@ -452,26 +452,26 @@ export function FetchErrorCodesDemo() {
 
       {/* Test buttons */}
       <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", marginBottom: "12px" }}>
-        <button className="demo-btn" style={{ backgroundColor: "#4caf50" }} onClick={() => testFetch("200")} disabled={loading}>
-          ✅ 200 OK
+        <button className="demo-btn" style={{ backgroundColor: "var(--ok-solid)" }} onClick={() => testFetch("200")} disabled={loading}>
+          200 OK
         </button>
-        <button className="demo-btn" style={{ backgroundColor: "#ff9800" }} onClick={() => testFetch("404")} disabled={loading}>
-          ⚠️ 404 Not Found
+        <button className="demo-btn" style={{ backgroundColor: "var(--warn-solid)" }} onClick={() => testFetch("404")} disabled={loading}>
+          404 Not Found
         </button>
-        <button className="demo-btn" style={{ backgroundColor: "#ef5350" }} onClick={() => testFetch("500")} disabled={loading}>
-          🔴 500 Server Error
+        <button className="demo-btn" style={{ backgroundColor: "var(--bad-solid)" }} onClick={() => testFetch("500")} disabled={loading}>
+          500 Server Error
         </button>
         <button className="demo-btn" style={{ backgroundColor: "#9c27b0" }} onClick={() => testFetch("network-error")} disabled={loading}>
-          💀 Network Error (DNS fail)
+          Network Error (DNS fail)
         </button>
-        <button className="demo-btn" style={{ backgroundColor: "#607d8b" }} onClick={() => setLog([])} disabled={loading}>
-          🗑️ Clear Log
+        <button className="demo-btn" style={{ backgroundColor: "var(--neutral-solid)" }} onClick={() => setLog([])} disabled={loading}>
+          Clear Log
         </button>
       </div>
 
       {/* Activity log */}
       <div style={{
-        backgroundColor: "rgba(0,0,0,0.05)",
+        backgroundColor: "var(--tint)",
         borderRadius: "6px",
         padding: "8px 12px",
         minHeight: "80px",
@@ -485,7 +485,7 @@ export function FetchErrorCodesDemo() {
         {log.map((entry, i) => (
           <div key={i} style={{
             marginTop: "4px",
-            color: entry.startsWith("✅") ? "#2e7d32" : entry.startsWith("🔴") ? "#c62828" : entry.startsWith("❌") ? "#b00020" : entry.startsWith("💡") ? "#6366f1" : "inherit",
+            color: entry.startsWith("") ? "var(--ok)" : entry.startsWith("") ? "var(--bad)" : entry.startsWith("") ? "#b00020" : entry.startsWith("") ? "#6366f1" : "inherit",
             whiteSpace: "pre-wrap"
           }}>
             {entry}

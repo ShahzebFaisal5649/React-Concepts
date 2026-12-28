@@ -1,6 +1,8 @@
 import React, { useRef, useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { topics } from "../data/topics";
+import CodeBlock from "./CodeBlock";
+import { useProgress } from "../hooks/useProgress";
 
 // Import all interactive demo components from our pages/topics directory
 import {
@@ -247,6 +249,7 @@ function RawTopicPage() {
   // 1. Ref to track the previous topic we were reading.
   // Unlike state, changing a ref does NOT cause the page to re-render.
   const prevTopicRef = useRef(null);
+  const [learned, toggleLearned] = useProgress();
   
   // 2. State to hold the name of the previous topic so we can render it.
   const [prevTopicTitle, setPrevTopicTitle] = useState(null);
@@ -267,7 +270,7 @@ function RawTopicPage() {
   if (!topic) {
     return (
       <div className="error-panel">
-        <h2>⚠️ Topic Not Found</h2>
+        <h2>Topic Not Found</h2>
         <p>We couldn't find a topic with ID: "{id}". Use the sidebar to choose a valid topic.</p>
         <Link to="/" className="home-link">Go back to home</Link>
       </div>
@@ -284,18 +287,21 @@ function RawTopicPage() {
       
       {/* Title */}
       <h2>{topic.title}</h2>
+      <button className="ghost-btn" aria-pressed={learned.includes(topic.id)} onClick={() => toggleLearned(topic.id)}>
+        {learned.includes(topic.id) ? "Learned ✓" : "Mark as learned"}
+      </button>
 
       {/* Sections 1–3 grouped with React.Fragment — no extra wrapper div in DOM */}
       <React.Fragment>
         {/* 1. Quick Summary Section */}
         <div className="topic-section summary-box">
-          <h3>💡 Quick Summary</h3>
+          <h3>Quick Summary</h3>
           <p>{topic.summary}</p>
         </div>
 
         {/* 2. How it works Section */}
         <div className="topic-section">
-          <h3>🔍 How It Works</h3>
+          <h3>How It Works</h3>
           <div className="explain-text">
             {topic.howItWorks.split("\n").map((para, index) => (
               <p key={index}>{para}</p>
@@ -305,45 +311,50 @@ function RawTopicPage() {
 
         {/* 3. Real Life Example Section */}
         <div className="topic-section analogy-box">
-          <h3>🏢 Real-Life Analogy</h3>
+          <h3>Real-Life Analogy</h3>
           <p>{topic.realLife}</p>
         </div>
       </React.Fragment>
 
       {/* 4. Code Example Section */}
       <div className="topic-section">
-        <h3>💻 Simple Code Example</h3>
-        <pre className="code-block">
-          <code>{topic.codeExample}</code>
-        </pre>
+        <h3>Simple Code Example</h3>
+        <CodeBlock code={topic.codeExample} />
       </div>
 
       {/* 5. How this app uses it Section */}
       <div className="topic-section app-usage-box">
-        <h3>🛠️ How This App Uses It</h3>
+        <h3>How This App Uses It</h3>
         <p>{topic.howThisAppUsesIt}</p>
       </div>
 
       {/* 6. What to check / outcome Section */}
       <div className="topic-section outcome-box">
-        <h3>🎯 What to Check / Expected Outcome</h3>
+        <h3>What to Check / Expected Outcome</h3>
         <p>{topic.outcomeToCheck}</p>
       </div>
 
       {/* Interactive Demonstration Area */}
       {DemoComponent && (
         <div className="topic-section demo-panel">
-          <h3>🎮 Live Interactive Demonstration</h3>
+          <h3>Live Interactive Demonstration</h3>
           <div className="demo-content">
-            <DemoComponent />
+            <DemoComponent key={topic.id} />
           </div>
         </div>
       )}
 
+      <nav className="pager" aria-label="Previous and next topic">
+        {[-1, 1].map((step) => {
+          const other = topics[topics.indexOf(topic) + step];
+          return other ? <Link key={step} to={`/topic/${other.id}`}><small>{step < 0 ? "Previous" : "Next"}</small>{other.title}</Link> : <span key={step} />;
+        })}
+      </nav>
+
       {/* Previous Topic Info Box using useRef */}
       {prevTopicTitle && (
         <div className="prev-read-footer">
-          📖 You were just reading: <span className="prev-topic-link">{prevTopicTitle}</span>
+          You were just reading: <span className="prev-topic-link">{prevTopicTitle}</span>
         </div>
       )}
     </div>

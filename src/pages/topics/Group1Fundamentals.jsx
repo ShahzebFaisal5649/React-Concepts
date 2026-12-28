@@ -49,11 +49,11 @@ export function SpaDemo() {
     <div className="demo-box">
       <p>A Single Page Application doesn't reload the HTML document when clicking links.</p>
       <div className="network-log-sim">
-        <div className="sim-header">🔄 Network Requests (Mock Monitor)</div>
+        <div className="sim-header">Network Requests (Mock Monitor)</div>
         <div className="sim-body">
           <p className="success-log">✓ Initial Load: index.html downloaded (1 request)</p>
           <p className="success-log">✓ Initial Load: main.jsx + assets downloaded</p>
-          <p className="warning-log">⚠ Clicking topics: 0 document requests made</p>
+          <p className="warning-log">Clicking topics: 0 document requests made</p>
         </div>
       </div>
       <p className="demo-instruction">
@@ -71,9 +71,9 @@ export function SpaDemo() {
 export function WhyReactDemo() {
   // A mock array of topic items to render dynamically
   const sampleItems = [
-    { id: 1, title: "Reusable Component 1", color: "#e0f7fa" },
-    { id: 2, title: "Reusable Component 2", color: "#e8f5e9" },
-    { id: 3, title: "Reusable Component 3", color: "#fff3e0" }
+    { id: 1, title: "Reusable Component 1", color: "var(--info-bg)" },
+    { id: 2, title: "Reusable Component 2", color: "var(--ok-bg)" },
+    { id: 3, title: "Reusable Component 3", color: "var(--warn-bg)" }
   ];
 
   return (

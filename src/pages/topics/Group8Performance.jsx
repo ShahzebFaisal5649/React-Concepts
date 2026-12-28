@@ -33,14 +33,14 @@ export function PreloadDemo() {
         className="demo-btn" 
         onClick={handlePreload}
         disabled={preloadActive}
-        style={{ backgroundColor: preloadActive ? "#4caf50" : "" }}
+        style={{ backgroundColor: preloadActive ? "var(--ok-solid)" : "" }}
       >
-        {preloadActive ? "✓ Preload Link Injected" : "⚡ Inject Preload Link"}
+        {preloadActive ? "✓ Preload Link Injected" : "Inject Preload Link"}
       </button>
 
       {preloadActive && (
-        <div style={{ marginTop: "10px", backgroundColor: "#e8f5e9", border: "1px solid #4caf50", padding: "10px", borderRadius: "6px", fontSize: "12px" }}>
-          <strong>✅ Preload injected!</strong> Open DevTools → Network tab → filter by "Img" and look for the unsplash.com request.
+        <div style={{ marginTop: "10px", backgroundColor: "var(--ok-bg)", border: "1px solid var(--ok-solid)", padding: "10px", borderRadius: "6px", fontSize: "12px" }}>
+          <strong>Preload injected!</strong> Open DevTools → Network tab → filter by "Img" and look for the unsplash.com request.
           It loaded at <strong>high priority</strong> before you even rendered the image tag!
           <br />
           <code style={{ fontSize: "11px" }}>{"<link rel=\"preload\" as=\"image\" href=\"unsplash.com/...\"/>"}</code>
@@ -88,15 +88,15 @@ export function PrefetchDemo() {
           .then(res => res.json())
           .then(data => {
             setPrefetchLog(prev => [
-              `✅ Prefetched "${label}" → got "${data.title?.slice(0, 40)}..."`,
+              `Prefetched "${label}" → got "${data.title?.slice(0, 40)}..."`,
               ...prev
             ]);
           })
           .catch(() => {
-            setPrefetchLog(prev => [`❌ Prefetch failed for: ${label}`, ...prev]);
+            setPrefetchLog(prev => [`Prefetch failed for: ${label}`, ...prev]);
           });
 
-        setPrefetchLog(prev => [`🔄 Prefetching: ${label} (${url})`, ...prev]);
+        setPrefetchLog(prev => [`Prefetching: ${label} (${url})`, ...prev]);
       }
     });
   };
@@ -112,7 +112,7 @@ export function PrefetchDemo() {
         onMouseEnter={handleHoverZoneEnter}
         onMouseLeave={() => setHovered(false)}
         style={{ 
-          border: `2px dashed ${hovered ? "#4caf50" : "#ff9800"}`, 
+          border: `2px dashed ${hovered ? "var(--ok-solid)" : "var(--warn-solid)"}`, 
           padding: "30px", 
           borderRadius: "8px", 
           textAlign: "center",
@@ -122,7 +122,7 @@ export function PrefetchDemo() {
         }}
       >
         <strong style={{ fontSize: "14px" }}>
-          {hovered ? "🔥 Hover detected! Prefetching sidebar topics in background..." : "👆 Hover here to simulate sidebar topic prefetch"}
+          {hovered ? "Hover detected! Prefetching sidebar topics in background..." : "Hover here to simulate sidebar topic prefetch"}
         </strong>
         <br />
         <small style={{ color: "var(--text-muted)" }}>
@@ -134,7 +134,7 @@ export function PrefetchDemo() {
       {prefetchLog.length > 0 && (
         <div style={{ 
           marginTop: "10px", 
-          backgroundColor: "rgba(0,0,0,0.05)", 
+          backgroundColor: "var(--tint)", 
           borderRadius: "6px", 
           padding: "8px 12px", 
           fontSize: "11px", 
@@ -142,9 +142,9 @@ export function PrefetchDemo() {
           maxHeight: "120px",
           overflowY: "auto"
         }}>
-          <strong>📡 Prefetch Network Log:</strong>
+          <strong>Prefetch Network Log:</strong>
           {prefetchLog.map((entry, i) => (
-            <div key={i} style={{ marginTop: "4px", color: entry.startsWith("✅") ? "#2e7d32" : "inherit" }}>{entry}</div>
+            <div key={i} style={{ marginTop: "4px", color: entry.startsWith("") ? "var(--ok)" : "inherit" }}>{entry}</div>
           ))}
         </div>
       )}
@@ -178,7 +178,7 @@ export function PreflightRequestDemo() {
       .then(() => {
         addLog("✓ Simple GET Request completed. (Check Network tab: no OPTIONS check occurred)");
       })
-      .catch((err) => addLog(`❌ Error: ${err.message}`));
+      .catch((err) => addLog(`Error: ${err.message}`));
   };
 
   // Button B: Complex request with custom header (triggers Preflight!)
@@ -194,7 +194,7 @@ export function PreflightRequestDemo() {
       .then((res) => {
         addLog(`✓ DELETE Request returned status: ${res.status}`);
       })
-      .catch((err) => addLog(`❌ Error: ${err.message}`));
+      .catch((err) => addLog(`Error: ${err.message}`));
   };
 
   return (
@@ -203,15 +203,15 @@ export function PreflightRequestDemo() {
       
       <div className="flex-row">
         <button className="demo-btn" onClick={handleSimpleRequest}>
-          🔓 Trigger Simple GET (No preflight)
+          Trigger Simple GET (No preflight)
         </button>
         
-        <button className="demo-btn" style={{ backgroundColor: "#ef5350" }} onClick={handleComplexRequest}>
-          🔒 Trigger Complex DELETE (CORS Preflight)
+        <button className="demo-btn" style={{ backgroundColor: "var(--bad-solid)" }} onClick={handleComplexRequest}>
+          Trigger Complex DELETE (CORS Preflight)
         </button>
       </div>
 
-      <div className="sim-log-box" style={{ marginTop: "12px", height: "120px", overflowY: "auto", padding: "8px", backgroundColor: "rgba(0,0,0,0.05)", borderRadius: "4px", fontSize: "11px", fontFamily: "monospace" }}>
+      <div className="sim-log-box" style={{ marginTop: "12px", height: "120px", overflowY: "auto", padding: "8px", backgroundColor: "var(--tint)", borderRadius: "4px", fontSize: "11px", fontFamily: "monospace" }}>
         <strong>Activity Logs:</strong>
         {logMessages.map((log, index) => <div key={index} style={{ margin: "4px 0" }}>{log}</div>)}
         {logMessages.length === 0 && <div style={{ color: "var(--text-muted)" }}>Waiting for button clicks...</div>}
@@ -235,15 +235,15 @@ export function PreloadPrefetchPreflightDiffDemo() {
 
   // Simulation timeline steps
   const SIM_STEPS = [
-    { time: 0,    label: "🚀 Preload fires immediately (HIGH priority — blocks nothing)", color: "#6200ee", type: "preload" },
-    { time: 300,  label: "📄 Preload: Resource downloaded to cache (ready before render)", color: "#6200ee", type: "preload" },
-    { time: 800,  label: "🌐 Page becomes idle (main content rendered)", color: "#607d8b", type: "idle" },
-    { time: 1300, label: "💤 Prefetch fires during idle time (LOW priority)", color: "#ff9800", type: "prefetch" },
-    { time: 1800, label: "💤 Prefetch: Resource quietly downloaded to cache", color: "#ff9800", type: "prefetch" },
-    { time: 2300, label: "🔒 User makes cross-origin request with custom header...", color: "#ef5350", type: "preflight" },
-    { time: 2600, label: "🛡️ Preflight: Browser sends OPTIONS check FIRST (blocks request!)", color: "#ef5350", type: "preflight" },
-    { time: 3100, label: "✓ OPTIONS approved → actual request sent → response arrives", color: "#ef5350", type: "preflight" },
-    { time: 3500, label: "✅ Simulation complete! Total delay from preflight: ~800ms extra", color: "#4caf50", type: "done" },
+    { time: 0,    label: "Preload fires immediately (HIGH priority — blocks nothing)", color: "var(--primary-color)", type: "preload" },
+    { time: 300,  label: "Preload: Resource downloaded to cache (ready before render)", color: "var(--primary-color)", type: "preload" },
+    { time: 800,  label: "Page becomes idle (main content rendered)", color: "var(--neutral-solid)", type: "idle" },
+    { time: 1300, label: "Prefetch fires during idle time (LOW priority)", color: "var(--warn-solid)", type: "prefetch" },
+    { time: 1800, label: "Prefetch: Resource quietly downloaded to cache", color: "var(--warn-solid)", type: "prefetch" },
+    { time: 2300, label: "User makes cross-origin request with custom header...", color: "var(--bad-solid)", type: "preflight" },
+    { time: 2600, label: "Preflight: Browser sends OPTIONS check FIRST (blocks request!)", color: "var(--bad-solid)", type: "preflight" },
+    { time: 3100, label: "✓ OPTIONS approved → actual request sent → response arrives", color: "var(--bad-solid)", type: "preflight" },
+    { time: 3500, label: "Simulation complete! Total delay from preflight: ~800ms extra", color: "var(--ok-solid)", type: "done" },
   ];
 
   const startSimulation = () => {
@@ -284,15 +284,15 @@ export function PreloadPrefetchPreflightDiffDemo() {
     return () => clearAllTimers();
   }, []);
 
-  const typeColor = { preload: "#6200ee", prefetch: "#ff9800", preflight: "#ef5350", idle: "#607d8b", done: "#4caf50" };
+  const typeColor = { preload: "var(--primary-color)", prefetch: "var(--warn-solid)", preflight: "var(--bad-solid)", idle: "var(--neutral-solid)", done: "var(--ok-solid)" };
 
   return (
     <div className="demo-box">
       {/* Summary cards */}
       <p>Summary diagram of preloading, prefetching, and preflights:</p>
       <div className="flex-row" style={{ gap: "10px", marginBottom: "16px" }}>
-        <div style={{ flex: 1, border: "2px solid #6200ee", padding: "10px", borderRadius: "6px", backgroundColor: "rgba(98, 0, 238, 0.04)" }}>
-          <h5 style={{ color: "#6200ee" }}>🚀 Preload</h5>
+        <div style={{ flex: 1, border: "2px solid var(--primary-color)", padding: "10px", borderRadius: "6px", backgroundColor: "rgba(98, 0, 238, 0.04)" }}>
+          <h5 style={{ color: "var(--primary-color)" }}>Preload</h5>
           <ul style={{ paddingLeft: "15px", fontSize: "11.5px", margin: 0 }}>
             <li>Runs on: Current Page</li>
             <li>Priority: <strong>High</strong></li>
@@ -300,8 +300,8 @@ export function PreloadPrefetchPreflightDiffDemo() {
             <li>Purpose: Fonts, critical CSS, hero images</li>
           </ul>
         </div>
-        <div style={{ flex: 1, border: "2px solid #ff9800", padding: "10px", borderRadius: "6px", backgroundColor: "rgba(255, 152, 0, 0.04)" }}>
-          <h5 style={{ color: "#ff9800" }}>💤 Prefetch</h5>
+        <div style={{ flex: 1, border: "2px solid var(--warn-solid)", padding: "10px", borderRadius: "6px", backgroundColor: "rgba(255, 152, 0, 0.04)" }}>
+          <h5 style={{ color: "var(--warn-solid)" }}>Prefetch</h5>
           <ul style={{ paddingLeft: "15px", fontSize: "11.5px", margin: 0 }}>
             <li>Runs on: Future Pages</li>
             <li>Priority: <strong>Low (Idle)</strong></li>
@@ -309,8 +309,8 @@ export function PreloadPrefetchPreflightDiffDemo() {
             <li>Purpose: Cache assets for next navigation</li>
           </ul>
         </div>
-        <div style={{ flex: 1, border: "2px solid #ef5350", padding: "10px", borderRadius: "6px", backgroundColor: "rgba(239, 83, 80, 0.04)" }}>
-          <h5 style={{ color: "#ef5350" }}>🛡️ Preflight</h5>
+        <div style={{ flex: 1, border: "2px solid var(--bad-solid)", padding: "10px", borderRadius: "6px", backgroundColor: "rgba(239, 83, 80, 0.04)" }}>
+          <h5 style={{ color: "var(--bad-solid)" }}>Preflight</h5>
           <ul style={{ paddingLeft: "15px", fontSize: "11.5px", margin: 0 }}>
             <li>Runs on: Cross-Origin calls</li>
             <li>Priority: <strong>Security Blocking</strong></li>
@@ -322,7 +322,7 @@ export function PreloadPrefetchPreflightDiffDemo() {
 
       {/* Visual Timing Simulator */}
       <h5 style={{ borderBottom: "1px solid var(--border-color)", paddingBottom: "6px", marginBottom: "10px" }}>
-        ⏱️ Visual Timing Simulator
+        Visual Timing Simulator
       </h5>
       <p style={{ fontSize: "12px" }}>
         Click <strong>Start</strong> to watch the timeline. Compare when Preload fires vs when Prefetch fires during idle, and how Preflight adds a blocking delay before actual requests.
@@ -333,18 +333,18 @@ export function PreloadPrefetchPreflightDiffDemo() {
           className="demo-btn" 
           onClick={startSimulation}
           disabled={simRunning}
-          style={{ backgroundColor: simRunning ? "#9e9e9e" : "#4caf50" }}
+          style={{ backgroundColor: simRunning ? "#9e9e9e" : "var(--ok-solid)" }}
         >
-          {simRunning ? "⏳ Running..." : "▶ Start Simulation"}
+          {simRunning ? "Running..." : "Start Simulation"}
         </button>
-        <button className="demo-btn" onClick={resetSimulation} style={{ backgroundColor: "#607d8b" }}>
-          🔄 Reset
+        <button className="demo-btn" onClick={resetSimulation} style={{ backgroundColor: "var(--neutral-solid)" }}>
+          Reset
         </button>
       </div>
 
       {/* Timeline visualization */}
       <div style={{
-        backgroundColor: "rgba(0,0,0,0.04)",
+        backgroundColor: "var(--tint)",
         borderRadius: "8px",
         padding: "12px",
         minHeight: "180px",
@@ -355,7 +355,7 @@ export function PreloadPrefetchPreflightDiffDemo() {
       }}>
         {simLog.length === 0 ? (
           <div style={{ color: "var(--text-muted)", textAlign: "center", paddingTop: "40px" }}>
-            Press ▶ Start to run the timing simulation...
+            Press Start to run the timing simulation...
           </div>
         ) : (
           simLog.map((entry, i) => (
@@ -390,8 +390,8 @@ export function PreloadPrefetchPreflightDiffDemo() {
       </div>
 
       {simStep >= SIM_STEPS.length && (
-        <div style={{ marginTop: "10px", padding: "10px", backgroundColor: "#e8f5e9", borderRadius: "6px", fontSize: "12px" }}>
-          <strong>✅ Key Takeaway:</strong> Preload starts at 0ms. Prefetch waits until idle (~800ms). 
+        <div style={{ marginTop: "10px", padding: "10px", backgroundColor: "var(--ok-bg)", borderRadius: "6px", fontSize: "12px" }}>
+          <strong>Key Takeaway:</strong> Preload starts at 0ms. Prefetch waits until idle (~800ms). 
           Preflight adds ~600ms of blocking delay before your actual request is even sent!
         </div>
       )}

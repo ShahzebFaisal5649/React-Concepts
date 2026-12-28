@@ -18,8 +18,8 @@ class HookRuleErrorBoundary extends React.Component {
   render() {
     if (this.state.hasError) {
       return (
-        <div style={{ marginTop: "15px", backgroundColor: "#ffebee", border: "2px solid #ef5350", padding: "12px", borderRadius: "8px", color: "#c62828" }}>
-          <h4 style={{ margin: "0 0 6px" }}>❌ React Error: Rendered more hooks than during the previous render.</h4>
+        <div style={{ marginTop: "15px", backgroundColor: "var(--bad-bg)", border: "2px solid var(--bad-solid)", padding: "12px", borderRadius: "8px", color: "var(--bad)" }}>
+          <h4 style={{ margin: "0 0 6px" }}>React Error: Rendered more hooks than during the previous render.</h4>
           <p style={{ fontSize: "12px", margin: "0 0 6px" }}>
             <strong>Actual React Error caught:</strong> <code>{this.state.errorMessage}</code>
           </p>
@@ -38,18 +38,18 @@ class HookRuleErrorBoundary extends React.Component {
 // This component INTENTIONALLY breaks the Rules of Hooks:
 // It calls useState conditionally, which causes React to crash.
 function BrokenHookComponent({ shouldViolate }) {
-  // ✅ Hook 1 — always runs
+  // Hook 1 — always runs
   const [normalCount] = useState(0);
 
-  // ❌ Hook 2 — only runs when shouldViolate is true
+  // Hook 2 — only runs when shouldViolate is true
   // This breaks the rule: hooks must be called in the same order every render.
   if (shouldViolate) {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const [conditionalVal] = useState("VIOLATION");
-    return <div style={{ color: "#c62828", fontFamily: "monospace", fontSize: "12px" }}>Rendering with violation: {conditionalVal} (count was {normalCount})</div>;
+    return <div style={{ color: "var(--bad)", fontFamily: "monospace", fontSize: "12px" }}>Rendering with violation: {conditionalVal} (count was {normalCount})</div>;
   }
 
-  return <div style={{ color: "#4caf50", fontFamily: "monospace", fontSize: "12px" }}>✅ Rendering normally (count = {normalCount})</div>;
+  return <div style={{ color: "var(--ok-solid)", fontFamily: "monospace", fontSize: "12px" }}>Rendering normally (count = {normalCount})</div>;
 }
 
 export function WhatIsHookDemo() {
@@ -76,20 +76,20 @@ export function WhatIsHookDemo() {
           className="demo-btn"
           onClick={triggerViolation}
           disabled={showViolation}
-          style={{ backgroundColor: showViolation ? "#9e9e9e" : "#ef5350" }}
+          style={{ backgroundColor: showViolation ? "#9e9e9e" : "var(--bad-solid)" }}
         >
-          💥 Trigger Hook Rule Violation
+          Trigger Hook Rule Violation
         </button>
         <button 
           className="demo-btn"
           onClick={resetDemo}
-          style={{ backgroundColor: "#4caf50" }}
+          style={{ backgroundColor: "var(--ok-solid)" }}
         >
-          🔄 Reset Demo
+          Reset Demo
         </button>
       </div>
 
-      <div style={{ marginTop: "14px", padding: "10px", backgroundColor: "rgba(0,0,0,0.04)", borderRadius: "6px", fontSize: "12px", fontFamily: "monospace" }}>
+      <div style={{ marginTop: "14px", padding: "10px", backgroundColor: "var(--tint)", borderRadius: "6px", fontSize: "12px", fontFamily: "monospace" }}>
         <strong>What happens:</strong><br />
         1st render: <code>useState(0)</code> runs → index 0. Then <code>if(true)</code> → <code>useState("VIOLATION")</code> runs → index 1.<br />
         2nd render (after state update): <code>useState(0)</code> runs → index 0. Then <code>if(false)</code> → the 2nd hook is skipped!<br />
@@ -165,9 +165,9 @@ export function UseStateDemo() {
     <div className="demo-box" style={{ textAlign: "center" }}>
       <h3 style={{ fontSize: "28px", margin: "10px 0" }}>{count}</h3>
       <div className="flex-row" style={{ justifyContent: "center" }}>
-        <button className="demo-btn" onClick={() => setCount(count - 1)}>➖ Decrease</button>
-        <button className="demo-btn" onClick={() => setCount(0)}>🔄 Reset</button>
-        <button className="demo-btn" onClick={() => setCount(count + 1)}>➕ Increase</button>
+        <button className="demo-btn" onClick={() => setCount(count - 1)}>Decrease</button>
+        <button className="demo-btn" onClick={() => setCount(0)}>Reset</button>
+        <button className="demo-btn" onClick={() => setCount(count + 1)}>Increase</button>
       </div>
     </div>
   );
@@ -255,7 +255,7 @@ export function UseEffectDemo() {
 
       {/* ---------- Demo A: Browser Tab Title ---------- */}
       <h5 style={{ marginBottom: "8px", borderBottom: "1px solid var(--border-color)", paddingBottom: "6px" }}>
-        🅰 Side Effect: Updating the Browser Tab Title
+        Side Effect: Updating the Browser Tab Title
       </h5>
       <p>Switching tabs below triggers a <code>useEffect</code> that updates your browser's page title:</p>
       
@@ -272,8 +272,8 @@ export function UseEffectDemo() {
         ))}
       </div>
 
-      <div className="sim-log-box" style={{ padding: "8px", backgroundColor: "rgba(0,0,0,0.05)", borderRadius: "4px", fontSize: "12px", fontFamily: "monospace", marginBottom: "20px" }}>
-        ⚙️ Effect Log: {titleLog}
+      <div className="sim-log-box" style={{ padding: "8px", backgroundColor: "var(--tint)", borderRadius: "4px", fontSize: "12px", fontFamily: "monospace", marginBottom: "20px" }}>
+        Effect Log: {titleLog}
       </div>
 
       <p className="demo-instruction">
@@ -282,7 +282,7 @@ export function UseEffectDemo() {
 
       {/* ---------- Demo B: Interval Timer with Cleanup ---------- */}
       <h5 style={{ margin: "20px 0 8px", borderBottom: "1px solid var(--border-color)", paddingBottom: "6px" }}>
-        🅱 Side Effect: setInterval Timer — with Cleanup
+        Side Effect: setInterval Timer — with Cleanup
       </h5>
       <p>
         Starting a timer is a side effect. If we forget to clean it up, it <strong>keeps ticking in the background</strong> even
@@ -292,21 +292,21 @@ export function UseEffectDemo() {
       <div className="flex-row" style={{ alignItems: "center", gap: "15px", marginBottom: "10px" }}>
         <button
           className="demo-btn"
-          style={{ backgroundColor: timerOn ? "#ef5350" : "#4caf50" }}
+          style={{ backgroundColor: timerOn ? "var(--bad-solid)" : "var(--ok-solid)" }}
           onClick={() => setTimerOn(prev => !prev)}
         >
-          {timerOn ? "⏹ Stop Timer (runs cleanup)" : "▶ Start Timer (registers interval)"}
+          {timerOn ? "Stop Timer (runs cleanup)" : "Start Timer (registers interval)"}
         </button>
         <button className="demo-btn" style={{ backgroundColor: "#9e9e9e" }} onClick={() => setSeconds(0)}>
           Reset
         </button>
         <div className="sim-log-box" style={{ padding: "8px 14px", fontFamily: "monospace", fontSize: "14px", fontWeight: "bold", minWidth: "90px", textAlign: "center" }}>
-          ⏱ {seconds}s
+          {seconds}s
         </div>
       </div>
 
-      <div style={{ backgroundColor: "rgba(0,0,0,0.04)", borderRadius: "6px", padding: "10px", fontSize: "12px", fontFamily: "monospace", marginBottom: "20px" }}>
-        <div>Status: <strong style={{ color: timerOn ? "#4caf50" : "#ef5350" }}>{timerOn ? "🟢 Interval RUNNING" : "🔴 Interval CLEARED (cleanup ran)"}</strong></div>
+      <div style={{ backgroundColor: "var(--tint)", borderRadius: "6px", padding: "10px", fontSize: "12px", fontFamily: "monospace", marginBottom: "20px" }}>
+        <div>Status: <strong style={{ color: timerOn ? "var(--ok-solid)" : "var(--bad-solid)" }}>{timerOn ? "Interval RUNNING" : "Interval CLEARED (cleanup ran)"}</strong></div>
       </div>
 
       {/* ---------- Demo C: Window Resize Listener with Cleanup ---------- */}
@@ -321,19 +321,19 @@ export function UseEffectDemo() {
       <div className="flex-row" style={{ alignItems: "center", gap: "15px", marginBottom: "10px" }}>
         <button
           className="demo-btn"
-          style={{ backgroundColor: listeningResize ? "#ef5350" : "#2196f3" }}
+          style={{ backgroundColor: listeningResize ? "var(--bad-solid)" : "var(--info-solid)" }}
           onClick={() => setListeningResize(prev => !prev)}
         >
-          {listeningResize ? "🛑 Remove Listener (cleanup)" : "👂 Add Resize Listener"}
+          {listeningResize ? "Remove Listener (cleanup)" : "Add Resize Listener"}
         </button>
         <div className="sim-log-box" style={{ padding: "8px 14px", fontFamily: "monospace", fontSize: "13px", minWidth: "160px", textAlign: "center" }}>
           Window Width: <strong>{windowWidth}px</strong>
         </div>
       </div>
 
-      <div style={{ backgroundColor: "rgba(0,0,0,0.04)", borderRadius: "6px", padding: "10px", fontSize: "12px", fontFamily: "monospace", marginBottom: "20px" }}>
-        Listener: <strong style={{ color: listeningResize ? "#4caf50" : "#ef5350" }}>
-          {listeningResize ? "🟢 ACTIVE — resize your window!" : "🔴 REMOVED — resize does nothing"}
+      <div style={{ backgroundColor: "var(--tint)", borderRadius: "6px", padding: "10px", fontSize: "12px", fontFamily: "monospace", marginBottom: "20px" }}>
+        Listener: <strong style={{ color: listeningResize ? "var(--ok-solid)" : "var(--bad-solid)" }}>
+          {listeningResize ? "ACTIVE — resize your window!" : "REMOVED — resize does nothing"}
         </strong>
       </div>
 
@@ -351,10 +351,10 @@ export function UseEffectDemo() {
       </p>
 
       {/* Simple stale closure concept box */}
-      <div style={{ backgroundColor: "rgba(99, 102, 241, 0.08)", border: "1px solid #6366f1", borderRadius: "6px", padding: "12px", fontSize: "12px", marginBottom: "14px" }}>
-        <strong>🍦 Easy analogy: The Ice Cream Scoop Problem</strong>
+      <div style={{ backgroundColor: "var(--info-bg)", border: "1px solid #6366f1", borderRadius: "6px", padding: "12px", fontSize: "12px", marginBottom: "14px" }}>
+        <strong>Easy analogy: The Ice Cream Scoop Problem</strong>
         <p style={{ margin: "6px 0 0" }}>
-          Imagine you take a photo 📷 of an ice cream scoop. Then someone eats half of it. 
+          Imagine you take a photo of an ice cream scoop. Then someone eats half of it. 
           Your photo still shows the <em>full scoop</em> — because the photo was taken earlier and can't update itself.
           <br /><br />
           <code>useEffect</code> with <code>[]</code> is like that photo. It captures the state value at mount-time and <strong>never re-reads it</strong>, 
@@ -365,7 +365,7 @@ export function UseEffectDemo() {
       <div className="flex-row" style={{ gap: "15px", alignItems: "flex-start", marginBottom: "12px" }}>
         <div style={{ flex: 1 }}>
           <p style={{ fontSize: "12px", margin: "0 0 8px" }}>
-            <strong>🧊 Stale counter</strong> — increment it, but the effect won't see the new value:
+            <strong>Stale counter</strong> — increment it, but the effect won't see the new value:
           </p>
           <div className="flex-row" style={{ gap: "8px" }}>
             <button className="demo-btn" onClick={() => setFrozenCount(prev => prev + 1)}>
@@ -376,32 +376,32 @@ export function UseEffectDemo() {
             {staleMsg}
           </div>
           <p style={{ fontSize: "11px", color: "#b45309", marginTop: "6px" }}>
-            ⬆ This interval captured <code>frozenCount = 0</code> at mount. <br />
+            This interval captured <code>frozenCount = 0</code> at mount. <br />
             No matter how many times you increment, it's stuck!
           </p>
         </div>
 
         <div style={{ flex: 1 }}>
           <p style={{ fontSize: "12px", margin: "0 0 8px" }}>
-            <strong>✅ Live counter</strong> (correct — uses functional update, not captured variable):
+            <strong>Live counter</strong> (correct — uses functional update, not captured variable):
           </p>
           <div className="flex-row" style={{ gap: "8px" }}>
-            <button className="demo-btn" style={{ backgroundColor: "#4caf50" }} onClick={() => setLiveCount(prev => prev + 1)}>
+            <button className="demo-btn" style={{ backgroundColor: "var(--ok-solid)" }} onClick={() => setLiveCount(prev => prev + 1)}>
               Increment ({liveCount})
             </button>
           </div>
-          <div className="sim-log-box" style={{ marginTop: "10px", padding: "8px", fontSize: "12px", fontFamily: "monospace", backgroundColor: "#e8f5e9" }}>
+          <div className="sim-log-box" style={{ marginTop: "10px", padding: "8px", fontSize: "12px", fontFamily: "monospace", backgroundColor: "var(--ok-bg)" }}>
             Live count is always current: <strong>{liveCount}</strong>
           </div>
           <p style={{ fontSize: "11px", color: "#166534", marginTop: "6px" }}>
-            ⬆ This just reads state from React's render cycle directly — always fresh!
+            This just reads state from React's render cycle directly — always fresh!
           </p>
         </div>
       </div>
 
       {/* Step-by-step breakdown */}
-      <div style={{ backgroundColor: "rgba(0,0,0,0.04)", borderRadius: "6px", padding: "12px", fontSize: "12px", marginBottom: "12px" }}>
-        <strong>🔍 Step-by-step breakdown of what happens:</strong>
+      <div style={{ backgroundColor: "var(--tint)", borderRadius: "6px", padding: "12px", fontSize: "12px", marginBottom: "12px" }}>
+        <strong>Step-by-step breakdown of what happens:</strong>
         <ol style={{ paddingLeft: "16px", margin: "8px 0 0" }}>
           <li>Component mounts → <code>useEffect</code> runs with <code>[]</code> (runs once)</li>
           <li>The interval callback captures <code>frozenCount = 0</code> in its closure (like a photo)</li>
@@ -478,7 +478,7 @@ export function UseRefDemo() {
         This is useful for tracking values (like render counts or timers) silently in the background.
       </p>
       <div style={{ display: "flex", gap: "12px" }}>
-        <div style={{ flex: 1, padding: "12px", border: "1px dashed var(--border-color)", borderRadius: "8px", backgroundColor: "rgba(0,0,0,0.02)" }}>
+        <div style={{ flex: 1, padding: "12px", border: "1px dashed var(--border-color)", borderRadius: "8px", backgroundColor: "var(--tint)" }}>
           <strong>useRef counter:</strong><br />
           <span style={{ fontFamily: "monospace", fontSize: "14px" }}>mutationCountRef.current = {mutationCountRef.current}</span><br />
           <small style={{ color: "var(--text-muted)" }}>(updates silently — this number only shows when state forces a re-render)</small>
@@ -488,7 +488,7 @@ export function UseRefDemo() {
         Increment Ref Counter (triggers forced display refresh)
       </button>
       <p style={{ fontSize: "11px", color: "var(--text-muted)", marginTop: "6px" }}>
-        ℹ️ This component has re-rendered <strong>{renderCountRef.current}</strong> time(s) in total.
+        This component has re-rendered <strong>{renderCountRef.current}</strong> time(s) in total.
         Notice the ref counter tracks every increment accurately even though the ref update itself didn't re-render anything.
       </p>
 
@@ -508,9 +508,9 @@ const MemoizedChild = React.memo(function MemoizedChild({ onClick, buttonName })
   renderCount.current = renderCount.current + 1;
 
   return (
-    <div style={{ padding: "12px", border: "1px dashed #4caf50", borderRadius: "8px", backgroundColor: "rgba(76, 175, 80, 0.05)", flex: 1 }}>
-      <h5>🌿 Memoized Child Button Component</h5>
-      <p>Times Rendered: <strong style={{ color: "#4caf50" }}>{renderCount.current}</strong></p>
+    <div style={{ padding: "12px", border: "1px dashed var(--ok-solid)", borderRadius: "8px", backgroundColor: "rgba(76, 175, 80, 0.05)", flex: 1 }}>
+      <h5>Memoized Child Button Component</h5>
+      <p>Times Rendered: <strong style={{ color: "var(--ok-solid)" }}>{renderCount.current}</strong></p>
       <button className="demo-btn" onClick={onClick}>{buttonName}</button>
     </div>
   );
@@ -619,7 +619,7 @@ export function UseMemoDemo() {
         </div>
 
         {/* Right Calculation Display */}
-        <div style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.03)", padding: "12px", borderRadius: "8px" }}>
+        <div style={{ flex: 1, backgroundColor: "var(--tint)", padding: "12px", borderRadius: "8px" }}>
           <h4>Filtered Results</h4>
           <p style={{ fontSize: "12px" }}>Calculations Run: <strong style={{ color: "var(--accent-color)" }}>{calculationCountRef.current}</strong></p>
           <ul style={{ paddingLeft: "20px", fontSize: "13px" }}>
@@ -658,7 +658,7 @@ export function UseContextDemo() {
           backgroundColor: theme === "dark" ? "#1e1e1e" : "#f5f5f5",
           color: theme === "dark" ? "#ffffff" : "#000000"
         }}>
-          <h5>🎨 Theme Context</h5>
+          <h5>Theme Context</h5>
           <p>Current Active Theme: <strong>{theme.toUpperCase()}</strong></p>
           <button className="demo-btn" onClick={toggleTheme}>Switch Theme</button>
         </div>
@@ -669,9 +669,9 @@ export function UseContextDemo() {
           padding: "12px", 
           borderRadius: "8px", 
           border: "1px solid var(--border-color)",
-          backgroundColor: "rgba(0,0,0,0.02)"
+          backgroundColor: "var(--tint)"
         }}>
-          <h5>👤 User Context</h5>
+          <h5>User Context</h5>
           {loading ? (
             <p>Loading user profile...</p>
           ) : user ? (

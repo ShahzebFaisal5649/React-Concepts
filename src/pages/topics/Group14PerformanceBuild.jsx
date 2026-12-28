@@ -10,8 +10,8 @@ const MockHeavyChart = React.lazy(() => {
     setTimeout(() => {
       resolve({
         default: () => (
-          <div style={{ padding: "15px", backgroundColor: "#e8f5e9", border: "1px solid #81c784", borderRadius: "8px" }}>
-            <h5>📈 Dynamic Analytical Data Chart</h5>
+          <div style={{ padding: "15px", backgroundColor: "var(--ok-bg)", border: "1px solid #81c784", borderRadius: "8px" }}>
+            <h5>Dynamic Analytical Data Chart</h5>
             <p>This component chunk was downloaded on-demand and loaded successfully!</p>
           </div>
         )
@@ -28,12 +28,12 @@ export function LazySuspenseDemo() {
       <p>Click below to lazy load the heavy analytics component dynamically using React.lazy and Suspense:</p>
       
       <button className="demo-btn" onClick={() => setLoadChart(true)} disabled={loadChart}>
-        {loadChart ? "Bundle Loaded" : "⚡ Load Dynamic Chart Bundle"}
+        {loadChart ? "Bundle Loaded" : "Load Dynamic Chart Bundle"}
       </button>
 
       <div style={{ marginTop: "12px" }}>
         {loadChart && (
-          <Suspense fallback={<div className="loading-spinner">⏳ Downloading split JS chunk bundle...</div>}>
+          <Suspense fallback={<div className="loading-spinner">Downloading split JS chunk bundle...</div>}>
             <MockHeavyChart />
           </Suspense>
         )}
@@ -62,15 +62,15 @@ export function CodeSplittingDemo() {
         {/* Visual code chunks container */}
         <div style={{ flex: 1 }}>
           <strong>Assets Directory:</strong>
-          <div style={{ border: "1px solid var(--border-color)", padding: "10px", borderRadius: "6px", backgroundColor: "rgba(0,0,0,0.02)", fontFamily: "monospace", fontSize: "11.5px", display: "flex", flexDirection: "column", gap: "5px" }}>
-            <div style={{ padding: "4px", backgroundColor: "#e0e0e0", color: "#333", borderRadius: "3px" }}>📦 main.js (120KB)</div>
-            <div style={{ padding: "4px", backgroundColor: activeChunk === "notes" ? "#6200ee" : "#e0e0e0", color: activeChunk === "notes" ? "#fff" : "#333", borderRadius: "3px", transition: "all 0.3s" }}>📦 notes-chunk.js (25KB)</div>
-            <div style={{ padding: "4px", backgroundColor: activeChunk === "next" ? "#6200ee" : "#e0e0e0", color: activeChunk === "next" ? "#fff" : "#333", borderRadius: "3px", transition: "all 0.3s" }}>📦 nextjs-chunk.js (45KB)</div>
+          <div style={{ border: "1px solid var(--border-color)", padding: "10px", borderRadius: "6px", backgroundColor: "var(--tint)", fontFamily: "monospace", fontSize: "11.5px", display: "flex", flexDirection: "column", gap: "5px" }}>
+            <div style={{ padding: "4px", backgroundColor: "#e0e0e0", color: "#333", borderRadius: "3px" }}>main.js (120KB)</div>
+            <div style={{ padding: "4px", backgroundColor: activeChunk === "notes" ? "var(--primary-color)" : "#e0e0e0", color: activeChunk === "notes" ? "#fff" : "#333", borderRadius: "3px", transition: "all 0.3s" }}>notes-chunk.js (25KB)</div>
+            <div style={{ padding: "4px", backgroundColor: activeChunk === "next" ? "var(--primary-color)" : "#e0e0e0", color: activeChunk === "next" ? "#fff" : "#333", borderRadius: "3px", transition: "all 0.3s" }}>nextjs-chunk.js (45KB)</div>
           </div>
         </div>
 
         {/* Network Monitor */}
-        <div style={{ flex: 1, padding: "10px", backgroundColor: "rgba(0,0,0,0.05)", borderRadius: "6px" }}>
+        <div style={{ flex: 1, padding: "10px", backgroundColor: "var(--tint)", borderRadius: "6px" }}>
           <h5>Network Stream Requests:</h5>
           <div style={{ fontFamily: "monospace", fontSize: "11px" }}>
             <div>GET /index.html (200 OK)</div>
@@ -99,13 +99,13 @@ export function ViteVsCraDemo() {
           <strong>Server Startup Speed (seconds):</strong>
           <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "4px" }}>
             <span style={{ width: "80px" }}>Vite:</span>
-            <div style={{ flex: 1, height: "15px", backgroundColor: "#4caf50", width: "15%", borderRadius: "3px" }}></div>
-            <span>0.3s 🚀</span>
+            <div style={{ flex: 1, height: "15px", backgroundColor: "var(--ok-solid)", width: "15%", borderRadius: "3px" }}></div>
+            <span>0.3s </span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "4px" }}>
             <span style={{ width: "80px" }}>CRA:</span>
-            <div style={{ flex: 1, height: "15px", backgroundColor: "#ff9800", width: "80%", borderRadius: "3px" }}></div>
-            <span>8.5s 🐢</span>
+            <div style={{ flex: 1, height: "15px", backgroundColor: "var(--warn-solid)", width: "80%", borderRadius: "3px" }}></div>
+            <span>8.5s </span>
           </div>
         </div>
 
@@ -114,12 +114,12 @@ export function ViteVsCraDemo() {
           <strong>Hot Module Replacement (HMR) Time (ms):</strong>
           <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "4px" }}>
             <span style={{ width: "80px" }}>Vite:</span>
-            <div style={{ flex: 1, height: "15px", backgroundColor: "#4caf50", width: "5%", borderRadius: "3px" }}></div>
+            <div style={{ flex: 1, height: "15px", backgroundColor: "var(--ok-solid)", width: "5%", borderRadius: "3px" }}></div>
             <span>15ms</span>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "4px" }}>
             <span style={{ width: "80px" }}>CRA:</span>
-            <div style={{ flex: 1, height: "15px", backgroundColor: "#ff9800", width: "65%", borderRadius: "3px" }}></div>
+            <div style={{ flex: 1, height: "15px", backgroundColor: "var(--warn-solid)", width: "65%", borderRadius: "3px" }}></div>
             <span>1200ms</span>
           </div>
         </div>
@@ -140,10 +140,10 @@ export function EnvVariablesDemo() {
     <div className="demo-box">
       <p>Vite extracts configuration from <code>.env</code> files. Below is the live variables metadata configuration loaded in your current browser runner:</p>
       
-      <div style={{ fontFamily: "monospace", fontSize: "12px", backgroundColor: "rgba(0,0,0,0.04)", padding: "10px", borderRadius: "6px", border: "1px solid var(--border-color)" }}>
-        <div>🌏 <strong>import.meta.env.MODE:</strong> "{envMode}"</div>
-        <div style={{ marginTop: "6px" }}>🛠️ <strong>import.meta.env.DEV status:</strong> {devStatus ? "true (Development Mode)" : "false (Production Build)"}</div>
-        <div style={{ marginTop: "6px" }}>🔑 <strong>import.meta.env.VITE_API_URL:</strong> {import.meta.env.VITE_API_URL || "undefined (Not configured)"}</div>
+      <div style={{ fontFamily: "monospace", fontSize: "12px", backgroundColor: "var(--tint)", padding: "10px", borderRadius: "6px", border: "1px solid var(--border-color)" }}>
+        <div><strong>import.meta.env.MODE:</strong> "{envMode}"</div>
+        <div style={{ marginTop: "6px" }}><strong>import.meta.env.DEV status:</strong> {devStatus ? "true (Development Mode)" : "false (Production Build)"}</div>
+        <div style={{ marginTop: "6px" }}><strong>import.meta.env.VITE_API_URL:</strong> {import.meta.env.VITE_API_URL || "undefined (Not configured)"}</div>
       </div>
     </div>
   );
@@ -164,7 +164,7 @@ export function FolderStructureDemo() {
         <button className="demo-btn" style={{ padding: "6px 12px", fontSize: "12px" }} onClick={() => setStructType("feature")}>Feature-based structure</button>
       </div>
 
-      <pre style={{ padding: "12px", backgroundColor: "rgba(0,0,0,0.05)", borderRadius: "8px", fontSize: "11px", fontFamily: "monospace", margin: 0 }}>
+      <pre style={{ padding: "12px", backgroundColor: "var(--tint)", borderRadius: "8px", fontSize: "11px", fontFamily: "monospace", margin: 0 }}>
         {structType === "layer" ? (
 `src/
 ├── components/

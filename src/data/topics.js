@@ -201,7 +201,7 @@ function Confirm() {
     group: "Group 2 — Components",
     summary: "JSX is an HTML-like syntax we use in React files. Under the hood, JSX gets transformed into plain JavaScript functions (`React.createElement`) because browsers cannot read JSX.",
     howItWorks: "When you write JSX code, a compiler (like Babel or Vite's ESBuild) converts it before running. Writing `<button>Click</button>` in JSX is exactly the same as writing `React.createElement('button', null, 'Click')` in pure JavaScript.",
-    realLife: "Using emojis vs writing words. Typing a thumbs-up emoji 👍 is faster and easier for humans, but it compiles to a computer-coded character value like 'U+1F44D' under the hood.",
+    realLife: "Using emojis vs writing words. Typing a thumbs-up emoji is faster and easier for humans, but it compiles to a computer-coded character value like 'U+1F44D' under the hood.",
     codeExample: `// What you write (JSX):
 const jsxBtn = <button className="btn">Hello</button>;
 

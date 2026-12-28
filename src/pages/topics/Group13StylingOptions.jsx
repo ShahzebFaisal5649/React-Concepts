@@ -19,7 +19,7 @@ export function CssModulesDemo() {
         </div>
 
         {/* Dynamic Card Display */}
-        <div style={{ flex: 2, padding: "12px", border: "1px solid var(--border-color)", borderRadius: "8px", backgroundColor: "rgba(0,0,0,0.02)" }}>
+        <div style={{ flex: 2, padding: "12px", border: "1px solid var(--border-color)", borderRadius: "8px", backgroundColor: "var(--tint)" }}>
           <div className={toggleModuleHash ? "Button_card__z8q9p" : "card"}>
             <span style={{ fontSize: "11px", color: "var(--text-muted)", display: "block" }}>
               Class Assigned: <code>{toggleModuleHash ? "styles.card (Button_card__z8q9p)" : ".card"}</code>
@@ -116,7 +116,7 @@ export function TailwindCssDemo() {
 export function InlineStylesDemo() {
   const [padding, setPadding] = useState(15);
   const [bgAlpha, setBgAlpha] = useState(20);
-  const [textColor, setTextColor] = useState("#6200ee");
+  const [textColor, setTextColor] = useState("var(--primary-color)");
 
   const computedStyle = {
     padding: `${padding}px`,
@@ -173,9 +173,9 @@ export function InlineStylesDemo() {
               onChange={(e) => setTextColor(e.target.value)}
               style={{ width: "100%", padding: "6px", backgroundColor: "var(--main-bg)", color: "var(--text-color)", border: "1px solid var(--border-color)" }}
             >
-              <option value="#6200ee">Purple (#6200ee)</option>
+              <option value="var(--primary-color)">Purple (#6200ee)</option>
               <option value="#ff007f">Pink (#ff007f)</option>
-              <option value="#4caf50">Green (#4caf50)</option>
+              <option value="var(--ok-solid)">Green (#4caf50)</option>
             </select>
           </div>
         </div>

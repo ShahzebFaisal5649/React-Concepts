@@ -46,12 +46,12 @@ export function ControlledFormsDemo() {
           </div>
         </div>
 
-        <div style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.02)", padding: "12px", borderRadius: "8px", border: "1px dashed var(--border-color)" }}>
-          <h5>📊 Form State Monitoring:</h5>
+        <div style={{ flex: 1, backgroundColor: "var(--tint)", padding: "12px", borderRadius: "8px", border: "1px dashed var(--border-color)" }}>
+          <h5>Form State Monitoring:</h5>
           <div>Username: <strong>"{formData.username}"</strong></div>
           <div>Email: <strong>"{formData.email}"</strong></div>
           <div style={{ marginTop: "12px", color: "var(--accent-color)" }}>
-            ⌨️ Total Keystroke Renders: <strong>{renders}</strong>
+            Total Keystroke Renders: <strong>{renders}</strong>
           </div>
         </div>
       </div>
@@ -91,7 +91,7 @@ export function ReactHookFormDemo() {
                 className="demo-input"
                 style={{ width: "100%", padding: "8px", borderRadius: "4px", border: "1px solid var(--border-color)" }}
               />
-              {errors.nickname && <span style={{ color: "#ef5350", fontSize: "11px" }}>Nickname is required (min 3 chars).</span>}
+              {errors.nickname && <span style={{ color: "var(--bad-solid)", fontSize: "11px" }}>Nickname is required (min 3 chars).</span>}
             </div>
 
             <div className="form-group" style={{ marginTop: "10px" }}>
@@ -103,15 +103,15 @@ export function ReactHookFormDemo() {
                 className="demo-input"
                 style={{ width: "100%", padding: "8px", borderRadius: "4px", border: "1px solid var(--border-color)", marginBottom: "8px" }}
               />
-              {errors.phone && <span style={{ color: "#ef5350", fontSize: "11px" }}>Phone number is required.</span>}
+              {errors.phone && <span style={{ color: "var(--bad-solid)", fontSize: "11px" }}>Phone number is required.</span>}
             </div>
 
             <button type="submit" className="demo-btn" style={{ width: "100%" }}>Submit Form</button>
           </form>
         </div>
 
-        <div style={{ flex: 1, backgroundColor: "rgba(0,0,0,0.02)", padding: "12px", borderRadius: "8px", border: "1px dashed var(--border-color)" }}>
-          <h5>📊 React Hook Form Monitor:</h5>
+        <div style={{ flex: 1, backgroundColor: "var(--tint)", padding: "12px", borderRadius: "8px", border: "1px dashed var(--border-color)" }}>
+          <h5>React Hook Form Monitor:</h5>
           <div>Component Renders: <strong>{renderCountRef.current}</strong></div>
           <div style={{ marginTop: "10px" }}>
             <strong>Submitted Payload:</strong>
@@ -155,7 +155,7 @@ export function FormValidationDemo() {
 
     setManualErrors(errors);
     if (Object.keys(errors).length === 0) {
-      setSuccessMsg("Manual validation passed successfully! 🎉");
+      setSuccessMsg("Manual validation passed successfully! ");
     }
   };
 
@@ -174,7 +174,7 @@ export function FormValidationDemo() {
       });
       setZodErrors(formatted);
     } else {
-      setSuccessMsg("Zod Schema validation passed successfully! 🚀");
+      setSuccessMsg("Zod Schema validation passed successfully! ");
     }
   };
 
@@ -223,9 +223,9 @@ export function FormValidationDemo() {
         <div style={{ flex: 1 }}>
           <h5>Form A: Manual Validation</h5>
           <button className="demo-btn" style={{ width: "100%", padding: "6px", marginBottom: "8px" }} onClick={handleManualSubmit}>Run Manual checks</button>
-          <div className="sim-log-box" style={{ fontSize: "11px", minHeight: "60px", backgroundColor: "#fffde7" }}>
-            {manualErrors.email && <div style={{ color: "#ef5350" }}>Email: {manualErrors.email}</div>}
-            {manualErrors.age && <div style={{ color: "#ef5350" }}>Age: {manualErrors.age}</div>}
+          <div className="sim-log-box" style={{ fontSize: "11px", minHeight: "60px", backgroundColor: "var(--warn-bg)" }}>
+            {manualErrors.email && <div style={{ color: "var(--bad-solid)" }}>Email: {manualErrors.email}</div>}
+            {manualErrors.age && <div style={{ color: "var(--bad-solid)" }}>Age: {manualErrors.age}</div>}
             {Object.keys(manualErrors).length === 0 && <div>No manual errors found.</div>}
           </div>
         </div>
@@ -233,10 +233,10 @@ export function FormValidationDemo() {
         {/* Zod Schema Panel */}
         <div style={{ flex: 1 }}>
           <h5>Form B: Zod Schema Validation</h5>
-          <button className="demo-btn" style={{ width: "100%", padding: "6px", marginBottom: "8px", backgroundColor: "#2196f3" }} onClick={handleZodSubmit}>Run Zod checks</button>
-          <div className="sim-log-box" style={{ fontSize: "11px", minHeight: "60px", backgroundColor: "#ffebee" }}>
-            {zodErrors.email && <div style={{ color: "#ef5350" }}>Email: {zodErrors.email}</div>}
-            {zodErrors.age && <div style={{ color: "#ef5350" }}>Age: {zodErrors.age}</div>}
+          <button className="demo-btn" style={{ width: "100%", padding: "6px", marginBottom: "8px", backgroundColor: "var(--info-solid)" }} onClick={handleZodSubmit}>Run Zod checks</button>
+          <div className="sim-log-box" style={{ fontSize: "11px", minHeight: "60px", backgroundColor: "var(--bad-bg)" }}>
+            {zodErrors.email && <div style={{ color: "var(--bad-solid)" }}>Email: {zodErrors.email}</div>}
+            {zodErrors.age && <div style={{ color: "var(--bad-solid)" }}>Age: {zodErrors.age}</div>}
             {Object.keys(zodErrors).length === 0 && <div>No Zod errors found.</div>}
           </div>
         </div>

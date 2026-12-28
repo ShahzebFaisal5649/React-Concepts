@@ -18,7 +18,6 @@ const SidebarContainer = styled.aside`
   left: 0;
   top: 70px;
   overflow-y: auto;
-  transition: all 0.3s ease;
   z-index: 100;
 `;
 
@@ -55,7 +54,7 @@ const StyledTopicItem = styled.li`
 const SidebarLink = styled(NavLink)`
   display: block;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: 3px;
   color: var(--text-color);
   text-decoration: none;
   font-size: 13.5px;
@@ -64,8 +63,7 @@ const SidebarLink = styled(NavLink)`
 
   &:hover {
     background-color: var(--hover-bg);
-    transform: translateX(4px);
-  }
+      }
 
   &.active {
     background-color: var(--active-bg);
@@ -77,7 +75,7 @@ const SidebarLink = styled(NavLink)`
 const SidebarFooter = styled.div`
   padding: 16px;
   border-top: 1px solid var(--border-color);
-  background-color: rgba(0, 0, 0, 0.05);
+  background-color: var(--tint);
   font-size: 12px;
 `;
 
@@ -117,7 +115,7 @@ const TopicItem = React.memo(function TopicItem({ topic, onClick }) {
         to={`/topic/${topic.id}`}
         onClick={() => onClick(topic.id)}
       >
-        📄 {topic.title}
+        {topic.title}
       </SidebarLink>
     </StyledTopicItem>
   );
@@ -150,8 +148,9 @@ export const Sidebar = React.memo(function Sidebar({ topics, onTopicSelect }) {
   }, {});
 
   return (
-    <SidebarContainer>
+    <SidebarContainer className="sidebar">
       <SidebarScrollArea>
+        {topics.length === 0 && <p style={{ color: "var(--text-muted)" }}>No topics match your search.</p>}
         {Object.keys(groupedTopics).map((groupName) => (
           <GroupSection key={groupName}>
             <GroupHeader>{groupName}</GroupHeader>
@@ -175,7 +174,7 @@ export const Sidebar = React.memo(function Sidebar({ topics, onTopicSelect }) {
           <SidebarList>
             <StyledTopicItem>
               <SidebarLink to="/notes" onClick={() => onTopicSelect("notes")}>
-                📝 My Notes (Private)
+                My Notes (Private)
               </SidebarLink>
             </StyledTopicItem>
           </SidebarList>
@@ -186,10 +185,10 @@ export const Sidebar = React.memo(function Sidebar({ topics, onTopicSelect }) {
       <SidebarFooter>
         {user ? (
           <UserProfileBox>
-            <div className="profile-title">API User (jsonplaceholder):</div>
+            <div className="profile-title">Sample user from jsonplaceholder</div>
             <div>{user.name}</div>
             <div className="profile-email">{user.email}</div>
-            <div className="profile-email">🏢 {user.company.name}</div>
+            <div className="profile-email">{user.company.name}</div>
           </UserProfileBox>
         ) : (
           <div style={{ color: "var(--text-muted)", fontSize: "11px" }}>

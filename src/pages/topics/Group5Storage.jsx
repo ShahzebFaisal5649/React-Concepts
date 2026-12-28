@@ -36,10 +36,10 @@ export function LocalStorageDemo() {
           placeholder="Type persistent text..."
           style={{ flex: 1, padding: "8px", borderRadius: "4px", border: "1px solid var(--border-color)" }}
         />
-        <button className="demo-btn" onClick={handleSave}>💾 Save</button>
+        <button className="demo-btn" onClick={handleSave}>Save</button>
       </div>
       <div style={{ marginTop: "12px", fontSize: "13px" }}>
-        Current LocalStorage Value: <strong style={{ color: "#4caf50" }}>"{savedText || "empty"}"</strong>
+        Current LocalStorage Value: <strong style={{ color: "var(--ok-solid)" }}>"{savedText || "empty"}"</strong>
       </div>
     </div>
   );
@@ -80,10 +80,10 @@ export function SessionStorageDemo() {
           placeholder="Type session text..."
           style={{ flex: 1, padding: "8px", borderRadius: "4px", border: "1px solid var(--border-color)" }}
         />
-        <button className="demo-btn" onClick={handleSave}>💾 Save</button>
+        <button className="demo-btn" onClick={handleSave}>Save</button>
       </div>
       <div style={{ marginTop: "12px", fontSize: "13px" }}>
-        Current SessionStorage Value: <strong style={{ color: "#ff9800" }}>"{savedText || "empty"}"</strong>
+        Current SessionStorage Value: <strong style={{ color: "var(--warn-solid)" }}>"{savedText || "empty"}"</strong>
       </div>
     </div>
   );
@@ -131,11 +131,11 @@ export function CookieStorageDemo() {
           placeholder="Type cookie value..."
           style={{ flex: 1, padding: "8px", borderRadius: "4px", border: "1px solid var(--border-color)" }}
         />
-        <button className="demo-btn" onClick={handleSaveCookie}>💾 Set Cookie</button>
-        <button className="demo-btn" style={{ backgroundColor: "#ef5350" }} onClick={handleClearCookie}>🗑️ Delete</button>
+        <button className="demo-btn" onClick={handleSaveCookie}>Set Cookie</button>
+        <button className="demo-btn" style={{ backgroundColor: "var(--bad-solid)" }} onClick={handleClearCookie}>Delete</button>
       </div>
       <div style={{ marginTop: "12px", fontSize: "13px" }}>
-        Parsed Cookie Value (demo_cookie_val): <strong style={{ color: "#2196f3" }}>"{cookieValue || "empty"}"</strong>
+        Parsed Cookie Value (demo_cookie_val): <strong style={{ color: "var(--info-solid)" }}>"{cookieValue || "empty"}"</strong>
       </div>
     </div>
   );
@@ -184,7 +184,7 @@ export function StorageDifferencesDemo() {
         
         {/* Local Storage Box */}
         <div style={{ flex: 1, border: "1px solid var(--border-color)", padding: "12px", borderRadius: "8px", backgroundColor: "rgba(76, 175, 80, 0.02)" }}>
-          <h5 style={{ color: "#4caf50", margin: "0 0 8px 0" }}>LocalStorage</h5>
+          <h5 style={{ color: "var(--ok-solid)", margin: "0 0 8px 0" }}>LocalStorage</h5>
           <input 
             id="cmp-local-input"
             name="cmp-local-input"
@@ -202,7 +202,7 @@ export function StorageDifferencesDemo() {
 
         {/* Session Storage Box */}
         <div style={{ flex: 1, border: "1px solid var(--border-color)", padding: "12px", borderRadius: "8px", backgroundColor: "rgba(255, 152, 0, 0.02)" }}>
-          <h5 style={{ color: "#ff9800", margin: "0 0 8px 0" }}>SessionStorage</h5>
+          <h5 style={{ color: "var(--warn-solid)", margin: "0 0 8px 0" }}>SessionStorage</h5>
           <input 
             id="cmp-session-input"
             name="cmp-session-input"
@@ -212,7 +212,7 @@ export function StorageDifferencesDemo() {
             onChange={(e) => setSessionVal(e.target.value)}
             style={{ width: "100%", padding: "6px", marginBottom: "8px" }}
           />
-          <button className="demo-btn" style={{ width: "100%", padding: "6px", backgroundColor: "#ff9800" }} onClick={saveSession}>Save</button>
+          <button className="demo-btn" style={{ width: "100%", padding: "6px", backgroundColor: "var(--warn-solid)" }} onClick={saveSession}>Save</button>
           <div style={{ marginTop: "10px", fontSize: "11px" }}>
             Saved: <strong>"{storedSession || "empty"}"</strong>
           </div>
@@ -220,7 +220,7 @@ export function StorageDifferencesDemo() {
 
         {/* Cookie Box */}
         <div style={{ flex: 1, border: "1px solid var(--border-color)", padding: "12px", borderRadius: "8px", backgroundColor: "rgba(33, 150, 243, 0.02)" }}>
-          <h5 style={{ color: "#2196f3", margin: "0 0 8px 0" }}>Cookie Storage</h5>
+          <h5 style={{ color: "var(--info-solid)", margin: "0 0 8px 0" }}>Cookie Storage</h5>
           <input 
             id="cmp-cookie-input"
             name="cmp-cookie-input"
@@ -230,7 +230,7 @@ export function StorageDifferencesDemo() {
             onChange={(e) => setCookieVal(e.target.value)}
             style={{ width: "100%", padding: "6px", marginBottom: "8px" }}
           />
-          <button className="demo-btn" style={{ width: "100%", padding: "6px", backgroundColor: "#2196f3" }} onClick={saveCookie}>Save</button>
+          <button className="demo-btn" style={{ width: "100%", padding: "6px", backgroundColor: "var(--info-solid)" }} onClick={saveCookie}>Save</button>
           <div style={{ marginTop: "10px", fontSize: "11px" }}>
             Saved: <strong>"{storedCookie || "empty"}"</strong>
           </div>

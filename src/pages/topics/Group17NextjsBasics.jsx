@@ -59,17 +59,17 @@ export function FileRoutingDemo() {
         <div style={{ flex: 1, borderRight: "1px solid var(--border-color)", paddingRight: "15px" }}>
           <h5>Next.js App Directory:</h5>
           <ul style={{ listStyle: "none", paddingLeft: "10px", fontSize: "13px", fontFamily: "monospace", cursor: "pointer" }}>
-            <li onClick={() => setSelectedFolder("home")} style={{ padding: "4px", backgroundColor: selectedFolder === "home" ? "var(--hover-bg)" : "" }}>📁 app/page.js</li>
+            <li onClick={() => setSelectedFolder("home")} style={{ padding: "4px", backgroundColor: selectedFolder === "home" ? "var(--hover-bg)" : "" }}>app/page.js</li>
             <li onClick={() => setSelectedFolder("about")} style={{ padding: "4px", backgroundColor: selectedFolder === "about" ? "var(--hover-bg)" : "" }}>
-              📂 app/about/
+              app/about/
               <ul style={{ listStyle: "none", paddingLeft: "15px" }}>
-                <li>📄 page.js</li>
+                <li>page.js</li>
               </ul>
             </li>
             <li onClick={() => setSelectedFolder("details")} style={{ padding: "4px", backgroundColor: selectedFolder === "details" ? "var(--hover-bg)" : "" }}>
-              📂 app/products/[id]/
+              app/products/[id]/
               <ul style={{ listStyle: "none", paddingLeft: "15px" }}>
-                <li>📄 page.js</li>
+                <li>page.js</li>
               </ul>
             </li>
           </ul>
@@ -78,7 +78,7 @@ export function FileRoutingDemo() {
         {/* Live URL Output */}
         <div style={{ flex: 1, display: "flex", flexDirection: "column", justifyContent: "center" }}>
           <h5>Generated Route Path:</h5>
-          <div style={{ padding: "12px", backgroundColor: "rgba(0,0,0,0.04)", borderRadius: "6px", fontFamily: "monospace", fontSize: "14px", border: "1px solid var(--border-color)" }}>
+          <div style={{ padding: "12px", backgroundColor: "var(--tint)", borderRadius: "6px", fontFamily: "monospace", fontSize: "14px", border: "1px solid var(--border-color)" }}>
             {selectedFolder === "home" && "Route: / (Home Page)"}
             {selectedFolder === "about" && "Route: /about (About Page)"}
             {selectedFolder === "details" && "Route: /products/:id (Dynamic Product Details)"}
@@ -105,10 +105,10 @@ export function ServerVsClientComponentsDemo() {
         <button className="demo-btn" style={{ backgroundColor: isClient ? "var(--primary-color)" : "" }} onClick={() => setIsClient(true)}>Client Component ('use client')</button>
       </div>
 
-      <div style={{ padding: "12px", border: "1px solid var(--border-color)", borderRadius: "8px", backgroundColor: "rgba(0,0,0,0.02)" }}>
+      <div style={{ padding: "12px", border: "1px solid var(--border-color)", borderRadius: "8px", backgroundColor: "var(--tint)" }}>
         {isClient ? (
           <div>
-            <h5>💻 Client Component Mode</h5>
+            <h5>Client Component Mode</h5>
             <ul style={{ fontSize: "12.5px", paddingLeft: "20px" }}>
               <li>Declared using <code>"use client";</code> at the very top.</li>
               <li>Runs inside the user's browser runtime.</li>
@@ -118,7 +118,7 @@ export function ServerVsClientComponentsDemo() {
           </div>
         ) : (
           <div>
-            <h5>⚙️ Server Component Mode</h5>
+            <h5>Server Component Mode</h5>
             <ul style={{ fontSize: "12.5px", paddingLeft: "20px" }}>
               <li>The default component type in Next.js.</li>
               <li>Runs exclusively on the backend server.</li>
@@ -159,15 +159,15 @@ export function SsrSsgDataFetchingDemo() {
       
       <div className="flex-row" style={{ gap: "10px", marginBottom: "15px" }}>
         <button className="demo-btn" onClick={() => simulateFetch("ssg")}>getStaticProps (SSG)</button>
-        <button className="demo-btn" style={{ backgroundColor: "#2196f3" }} onClick={() => simulateFetch("ssr")}>getServerSideProps (SSR)</button>
+        <button className="demo-btn" style={{ backgroundColor: "var(--info-solid)" }} onClick={() => simulateFetch("ssr")}>getServerSideProps (SSR)</button>
       </div>
 
-      <div className="sim-log-box" style={{ padding: "8px", backgroundColor: "rgba(0,0,0,0.05)", borderRadius: "4px", fontSize: "12px", fontFamily: "monospace", minHeight: "80px" }}>
-        {fetching && <div>⏳ Requesting page contents from NextJS routing server...</div>}
+      <div className="sim-log-box" style={{ padding: "8px", backgroundColor: "var(--tint)", borderRadius: "4px", fontSize: "12px", fontFamily: "monospace", minHeight: "80px" }}>
+        {fetching && <div>Requesting page contents from NextJS routing server...</div>}
         {!fetching && dataAge && (
           <div>
-            <div>📅 <strong>Data Freshness:</strong> {dataAge}</div>
-            <div style={{ marginTop: "6px" }}>⚡ <strong>Request Execution Speed:</strong> <span style={{ color: loadTime.includes("0ms") ? "green" : "orange", fontWeight: "bold" }}>{loadTime}</span></div>
+            <div><strong>Data Freshness:</strong> {dataAge}</div>
+            <div style={{ marginTop: "6px" }}><strong>Request Execution Speed:</strong> <span style={{ color: loadTime.includes("0ms") ? "green" : "orange", fontWeight: "bold" }}>{loadTime}</span></div>
           </div>
         )}
         {!fetching && !dataAge && <div style={{ color: "var(--text-muted)" }}>Click a data fetching method above to trigger simulation...</div>}
@@ -230,7 +230,7 @@ export function ApiRoutesDemo() {
         {/* API Output */}
         <div style={{ flex: 1 }}>
           <h5>Serverless Response Console:</h5>
-          <div className="sim-log-box" style={{ fontSize: "11px", backgroundColor: "#1e1e1e", color: "#66bb6a", minHeight: "95px" }}>
+          <div className="sim-log-box" style={{ fontSize: "11px", backgroundColor: "#1e1e1e", color: "var(--ok-solid)", minHeight: "95px" }}>
             {loading && <div style={{ color: "#aaa" }}>Awaiting server response...</div>}
             {response && (
               <div>
@@ -273,16 +273,16 @@ export function ImageOptimizationDemo() {
           alignItems: "center",
           justifyContent: "center",
           fontSize: "40px",
-          backgroundColor: optimize ? "#e8f5e9" : "#ffebee"
+          backgroundColor: optimize ? "var(--ok-bg)" : "var(--bad-bg)"
         }}>
-          {optimize ? "🖼️" : "📷"}
+          {optimize ? "WebP" : "PNG"}
         </div>
 
         {/* Image Performance Metadata */}
         <div style={{ flex: 1, fontSize: "13px" }}>
-          <div>📦 <strong>File Download Weight:</strong> {optimize ? "18 KB (Optimized WebP)" : "2.4 MB (Raw original PNG)"}</div>
-          <div style={{ marginTop: "4px" }}>📐 <strong>Dimensions rendering:</strong> {optimize ? "Custom scaled to fit container" : "Original full-size dimensions loaded"}</div>
-          <div style={{ marginTop: "4px" }}>⏳ <strong>Lazy loading status:</strong> {optimize ? "Yes (Deferred until scrolling)" : "No (Fetched immediately)"}</div>
+          <div><strong>File Download Weight:</strong> {optimize ? "18 KB (Optimized WebP)" : "2.4 MB (Raw original PNG)"}</div>
+          <div style={{ marginTop: "4px" }}><strong>Dimensions rendering:</strong> {optimize ? "Custom scaled to fit container" : "Original full-size dimensions loaded"}</div>
+          <div style={{ marginTop: "4px" }}><strong>Lazy loading status:</strong> {optimize ? "Yes (Deferred until scrolling)" : "No (Fetched immediately)"}</div>
         </div>
       </div>
     </div>
@@ -300,13 +300,13 @@ export function VercelDeploymentDemo() {
     setDeploying(true);
     setPipelineLogs([]);
     const buildSteps = [
-      "☁️ Vercel: Git commit pushed. Initializing deployment builder...",
-      "🔍 Vercel: Cloning project repository from GitHub...",
-      "📦 Vercel: Installing node modules dependencies...",
-      "⚡ Vercel: Running build build-script: 'next build'...",
+      "Vercel: Git commit pushed. Initializing deployment builder...",
+      "Vercel: Cloning project repository from GitHub...",
+      "Vercel: Installing node modules dependencies...",
+      "Vercel: Running build build-script: 'next build'...",
       "✓ Vercel: Serverless API routes compiled successfully.",
       "✓ Vercel: Static pages built and cached onto CDN edges.",
-      "🚀 Vercel: Deployment published! Live URL: https://react-concepts.vercel.app ✅"
+      "Vercel: Deployment published! Live URL: https://react-concepts.vercel.app "
     ];
 
     buildSteps.forEach((step, index) => {
@@ -324,7 +324,7 @@ export function VercelDeploymentDemo() {
       <p>Simulate deploying the Next.js application onto Vercel cloud servers:</p>
       
       <button className="demo-btn" onClick={startDeploy} disabled={deploying}>
-        {deploying ? "Deploying..." : "☁️ Push to Deploy on Vercel"}
+        {deploying ? "Deploying..." : "Push to Deploy on Vercel"}
       </button>
 
       <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "#000", color: "#fff", borderRadius: "6px", fontFamily: "monospace", fontSize: "11px", minHeight: "150px" }}>
@@ -333,7 +333,7 @@ export function VercelDeploymentDemo() {
           {pipelineLogs.map((log, i) => {
             const isSuccess = log.includes("successfully") || log.includes("published");
             return (
-              <div key={i} style={{ color: isSuccess ? "#66bb6a" : "#fff" }}>
+              <div key={i} style={{ color: isSuccess ? "var(--ok-solid)" : "#fff" }}>
                 {log}
               </div>
             );

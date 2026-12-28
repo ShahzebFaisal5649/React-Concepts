@@ -49,19 +49,19 @@ export function ContextReducerDemo() {
           style={{ flex: 1, padding: "8px", borderRadius: "4px", border: "1px solid var(--border-color)" }}
         />
         <button className="demo-btn" onClick={handleAdd}>Add Item</button>
-        <button className="demo-btn" style={{ backgroundColor: "#ef5350" }} onClick={() => dispatch({ type: "CLEAR" })}>Clear All</button>
+        <button className="demo-btn" style={{ backgroundColor: "var(--bad-solid)" }} onClick={() => dispatch({ type: "CLEAR" })}>Clear All</button>
       </div>
 
-      <div style={{ padding: "12px", backgroundColor: "rgba(0,0,0,0.02)", borderRadius: "8px", border: "1px dashed var(--border-color)" }}>
-        <h5>🛒 Shopping Cart ({state.items.length} items):</h5>
+      <div style={{ padding: "12px", backgroundColor: "var(--tint)", borderRadius: "8px", border: "1px dashed var(--border-color)" }}>
+        <h5>Shopping Cart ({state.items.length} items):</h5>
         {state.items.length === 0 ? (
           <div style={{ color: "var(--text-muted)", fontSize: "12px" }}>Cart is empty. Type above and click add.</div>
         ) : (
           <ul style={{ paddingLeft: "20px", fontSize: "13px", margin: "8px 0 0 0" }}>
             {state.items.map(item => (
               <li key={item.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "4px" }}>
-                <span>📦 {item.name}</span>
-                <button className="demo-btn" style={{ padding: "2px 6px", fontSize: "10px", backgroundColor: "#ef5350" }} onClick={() => dispatch({ type: "REMOVE", payload: item.id })}>Remove</button>
+                <span>{item.name}</span>
+                <button className="demo-btn" style={{ padding: "2px 6px", fontSize: "10px", backgroundColor: "var(--bad-solid)" }} onClick={() => dispatch({ type: "REMOVE", payload: item.id })}>Remove</button>
               </li>
             ))}
           </ul>

@@ -18,7 +18,6 @@ export function LoginPage({ isLoggedIn, onLoginToggle }) {
   return (
     <div className="login-page-container">
       <div className="login-card">
-        <span className="lock-icon">🔒</span>
         <h2>Access Restricted</h2>
         <p>
           The <strong>My Notes</strong> page is a protected private route. 
@@ -34,7 +33,7 @@ export function LoginPage({ isLoggedIn, onLoginToggle }) {
           </div>
         ) : (
           <button className="primary-login-btn" onClick={handleLoginClick}>
-            🔑 Click here to Mock Log In
+            Click here to Mock Log In
           </button>
         )}
         

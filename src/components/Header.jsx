@@ -1,6 +1,7 @@
 import React, { useRef, useEffect, useContext, useState, useCallback } from "react";
 import { ThemeContext } from "../context/ThemeContext";
 import { UserContext } from "../context/UserContext";
+import { Link } from "react-router-dom";
 
 // This header sits at the very top of our dashboard.
 // It receives:
@@ -11,7 +12,7 @@ import { UserContext } from "../context/UserContext";
 // but the props haven't actually changed. Since onSearchChange, isLoggedIn,
 // and onLoginToggle are all stable references (via useState setters / useCallback),
 // the Header will ONLY re-render when theme, user data, or those props truly change.
-export const Header = React.memo(function Header({ onSearchChange, isLoggedIn, onLoginToggle }) {
+export const Header = React.memo(function Header({ onSearchChange, isLoggedIn, onLoginToggle, onMenuToggle }) {
   // 1. Get the theme and toggle function from our global ThemeContext
   const { theme, toggleTheme } = useContext(ThemeContext);
   
@@ -83,8 +84,8 @@ export const Header = React.memo(function Header({ onSearchChange, isLoggedIn, o
   return (
     <header className="app-header">
       <div className="header-left">
-        <span className="logo-icon">⚛️</span>
-        <h1>React Concepts</h1>
+        <button className="menu-btn" onClick={onMenuToggle} aria-label="Show topics">Topics</button>
+        <Link to="/" className="brand">React Concepts</Link>
         <div className="render-badge">
           Header Renders: <span>{renderCount.current}</span>
         </div>
@@ -97,12 +98,12 @@ export const Header = React.memo(function Header({ onSearchChange, isLoggedIn, o
             name="search-topics"
             ref={searchInputRef}
             type="text"
-            placeholder="Search topics... (Press '/' to focus)"
+            placeholder="Search topics ( / )"
+            aria-label="Search topics"
             value={searchVal}
             onChange={handleInputChange}
             className="search-input"
           />
-          <span className="search-icon">🔍</span>
         </div>
       </div>
 
@@ -111,14 +112,14 @@ export const Header = React.memo(function Header({ onSearchChange, isLoggedIn, o
         {loading ? (
           <span className="user-loading">Loading user...</span>
         ) : user ? (
-          <span className="user-name">👤 {user.name}</span>
+          <span className="user-name">{user.name}</span>
         ) : (
           <span className="user-error">No User</span>
         )}
 
         {/* Theme Toggle Button */}
         <button className="theme-toggle-btn" onClick={toggleTheme}>
-          {theme === "light" ? "🌙 Dark Mode" : "☀️ Light Mode"}
+          {theme === "light" ? "Dark Mode" : "Light Mode"}
         </button>
 
         {/* Fake Auth Login Toggle */}
@@ -126,7 +127,7 @@ export const Header = React.memo(function Header({ onSearchChange, isLoggedIn, o
           className={`login-btn ${isLoggedIn ? "logged-in" : "logged-out"}`}
           onClick={onLoginToggle}
         >
-          {isLoggedIn ? "🔓 Logout" : "🔒 Fake Login"}
+          {isLoggedIn ? "Log out" : "Demo login"}
         </button>
       </div>
     </header>

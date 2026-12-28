@@ -18,20 +18,20 @@ export function ErrorBoundaryDemo() {
       <p>Error boundaries intercept rendering failures in children to show fallbacks instead of crashing the site:</p>
       
       {hasError ? (
-        <div style={{ padding: "16px", backgroundColor: "#ffebee", border: "1px solid #ef5350", borderRadius: "8px", color: "#c62828" }}>
-          <h4>⚠️ Error Boundary Fallback Active</h4>
+        <div style={{ padding: "16px", backgroundColor: "var(--bad-bg)", border: "1px solid var(--bad-solid)", borderRadius: "8px", color: "var(--bad)" }}>
+          <h4>Error Boundary Fallback Active</h4>
           <p style={{ fontSize: "12.5px", margin: "6px 0 0 0" }}>
             A child component crashed during render. The parent caught the error and displayed this safe error message page cleanly.
           </p>
-          <button className="demo-btn" style={{ marginTop: "10px", backgroundColor: "#ef5350" }} onClick={() => setHasError(false)}>
+          <button className="demo-btn" style={{ marginTop: "10px", backgroundColor: "var(--bad-solid)" }} onClick={() => setHasError(false)}>
             Reset boundary view
           </button>
         </div>
       ) : (
-        <div style={{ padding: "12px", border: "1px dashed var(--border-color)", borderRadius: "8px", backgroundColor: "rgba(0,0,0,0.02)" }}>
+        <div style={{ padding: "12px", border: "1px dashed var(--border-color)", borderRadius: "8px", backgroundColor: "var(--tint)" }}>
           <h5>Isolated Child Component</h5>
           <p>This component operates normally until a JavaScript runtime exception is thrown.</p>
-          <button className="demo-btn" style={{ backgroundColor: "#ef5350" }} onClick={handleSimulateCrash}>
+          <button className="demo-btn" style={{ backgroundColor: "var(--bad-solid)" }} onClick={handleSimulateCrash}>
             Trigger Render Crash!
           </button>
         </div>
@@ -69,7 +69,7 @@ function PortalModal({ isOpen, onClose }) {
         boxShadow: "0 10px 25px rgba(0,0,0,0.2)",
         textAlign: "center"
       }}>
-        <h4>🌀 Portaled Modal Window</h4>
+        <h4>Portaled Modal Window</h4>
         <p style={{ fontSize: "13px", margin: "10px 0 20px 0" }}>
           Inspect this popup with DevTools. You will find that its HTML tags are mounted directly under <code>&lt;body&gt;</code>, escaping the dashboard panel container.
         </p>
@@ -165,20 +165,20 @@ export function SsrBasicsDemo() {
       <p>Simulate how clients download and render pages using Client Side vs Server Side rendering models:</p>
       
       <button className="demo-btn" onClick={runSimulation} disabled={simRunning} style={{ marginBottom: "15px" }}>
-        {simRunning ? "Simulating..." : "🏁 Run Loading Speed Test"}
+        {simRunning ? "Simulating..." : "Run Loading Speed Test"}
       </button>
 
       <div className="flex-row" style={{ gap: "20px" }}>
         
         {/* Client Side Card */}
-        <div style={{ flex: 1, border: "1px solid var(--border-color)", padding: "12px", borderRadius: "8px", backgroundColor: "rgba(0,0,0,0.02)" }}>
+        <div style={{ flex: 1, border: "1px solid var(--border-color)", padding: "12px", borderRadius: "8px", backgroundColor: "var(--tint)" }}>
           <h5>Client-Side (CSR / Vite default)</h5>
           
           <div style={{ margin: "10px 0", height: "80px", border: "1px solid #ccc", borderRadius: "4px", display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: csrPhase === "rendered" ? "var(--main-bg)" : "#eee" }}>
-            {csrPhase === "start" && "⏳ Requesting..."}
-            {csrPhase === "html-loaded" && <span style={{ color: "#777" }}>⬜ Blank HTML (loading JS...)</span>}
-            {csrPhase === "js-loaded" && <span style={{ color: "var(--primary-color)" }}>⚡ Rendering Page...</span>}
-            {csrPhase === "rendered" && <span style={{ fontWeight: "bold", color: "green" }}>✅ Full visible and interactive!</span>}
+            {csrPhase === "start" && "Requesting..."}
+            {csrPhase === "html-loaded" && <span style={{ color: "#777" }}>Blank HTML (loading JS...)</span>}
+            {csrPhase === "js-loaded" && <span style={{ color: "var(--primary-color)" }}>Rendering Page...</span>}
+            {csrPhase === "rendered" && <span style={{ fontWeight: "bold", color: "green" }}>Full visible and interactive!</span>}
             {csrPhase === "idle" && "Click run to test..."}
           </div>
           <div style={{ fontSize: "11px", color: "var(--text-muted)" }}>
@@ -187,14 +187,14 @@ export function SsrBasicsDemo() {
         </div>
 
         {/* Server Side Card */}
-        <div style={{ flex: 1, border: "1px solid var(--border-color)", padding: "12px", borderRadius: "8px", backgroundColor: "rgba(0,0,0,0.02)" }}>
+        <div style={{ flex: 1, border: "1px solid var(--border-color)", padding: "12px", borderRadius: "8px", backgroundColor: "var(--tint)" }}>
           <h5>Server-Side (SSR / Next.js)</h5>
           
           <div style={{ margin: "10px 0", height: "80px", border: "1px solid #ccc", borderRadius: "4px", display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: (ssrPhase === "html-loaded" || ssrPhase === "js-loaded" || ssrPhase === "rendered") ? "var(--main-bg)" : "#eee" }}>
-            {ssrPhase === "start" && "⏳ Requesting..."}
-            {ssrPhase === "html-loaded" && <span style={{ color: "orange" }}>👀 Visible layout! (Static reading)</span>}
-            {ssrPhase === "js-loaded" && <span style={{ color: "orange" }}>👀 Visible layout! (Hydrating...)</span>}
-            {ssrPhase === "rendered" && <span style={{ fontWeight: "bold", color: "green" }}>✅ Full visible and interactive!</span>}
+            {ssrPhase === "start" && "Requesting..."}
+            {ssrPhase === "html-loaded" && <span style={{ color: "orange" }}>Visible layout! (Static reading)</span>}
+            {ssrPhase === "js-loaded" && <span style={{ color: "orange" }}>Visible layout! (Hydrating...)</span>}
+            {ssrPhase === "rendered" && <span style={{ fontWeight: "bold", color: "green" }}>Full visible and interactive!</span>}
             {ssrPhase === "idle" && "Click run to test..."}
           </div>
           <div style={{ fontSize: "11px", color: "var(--text-muted)" }}>

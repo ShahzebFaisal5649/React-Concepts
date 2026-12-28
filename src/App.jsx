@@ -1,5 +1,5 @@
-import { useState, useMemo, useCallback, useContext } from "react";
-import { Routes, Route, Navigate, Outlet } from "react-router-dom";
+import { useState, useMemo, useCallback, useContext, useEffect } from "react";
+import { Routes, Route, Navigate, Outlet, useLocation } from "react-router-dom";
 import { topics } from "./data/topics";
 import { useLocalStorage } from "./hooks/useLocalStorage";
 import { ThemeContext } from "./context/ThemeContext";
@@ -9,6 +9,8 @@ import TopicPage from './components/TopicPage';
 import LoginPage from "./pages/LoginPage";
 import NotesPage from "./pages/NotesPage";
 import PrivateRoute from "./components/PrivateRoute";
+import HomePage from "./pages/HomePage";
+import QuizPage from "./pages/QuizPage";
 
 // ============================================================================
 // MAIN LAYOUT COMPONENT
@@ -16,15 +18,22 @@ import PrivateRoute from "./components/PrivateRoute";
 // It defines the persistent frame (Header & Sidebar) and mounts child routes in the Outlet.
 function DashboardLayout({ filteredTopics, onTopicSelect, isLoggedIn, onLoginToggle, setSearchQuery }) {
   const { theme } = useContext(ThemeContext);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+  const toggleMenu = useCallback(() => setMenuOpen((open) => !open), []);
+
+  // A new page starts at the top, with the mobile topic list closed.
+  useEffect(() => { setMenuOpen(false); window.scrollTo(0, 0); }, [pathname]);
 
   return (
     // Apply global dark or light theme class based on ThemeContext
-    <div className={`app-container ${theme}-theme`}>
+    <div className={`app-container ${theme}-theme ${menuOpen ? "menu-open" : ""}`}>
       {/* Persistent Header */}
       <Header 
         onSearchChange={setSearchQuery} 
         isLoggedIn={isLoggedIn} 
         onLoginToggle={onLoginToggle} 
+        onMenuToggle={toggleMenu}
       />
 
       <div className="app-body">
@@ -71,7 +80,8 @@ export function App() {
   const [lastVisitedTopic, setLastVisitedTopic] = useLocalStorage("last_topic_id", "reconciliation");
 
   // 3. Search query state (propagated from Header and used to filter Sidebar)
-  const [searchQuery, setSearchQuery] = useState("");
+  // Starts from the saved value so the list matches what the search box shows after a refresh.
+  const [searchQuery, setSearchQuery] = useState(() => sessionStorage.getItem("search_query") || "");
 
   // 4. Memoized topic selection click callback (child-parent interaction)
   // Wrapping this in useCallback ensures the Sidebar (wrapped in React.memo)
@@ -92,7 +102,8 @@ export function App() {
     return topics.filter((topic) => {
       const titleMatch = topic.title.toLowerCase().includes(searchQuery.toLowerCase());
       const summaryMatch = topic.summary.toLowerCase().includes(searchQuery.toLowerCase());
-      return titleMatch || summaryMatch;
+      const groupMatch = topic.group.toLowerCase().includes(searchQuery.toLowerCase());
+      return titleMatch || summaryMatch || groupMatch;
     });
   }, [searchQuery]);
 
@@ -112,8 +123,9 @@ export function App() {
           />
         }
       >
-        {/* When user hits exactly "/", redirect to the last visited topic */}
-        <Route index element={<Navigate to={`/topic/${lastVisitedTopic}`} replace />} />
+        {/* Home: overview, render lab and a link back to the last topic */}
+        <Route index element={<HomePage lastTopicId={lastVisitedTopic} />} />
+        <Route path="quiz" element={<QuizPage />} />
         
         {/* Public dynamic topic route */}
         <Route path="topic/:id" element={<TopicPage />} />

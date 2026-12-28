@@ -12,10 +12,10 @@ export function ReactRouterDemo() {
       <p>This is a simulated browser bar inside our app page, displaying component swapping:</p>
       
       {/* Mock URL Bar */}
-      <div className="mock-browser-bar" style={{ display: "flex", gap: "8px", alignItems: "center", backgroundColor: "rgba(0,0,0,0.06)", padding: "6px 12px", borderRadius: "6px", fontSize: "12px", fontFamily: "monospace", border: "1px solid var(--border-color)", marginBottom: "12px" }}>
-        <span className="dot" style={{ color: "#ef5350" }}>●</span>
+      <div className="mock-browser-bar" style={{ display: "flex", gap: "8px", alignItems: "center", backgroundColor: "var(--tint)", padding: "6px 12px", borderRadius: "6px", fontSize: "12px", fontFamily: "monospace", border: "1px solid var(--border-color)", marginBottom: "12px" }}>
+        <span className="dot" style={{ color: "var(--bad-solid)" }}>●</span>
         <span className="dot" style={{ color: "#ffca28" }}>●</span>
-        <span className="dot" style={{ color: "#66bb6a" }}>●</span>
+        <span className="dot" style={{ color: "var(--ok-solid)" }}>●</span>
         <div className="mock-address-input" style={{ flex: 1, backgroundColor: "var(--main-bg)", padding: "4px 8px", borderRadius: "4px", border: "1px solid var(--border-color)" }}>
           http://localhost:5173/mock-site/<strong>{mockRoute.toLowerCase()}</strong>
         </div>
@@ -23,17 +23,17 @@ export function ReactRouterDemo() {
 
       {/* Simulated Nav Links */}
       <div className="flex-row" style={{ gap: "6px", marginBottom: "15px" }}>
-        <button className="demo-btn" style={{ padding: "6px 12px", fontSize: "12px" }} onClick={() => setMockRoute("Home")}>🏠 Go to Home</button>
-        <button className="demo-btn" style={{ padding: "6px 12px", fontSize: "12px" }} onClick={() => setMockRoute("Settings")}>⚙️ Go to Settings</button>
-        <button className="demo-btn" style={{ padding: "6px 12px", fontSize: "12px" }} onClick={() => setMockRoute("Profile")}>👤 Go to Profile</button>
+        <button className="demo-btn" style={{ padding: "6px 12px", fontSize: "12px" }} onClick={() => setMockRoute("Home")}>Go to Home</button>
+        <button className="demo-btn" style={{ padding: "6px 12px", fontSize: "12px" }} onClick={() => setMockRoute("Settings")}>Go to Settings</button>
+        <button className="demo-btn" style={{ padding: "6px 12px", fontSize: "12px" }} onClick={() => setMockRoute("Profile")}>Go to Profile</button>
       </div>
 
       {/* Simulated Outlet viewport */}
-      <div className="mock-outlet-view" style={{ border: "2px dashed #6200ee", padding: "16px", borderRadius: "8px", backgroundColor: "rgba(98, 0, 238, 0.02)", minHeight: "80px", textAlign: "center" }}>
-        <span style={{ fontSize: "11px", color: "var(--text-muted)", display: "block", marginBottom: "6px" }}>⚡ MOCK OUTLET VIEWPORT</span>
-        {mockRoute === "Home" && <div>🏠 <h3>Welcome to Home Screen</h3><p>This is public content.</p></div>}
-        {mockRoute === "Settings" && <div>⚙️ <h3>Configure Settings</h3><p>Manage system options.</p></div>}
-        {mockRoute === "Profile" && <div>👤 <h3>User Account Details</h3><p>Profile description.</p></div>}
+      <div className="mock-outlet-view" style={{ border: "2px dashed var(--primary-color)", padding: "16px", borderRadius: "8px", backgroundColor: "rgba(98, 0, 238, 0.02)", minHeight: "80px", textAlign: "center" }}>
+        <span style={{ fontSize: "11px", color: "var(--text-muted)", display: "block", marginBottom: "6px" }}>MOCK OUTLET VIEWPORT</span>
+        {mockRoute === "Home" && <div><h3>Welcome to Home Screen</h3><p>This is public content.</p></div>}
+        {mockRoute === "Settings" && <div><h3>Configure Settings</h3><p>Manage system options.</p></div>}
+        {mockRoute === "Profile" && <div><h3>User Account Details</h3><p>Profile description.</p></div>}
       </div>
     </div>
   );
@@ -51,12 +51,12 @@ export function RoutesPublicPrivateDemo() {
       <div className="flex-row" style={{ justifyContent: "center" }}>
         {/* Link to public topic */}
         <Link to="/topic/usestate-hook" className="demo-btn" style={{ textDecoration: "none", textAlign: "center" }}>
-          🔓 Visit Public Route (useState page)
+          Visit Public Route (useState page)
         </Link>
         
         {/* Link to protected notes */}
         <Link to="/notes" className="demo-btn" style={{ textDecoration: "none", textAlign: "center", backgroundColor: "var(--accent-color)" }}>
-          🔒 Visit Protected Route (My Notes)
+          Visit Protected Route (My Notes)
         </Link>
       </div>
 
@@ -78,7 +78,7 @@ export function LinkVsNavLinkDemo() {
     <div className="demo-box">
       <p>Here is a miniature navigation bar. Link doesn't apply styling automatically, but NavLink highlights itself when URL matches:</p>
       
-      <div style={{ display: "flex", gap: "10px", padding: "10px", backgroundColor: "rgba(0,0,0,0.03)", borderRadius: "8px", justifyContent: "center" }}>
+      <div style={{ display: "flex", gap: "10px", padding: "10px", backgroundColor: "var(--tint)", borderRadius: "8px", justifyContent: "center" }}>
         {/* Link components: */}
         <div style={{ display: "flex", flexDirection: "column", gap: "5px", flex: 1, borderRight: "1px solid var(--border-color)", paddingRight: "10px" }}>
           <strong>Standard Link (Prop: to="/topic/link-vs-navlink")</strong>
@@ -125,14 +125,14 @@ export function ReactRouterHooksDemo() {
     <div className="demo-box">
       <p>Below is the live data extracted directly from React Router hooks in this component:</p>
       
-      <div style={{ fontFamily: "monospace", fontSize: "12.5px", backgroundColor: "rgba(0,0,0,0.04)", padding: "12px", borderRadius: "8px", marginBottom: "15px", border: "1px solid var(--border-color)" }}>
-        <div>🗺️ <strong>useLocation() Pathname:</strong> "{location.pathname}"</div>
-        <div style={{ marginTop: "6px" }}>🏷️ <strong>useParams() dynamic parameters:</strong> {JSON.stringify(params)}</div>
+      <div style={{ fontFamily: "monospace", fontSize: "12.5px", backgroundColor: "var(--tint)", padding: "12px", borderRadius: "8px", marginBottom: "15px", border: "1px solid var(--border-color)" }}>
+        <div><strong>useLocation() Pathname:</strong> "{location.pathname}"</div>
+        <div style={{ marginTop: "6px" }}><strong>useParams() dynamic parameters:</strong> {JSON.stringify(params)}</div>
       </div>
 
       <div className="flex-row">
-        <button className="demo-btn" onClick={() => navigate(-1)}>🔙 Go Back (navigate(-1))</button>
-        <button className="demo-btn" onClick={() => navigate("/topic/usestate-hook")}>🚀 Go to useState page</button>
+        <button className="demo-btn" onClick={() => navigate(-1)}>Go Back (navigate(-1))</button>
+        <button className="demo-btn" onClick={() => navigate("/topic/usestate-hook")}>Go to useState page</button>
       </div>
     </div>
   );
@@ -187,8 +187,8 @@ export function PrivateRouteTimingDemo() {
       </p>
 
       {/* Key answer box */}
-      <div style={{ backgroundColor: "rgba(99, 102, 241, 0.08)", border: "1px solid #6366f1", borderRadius: "8px", padding: "12px", marginBottom: "16px", fontSize: "13px" }}>
-        <strong>🔑 The Answer: No, the private page is NOT shown.</strong>
+      <div style={{ backgroundColor: "var(--info-bg)", border: "1px solid #6366f1", borderRadius: "8px", padding: "12px", marginBottom: "16px", fontSize: "13px" }}>
+        <strong>The Answer: No, the private page is NOT shown.</strong>
         <ul style={{ margin: "8px 0 0", paddingLeft: "18px" }}>
           <li>During auth check → show a <strong>loading/skeleton screen</strong> (not the private content)</li>
           <li>Auth succeeded → <strong>then</strong> render the private route content</li>
@@ -198,7 +198,7 @@ export function PrivateRouteTimingDemo() {
       </div>
 
       {/* Code pattern */}
-      <pre style={{ backgroundColor: "rgba(0,0,0,0.04)", padding: "10px", borderRadius: "6px", fontSize: "11px", overflowX: "auto", marginBottom: "14px" }}>
+      <pre style={{ backgroundColor: "var(--tint)", padding: "10px", borderRadius: "6px", fontSize: "11px", overflowX: "auto", marginBottom: "14px" }}>
 {`function PrivateRoute({ isLoggedIn, isCheckingAuth }) {
   // Step 1: Still verifying — show skeleton, NOT the private page!
   if (isCheckingAuth) return <LoadingSkeleton />;
@@ -210,7 +210,7 @@ export function PrivateRouteTimingDemo() {
 
       {/* Interactive simulation */}
       <h5 style={{ borderBottom: "1px solid var(--border-color)", paddingBottom: "6px", marginBottom: "10px" }}>
-        🎮 Simulate a 3-Second Auth Check:
+        Simulate a 3-Second Auth Check:
       </h5>
 
       <div className="flex-row" style={{ gap: "8px", marginBottom: "14px" }}>
@@ -218,20 +218,20 @@ export function PrivateRouteTimingDemo() {
           className="demo-btn"
           onClick={() => runSimulation(true)}
           disabled={simState === "loading"}
-          style={{ backgroundColor: "#4caf50" }}
+          style={{ backgroundColor: "var(--ok-solid)" }}
         >
-          ✅ Simulate Login Success (3s delay)
+          Simulate Login Success (3s delay)
         </button>
         <button
           className="demo-btn"
           onClick={() => runSimulation(false)}
           disabled={simState === "loading"}
-          style={{ backgroundColor: "#ef5350" }}
+          style={{ backgroundColor: "var(--bad-solid)" }}
         >
-          ❌ Simulate Login Failure (3s delay)
+          Simulate Login Failure (3s delay)
         </button>
-        <button className="demo-btn" onClick={reset} style={{ backgroundColor: "#607d8b" }}>
-          🔄 Reset
+        <button className="demo-btn" onClick={reset} style={{ backgroundColor: "var(--neutral-solid)" }}>
+          Reset
         </button>
       </div>
 
@@ -242,7 +242,7 @@ export function PrivateRouteTimingDemo() {
         padding: "16px",
         minHeight: "120px",
         position: "relative",
-        backgroundColor: "rgba(0,0,0,0.02)"
+        backgroundColor: "var(--tint)"
       }}>
         <div style={{ fontSize: "10px", color: "var(--text-muted)", marginBottom: "8px", fontFamily: "monospace" }}>
           MOCK BROWSER VIEWPORT
@@ -256,24 +256,24 @@ export function PrivateRouteTimingDemo() {
 
         {simState === "loading" && (
           <div>
-            <div style={{ fontSize: "12px", marginBottom: "10px", color: "#ff9800" }}>
-              ⏳ Checking authentication... ({(elapsed / 1000).toFixed(1)}s / 3.0s)
+            <div style={{ fontSize: "12px", marginBottom: "10px", color: "var(--warn-solid)" }}>
+              Checking authentication... ({(elapsed / 1000).toFixed(1)}s / 3.0s)
             </div>
             {/* Skeleton loader — this is what user sees, NOT the private page! */}
             <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
               <div style={{ height: "18px", borderRadius: "4px", backgroundColor: "rgba(0,0,0,0.1)", width: "60%", animation: "pulse 1.5s infinite" }}></div>
-              <div style={{ height: "12px", borderRadius: "4px", backgroundColor: "rgba(0,0,0,0.07)", width: "85%", animation: "pulse 1.5s infinite" }}></div>
-              <div style={{ height: "12px", borderRadius: "4px", backgroundColor: "rgba(0,0,0,0.07)", width: "70%", animation: "pulse 1.5s infinite" }}></div>
+              <div style={{ height: "12px", borderRadius: "4px", backgroundColor: "var(--tint)", width: "85%", animation: "pulse 1.5s infinite" }}></div>
+              <div style={{ height: "12px", borderRadius: "4px", backgroundColor: "var(--tint)", width: "70%", animation: "pulse 1.5s infinite" }}></div>
             </div>
             <div style={{ marginTop: "8px", fontSize: "11px", color: "var(--text-muted)" }}>
-              🛡️ <em>PrivateRoute is showing a skeleton — private content is NOT mounted yet!</em>
+              <em>PrivateRoute is showing a skeleton — private content is NOT mounted yet!</em>
             </div>
             {/* Progress bar */}
             <div style={{ marginTop: "10px", height: "4px", backgroundColor: "rgba(0,0,0,0.1)", borderRadius: "2px" }}>
               <div style={{
                 height: "100%",
                 width: `${(elapsed / 3000) * 100}%`,
-                backgroundColor: "#ff9800",
+                backgroundColor: "var(--warn-solid)",
                 borderRadius: "2px",
                 transition: "width 0.1s linear"
               }}></div>
@@ -282,22 +282,22 @@ export function PrivateRouteTimingDemo() {
         )}
 
         {simState === "loggedIn" && (
-          <div style={{ backgroundColor: "#e8f5e9", border: "1px solid #4caf50", padding: "12px", borderRadius: "6px" }}>
-            <strong style={{ color: "#2e7d32" }}>✅ Auth verified! Private content mounted:</strong>
+          <div style={{ backgroundColor: "var(--ok-bg)", border: "1px solid var(--ok-solid)", padding: "12px", borderRadius: "6px" }}>
+            <strong style={{ color: "var(--ok)" }}>Auth verified! Private content mounted:</strong>
             <div style={{ marginTop: "8px", fontFamily: "monospace", fontSize: "12px" }}>
-              <div>🔐 Secret Dashboard — Welcome back!</div>
-              <div>💰 Account balance: $1,234.56</div>
-              <div>📊 Personal analytics data…</div>
+              <div>Secret Dashboard — Welcome back!</div>
+              <div>Account balance: $1,234.56</div>
+              <div>Personal analytics data…</div>
             </div>
-            <div style={{ marginTop: "6px", fontSize: "11px", color: "#2e7d32" }}>
-              ✅ This only appeared AFTER auth was confirmed. The user never saw it during the 3s check!
+            <div style={{ marginTop: "6px", fontSize: "11px", color: "var(--ok)" }}>
+              This only appeared AFTER auth was confirmed. The user never saw it during the 3s check!
             </div>
           </div>
         )}
 
         {simState === "loggedOut" && (
-          <div style={{ backgroundColor: "#ffebee", border: "1px solid #ef5350", padding: "12px", borderRadius: "6px" }}>
-            <strong style={{ color: "#c62828" }}>❌ Auth failed! Redirecting to /login...</strong>
+          <div style={{ backgroundColor: "var(--bad-bg)", border: "1px solid var(--bad-solid)", padding: "12px", borderRadius: "6px" }}>
+            <strong style={{ color: "var(--bad)" }}>Auth failed! Redirecting to /login...</strong>
             <div style={{ marginTop: "8px", fontSize: "12px" }}>
               The private page was <strong>never shown</strong>. React Router's Navigate component is triggered.
             </div>

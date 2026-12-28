@@ -6,8 +6,8 @@ import React, { useState } from "react";
 // Child component that accepts data (props) and a callback function prop:
 function ChildInputBox({ currentText, onTextChange }) {
   return (
-    <div style={{ backgroundColor: "rgba(0,0,0,0.03)", padding: "12px", borderRadius: "8px", border: "1px dashed var(--border-color)" }}>
-      <h5>👧 Child Input Component</h5>
+    <div style={{ backgroundColor: "var(--tint)", padding: "12px", borderRadius: "8px", border: "1px dashed var(--border-color)" }}>
+      <h5>Child Input Component</h5>
       <p>I don't store this text myself. I report changes up to my parent:</p>
       <input 
         id="child-message-input"
@@ -28,7 +28,7 @@ export function ParentChildDemo() {
 
   return (
     <div className="demo-box">
-      <h4>👩 Parent Component Container</h4>
+      <h4>Parent Component Container</h4>
       <p>Current Parent State: <strong style={{ color: "var(--primary-color)" }}>"{parentMessage}"</strong></p>
       
       <div style={{ marginTop: "12px" }}>
@@ -64,7 +64,7 @@ export function WhatIsStateDemo() {
           transition: "all 0.3s ease"
         }}
       >
-        {lightOn ? "💡" : "🔌"}
+        {lightOn ? "ON" : "OFF"}
       </div>
       
       <p>The switch state is: <strong>{lightOn ? "ON (true)" : "OFF (false)"}</strong></p>

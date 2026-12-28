@@ -36,7 +36,7 @@ export function HocDemo() {
   return (
     <div className="demo-box">
       <div className="hoc-status-box">
-        <span className="success-dot">🟢</span> 
+        <span className="success-dot"></span> 
         <strong>withLogger HOC Active</strong>
       </div>
       <p>This entire page view is wrapped in the <code>withLogger(TopicPage)</code> Higher Order Component.</p>
@@ -56,7 +56,7 @@ export function HocDemo() {
 function StatelessBadge({ text, themeColor }) {
   return (
     <div className="stateless-badge" style={{ backgroundColor: themeColor, color: "#fff", padding: "6px 12px", borderRadius: "20px", display: "inline-block" }}>
-      🏷️ Statless Prop: {text}
+      Statless Prop: {text}
     </div>
   );
 }
@@ -81,7 +81,7 @@ export function StatelessStatefulDemo() {
         <div style={{ flex: 1 }}>
           <h4>Stateless Component (Dumb)</h4>
           <p>Receives value as props from parent:</p>
-          <StatelessBadge text={`Clicks received: ${clickCount}`} themeColor={clickCount % 2 === 0 ? "#6200ee" : "#03dac6"} />
+          <StatelessBadge text={`Clicks received: ${clickCount}`} themeColor={clickCount % 2 === 0 ? "var(--primary-color)" : "var(--warn-solid)"} />
         </div>
       </div>
     </div>
@@ -93,7 +93,7 @@ export function StatelessStatefulDemo() {
 // ==========================================
 // Styled component button definition:
 const CustomStyledButton = styled.button`
-  background: linear-gradient(135deg, #ff007f 0%, #7f00ff 100%);
+  background: #b4235a;
   color: white;
   border: none;
   padding: 12px 24px;
@@ -101,12 +101,12 @@ const CustomStyledButton = styled.button`
   font-weight: 600;
   border-radius: 8px;
   cursor: pointer;
-  box-shadow: 0 4px 15px rgba(255, 0, 127, 0.3);
+  
   transition: all 0.3s ease;
 
   &:hover {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(255, 0, 127, 0.4);
+    
   }
 
   &:active {
@@ -158,7 +158,7 @@ export function JsxJsSyntaxDemo() {
         {/* Button A written in JSX */}
         <button 
           className="demo-btn" 
-          style={{ backgroundColor: "#4caf50", color: "#fff" }}
+          style={{ backgroundColor: "var(--ok-solid)", color: "#fff" }}
           onClick={() => setJsxCount(jsxCount + 1)}
         >
           JSX Button Count: {jsxCount}
@@ -217,7 +217,7 @@ export function ConditionalRenderingDemo() {
         <button className="demo-btn" onClick={() => setToggleState("c")}>3. outside if/else</button>
       </div>
 
-      <div style={{ padding: "12px", border: "1px dashed var(--border-color)", borderRadius: "8px", backgroundColor: "rgba(0,0,0,0.02)" }}>
+      <div style={{ padding: "12px", border: "1px dashed var(--border-color)", borderRadius: "8px", backgroundColor: "var(--tint)" }}>
         {toggleState === "a" && (
           <div>
             <h5>Pattern: ternary operator <code>(condition ? A : B)</code></h5>
@@ -268,7 +268,7 @@ export function ListsKeysDemo() {
 
   const handleRemoveItem = (id) => {
     if (useIndexAsKey) {
-      const msg = `⚠️ [React Keys Warning] Removed item while using index as key. React re-maps all remaining items — potentially causing stale or swapped UI. Use stable unique IDs instead!`;
+      const msg = `[React Keys Warning] Removed item while using index as key. React re-maps all remaining items — potentially causing stale or swapped UI. Use stable unique IDs instead!`;
       console.warn(msg);
       setWarningLog(prev => [msg, ...prev.slice(0, 4)]);
     }
@@ -303,7 +303,7 @@ export function ListsKeysDemo() {
             onChange={(e) => {
               setUseIndexAsKey(e.target.checked);
               if (e.target.checked) {
-                const msg = "⚠️ [React Keys Warning] Switched to index-based keys. Adding or removing items will cause React to misidentify elements. Always use stable unique IDs as keys in production.";
+                const msg = "[React Keys Warning] Switched to index-based keys. Adding or removing items will cause React to misidentify elements. Always use stable unique IDs as keys in production.";
                 console.warn(msg);
                 setWarningLog(prev => [msg, ...prev.slice(0, 4)]);
               } else {
@@ -315,7 +315,7 @@ export function ListsKeysDemo() {
         </label>
       </div>
 
-      {/* ⚠️ Visual Warning Banner — visible in the page, not just the console */}
+      {/* Visual Warning Banner — visible in the page, not just the console */}
       {useIndexAsKey && (
         <div style={{
           backgroundColor: "#fff3cd",
@@ -325,7 +325,7 @@ export function ListsKeysDemo() {
           marginBottom: "12px",
           fontSize: "12px"
         }}>
-          <strong>⚠️ WARNING MODE ACTIVE: Using array index as key</strong>
+          <strong>WARNING MODE ACTIVE: Using array index as key</strong>
           <p style={{ margin: "4px 0 0" }}>
             React cannot track which item was removed when using index-based keys. 
             Try clicking <strong>Remove</strong> on any item and watch the warning log below!
@@ -336,8 +336,8 @@ export function ListsKeysDemo() {
       <ul style={{ paddingLeft: "20px" }}>
         {items.map((item, index) => (
           <li key={useIndexAsKey ? index : item.id} style={{ marginBottom: "6px", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-            <span>📖 {item.value} <small style={{ color: "var(--text-muted)" }}>(key: {useIndexAsKey ? `index ${index}` : item.id})</small></span>
-            <button className="demo-btn" style={{ padding: "2px 6px", backgroundColor: "#ef5350", fontSize: "11px" }} onClick={() => handleRemoveItem(item.id)}>Remove</button>
+            <span>{item.value} <small style={{ color: "var(--text-muted)" }}>(key: {useIndexAsKey ? `index ${index}` : item.id})</small></span>
+            <button className="demo-btn" style={{ padding: "2px 6px", backgroundColor: "var(--bad-solid)", fontSize: "11px" }} onClick={() => handleRemoveItem(item.id)}>Remove</button>
           </li>
         ))}
       </ul>
@@ -346,16 +346,16 @@ export function ListsKeysDemo() {
       {warningLog.length > 0 && (
         <div style={{
           marginTop: "12px",
-          backgroundColor: "#ffebee",
-          border: "1px solid #ef5350",
+          backgroundColor: "var(--bad-bg)",
+          border: "1px solid var(--bad-solid)",
           borderRadius: "6px",
           padding: "8px 12px",
           fontSize: "11px",
           fontFamily: "monospace"
         }}>
-          <strong style={{ color: "#c62828" }}>⚠️ Console Warning Log (visible here too):</strong>
+          <strong style={{ color: "var(--bad)" }}>Console Warning Log (visible here too):</strong>
           {warningLog.map((w, i) => (
-            <div key={i} style={{ marginTop: "4px", color: "#c62828" }}>{w}</div>
+            <div key={i} style={{ marginTop: "4px", color: "var(--bad)" }}>{w}</div>
           ))}
         </div>
       )}
@@ -379,7 +379,7 @@ export function ReactFragmentsDemo() {
 
       <table style={{ width: "100%", borderCollapse: "collapse", border: "2px solid var(--border-color)" }}>
         <thead>
-          <tr style={{ backgroundColor: "rgba(0,0,0,0.05)" }}>
+          <tr style={{ backgroundColor: "var(--tint)" }}>
             <th style={{ padding: "8px", border: "1px solid var(--border-color)" }}>Header 1</th>
             <th style={{ padding: "8px", border: "1px solid var(--border-color)" }}>Header 2</th>
           </tr>
@@ -390,15 +390,15 @@ export function ReactFragmentsDemo() {
               // HTML invalid: div wrapping td cells inside tr row
               <td key="broken" colSpan="2" style={{ padding: 0, border: "none" }}>
                 <div className="broken-wrapper-div" style={{ display: "flex", gap: "10px", width: "100%" }}>
-                  <div style={{ flex: 1, padding: "8px", border: "1px solid var(--border-color)", backgroundColor: "#ffebee" }}>Broken Cell A (div wrapper)</div>
-                  <div style={{ flex: 1, padding: "8px", border: "1px solid var(--border-color)", backgroundColor: "#ffebee" }}>Broken Cell B (div wrapper)</div>
+                  <div style={{ flex: 1, padding: "8px", border: "1px solid var(--border-color)", backgroundColor: "var(--bad-bg)" }}>Broken Cell A (div wrapper)</div>
+                  <div style={{ flex: 1, padding: "8px", border: "1px solid var(--border-color)", backgroundColor: "var(--bad-bg)" }}>Broken Cell B (div wrapper)</div>
                 </div>
               </td>
             ) : (
               // HTML valid: Fragment grouping td cells without wrapper nodes
               <React.Fragment>
-                <td style={{ padding: "8px", border: "1px solid var(--border-color)", backgroundColor: "#e8f5e9" }}>Valid Cell A</td>
-                <td style={{ padding: "8px", border: "1px solid var(--border-color)", backgroundColor: "#e8f5e9" }}>Valid Cell B</td>
+                <td style={{ padding: "8px", border: "1px solid var(--border-color)", backgroundColor: "var(--ok-bg)" }}>Valid Cell A</td>
+                <td style={{ padding: "8px", border: "1px solid var(--border-color)", backgroundColor: "var(--ok-bg)" }}>Valid Cell B</td>
               </React.Fragment>
             )}
           </tr>
@@ -430,7 +430,7 @@ export function JsxRuntimeRafceDemo() {
             }}
             onClick={() => setActiveTab(tab)}
           >
-            {tab === "runtime" ? "⚙️ How JSX Compiles" : tab === "jsinjsx" ? "🔀 JSX in .js / JS in .jsx" : "⚡ RAFCE Snippet"}
+            {tab === "runtime" ? "How JSX Compiles" : tab === "jsinjsx" ? "JSX in .js / JS in .jsx" : "RAFCE Snippet"}
           </button>
         ))}
       </div>
@@ -444,8 +444,8 @@ export function JsxRuntimeRafceDemo() {
           </p>
           <div style={{ display: "flex", gap: "10px" }}>
             <div style={{ flex: 1 }}>
-              <strong style={{ fontSize: "12px" }}>📝 What you write (JSX):</strong>
-              <pre style={{ backgroundColor: "rgba(0,0,0,0.04)", padding: "10px", borderRadius: "6px", fontSize: "11px", marginTop: "6px" }}>{`// In your .jsx file:
+              <strong style={{ fontSize: "12px" }}>What you write (JSX):</strong>
+              <pre style={{ backgroundColor: "var(--tint)", padding: "10px", borderRadius: "6px", fontSize: "11px", marginTop: "6px" }}>{`// In your .jsx file:
 const MyBtn = () => (
   <button className="btn" onClick={click}>
     Hello!
@@ -453,7 +453,7 @@ const MyBtn = () => (
 );`}</pre>
             </div>
             <div style={{ flex: 1 }}>
-              <strong style={{ fontSize: "12px" }}>🖥️ What the browser runs (compiled JS):</strong>
+              <strong style={{ fontSize: "12px" }}>What the browser runs (compiled JS):</strong>
               <pre style={{ backgroundColor: "#1e1e1e", color: "#d4d4d4", padding: "10px", borderRadius: "6px", fontSize: "11px", marginTop: "6px" }}>{`// After Vite's ESBuild compiles it:
 const MyBtn = () => (
   React.createElement("button",
@@ -463,8 +463,8 @@ const MyBtn = () => (
 );`}</pre>
             </div>
           </div>
-          <div style={{ marginTop: "10px", backgroundColor: "rgba(99,102,241,0.08)", border: "1px solid #6366f1", padding: "10px", borderRadius: "6px", fontSize: "12px" }}>
-            <strong>🔑 Key facts:</strong>
+          <div style={{ marginTop: "10px", backgroundColor: "var(--info-bg)", border: "1px solid #6366f1", padding: "10px", borderRadius: "6px", fontSize: "12px" }}>
+            <strong>Key facts:</strong>
             <ul style={{ margin: "6px 0 0", paddingLeft: "18px" }}>
               <li>JSX is a <em>syntax extension</em> — not a separate language, just sugar over <code>React.createElement()</code></li>
               <li>Every HTML-like tag in JSX compiles to a function call</li>
@@ -483,8 +483,8 @@ const MyBtn = () => (
             If you write JSX in a <code>.js</code> file, the parser treats it as plain JS and throws a syntax error!
           </p>
           <div style={{ display: "flex", gap: "10px", marginBottom: "12px" }}>
-            <div style={{ flex: 1, backgroundColor: "#ffebee", border: "1px solid #ef5350", padding: "10px", borderRadius: "6px", fontSize: "12px" }}>
-              <strong style={{ color: "#c62828" }}>❌ JSX in a .js file — BREAKS</strong>
+            <div style={{ flex: 1, backgroundColor: "var(--bad-bg)", border: "1px solid var(--bad-solid)", padding: "10px", borderRadius: "6px", fontSize: "12px" }}>
+              <strong style={{ color: "var(--bad)" }}>JSX in a .js file — BREAKS</strong>
               <pre style={{ fontSize: "11px", marginTop: "6px" }}>{`// myComponent.js ← plain JS extension!
 // The parser does NOT apply JSX transformation.
 function MyBtn() {
@@ -493,12 +493,12 @@ function MyBtn() {
     // Parser sees "<" and panics!
   );
 }`}</pre>
-              <p style={{ margin: "6px 0 0", color: "#c62828" }}>
+              <p style={{ margin: "6px 0 0", color: "var(--bad)" }}>
                 Error: <code>Unexpected token &lt;</code>
               </p>
             </div>
-            <div style={{ flex: 1, backgroundColor: "#e8f5e9", border: "1px solid #4caf50", padding: "10px", borderRadius: "6px", fontSize: "12px" }}>
-              <strong style={{ color: "#2e7d32" }}>✅ JSX in a .jsx file — WORKS</strong>
+            <div style={{ flex: 1, backgroundColor: "var(--ok-bg)", border: "1px solid var(--ok-solid)", padding: "10px", borderRadius: "6px", fontSize: "12px" }}>
+              <strong style={{ color: "var(--ok)" }}>JSX in a .jsx file — WORKS</strong>
               <pre style={{ fontSize: "11px", marginTop: "6px" }}>{`// myComponent.jsx ← JSX extension!
 // Vite/Babel applies JSX transform automatically.
 function MyBtn() {
@@ -509,8 +509,8 @@ function MyBtn() {
 }`}</pre>
             </div>
           </div>
-          <div style={{ backgroundColor: "rgba(255,152,0,0.08)", border: "1px solid #ff9800", padding: "10px", borderRadius: "6px", fontSize: "12px" }}>
-            <strong>🔧 How to run JSX in a plain .js file (two options):</strong>
+          <div style={{ backgroundColor: "rgba(255,152,0,0.08)", border: "1px solid var(--warn-solid)", padding: "10px", borderRadius: "6px", fontSize: "12px" }}>
+            <strong>How to run JSX in a plain .js file (two options):</strong>
             <ol style={{ margin: "6px 0 0", paddingLeft: "18px" }}>
               <li><strong>Configure Vite:</strong> Add <code>{"{ extensions: ['.js', '.jsx'] }"}</code> to <code>vite.config.js</code> to tell Vite to parse JSX in .js files too.</li>
               <li><strong>Use React.createElement directly:</strong> Skip JSX entirely. Write <code>React.createElement('button', null, 'Click')</code> in plain .js — it runs anywhere!</li>
@@ -528,13 +528,13 @@ function MyBtn() {
           </p>
           <div style={{ display: "flex", gap: "10px", marginBottom: "12px" }}>
             <div style={{ flex: 1 }}>
-              <strong style={{ fontSize: "12px" }}>⌨️ You type:</strong>
-              <pre style={{ backgroundColor: "rgba(0,0,0,0.04)", padding: "10px", borderRadius: "6px", fontSize: "14px", marginTop: "6px", textAlign: "center" }}>
+              <strong style={{ fontSize: "12px" }}>You type:</strong>
+              <pre style={{ backgroundColor: "var(--tint)", padding: "10px", borderRadius: "6px", fontSize: "14px", marginTop: "6px", textAlign: "center" }}>
                 <strong>rafce</strong> + Tab
               </pre>
             </div>
             <div style={{ flex: 1 }}>
-              <strong style={{ fontSize: "12px" }}>✨ VS Code expands to:</strong>
+              <strong style={{ fontSize: "12px" }}>VS Code expands to:</strong>
               <pre style={{ backgroundColor: "#1e1e1e", color: "#d4d4d4", padding: "10px", borderRadius: "6px", fontSize: "11px", marginTop: "6px" }}>{`import React from 'react'
 
 const MyComponent = () => {
@@ -546,8 +546,8 @@ const MyComponent = () => {
 export default MyComponent`}</pre>
             </div>
           </div>
-          <div style={{ backgroundColor: "rgba(99,102,241,0.08)", border: "1px solid #6366f1", padding: "10px", borderRadius: "6px", fontSize: "12px" }}>
-            <strong>📋 Common VS Code React Snippets:</strong>
+          <div style={{ backgroundColor: "var(--info-bg)", border: "1px solid #6366f1", padding: "10px", borderRadius: "6px", fontSize: "12px" }}>
+            <strong>Common VS Code React Snippets:</strong>
             <table style={{ width: "100%", borderCollapse: "collapse", marginTop: "6px", fontSize: "11px" }}>
               <thead>
                 <tr style={{ borderBottom: "1px solid var(--border-color)" }}>
@@ -566,7 +566,7 @@ export default MyComponent`}</pre>
                   ["useEffect", "useEffect snippet", "useEffect with cleanup stub"],
                 ].map(([snip, meaning, output]) => (
                   <tr key={snip} style={{ borderBottom: "1px solid var(--border-color)" }}>
-                    <td style={{ padding: "4px 8px", fontFamily: "monospace", color: "#6200ee" }}>{snip}</td>
+                    <td style={{ padding: "4px 8px", fontFamily: "monospace", color: "var(--primary-color)" }}>{snip}</td>
                     <td style={{ padding: "4px 8px" }}>{meaning}</td>
                     <td style={{ padding: "4px 8px", color: "var(--text-muted)" }}>{output}</td>
                   </tr>

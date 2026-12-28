@@ -1,18 +1,20 @@
-# ⚛️ React Concepts — Interactive Reference Guide
+# React Concepts — Interactive Reference Guide
 
 A single-page React application that teaches React concepts by **actually using them live**, not just showing code snippets. Every topic in the sidebar has a working, clickable demonstration built directly into the app.
 
-## 🌐 Live Demo
+## Live Demo
 
-🔗 **Live Website:** <https://shahzebfaisal5649.github.io/React-Concepts/>
+**Live Website:** <https://shahzebfaisal5649.github.io/React-Concepts/>
 
-🔗 **GitHub Repository:** <https://github.com/ShahzebFaisal5649/React-Concepts>
+**GitHub Repository:** <https://github.com/ShahzebFaisal5649/React-Concepts>
 
 ---
 
-## 🚀 Features
+## Features
 
-* 26+ React concepts explained with live demonstrations
+* 3D render lab (three.js): change state on a component tree and see what re-renders, with React.memo and context
+* Progress tracking, self-test quiz, copy buttons on code, previous and next links, mobile topic drawer
+* 79 React topics explained with live demonstrations
 * Interactive examples instead of static code snippets
 * React Router protected and public routes
 * Context API for global state management
@@ -26,7 +28,7 @@ A single-page React application that teaches React concepts by **actually using 
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ```bash
 # Clone repository
@@ -46,13 +48,13 @@ Open: <http://localhost:5173>
 
 ---
 
-## 🎯 Purpose
+## Purpose
 
 Most React learning resources explain concepts theoretically. This project focuses on **learning by interaction**. Every concept includes a practical demonstration so users can observe React behavior directly inside the application.
 
 Whether you're a beginner learning React or someone revising concepts before interviews, this project serves as an interactive React reference guide.
 
-## 📚 What It Teaches (26 Topics)
+## What It Teaches (26 Topics)
 
 ### Group 1 — React Fundamentals
 
@@ -79,7 +81,7 @@ Whether you're a beginner learning React or someone revising concepts before int
 
 | Topic | What You Will See |
 | --- | --- |
-| Parent ↔ Child Communication | Child input updates parent state label in real-time |
+| Parent Child Communication | Child input updates parent state label in real-time |
 | What is State? | Lightbulb switch toggles `true/false`, room changes instantly |
 | What is Props? | Slider sends size prop to child, child text resizes live |
 
@@ -140,7 +142,7 @@ Whether you're a beginner learning React or someone revising concepts before int
 
 ---
 
-## 🗂️ Project Structure
+## Project Structure
 
 ```text
 src/
@@ -150,7 +152,7 @@ src/
 │   ├── ThemeContext.jsx         # Global dark/light theme (stored in cookies)
 │   └── UserContext.jsx          # Mock user fetched from jsonplaceholder API
 ├── hooks/
-│   └── useLocalStorage.js       # Custom hook: syncs state ↔ localStorage
+│   └── useLocalStorage.js       # Custom hook: syncs state localStorage
 ├── utils/
 │   └── cookies.js               # setCookie / getCookie / deleteCookie helpers
 ├── services/
@@ -179,7 +181,7 @@ src/
 
 ---
 
-## 🔑 Key Concepts Demonstrated Live In the App Itself
+## Key Concepts Demonstrated Live In the App Itself
 
 | Concept | Where to See It |
 | --- | --- |
@@ -199,7 +201,7 @@ src/
 
 ---
 
-## 🧪 Manual Verification Checklist
+## Manual Verification Checklist
 
 Open the app and work through these checks:
 
@@ -219,7 +221,7 @@ Open the app and work through these checks:
 
 ---
 
-## 📦 Dependencies
+## Dependencies
 
 | Package | Version | Purpose |
 | --- | --- | --- |
@@ -232,7 +234,7 @@ Open the app and work through these checks:
 
 ---
 
-## 💡 Code Style Notes
+## Code Style Notes
 
 This codebase is intentionally written in **student style**:
 
@@ -244,7 +246,7 @@ This codebase is intentionally written in **student style**:
 
 ---
 
-## 🌐 External APIs Used
+## External APIs Used
 
 * **[JSONPlaceholder](https://jsonplaceholder.typicode.com)** — Free fake REST API for demos. No API key required.
   * `GET /users/1` — Loads mock user profile into `UserContext`

@@ -11,12 +11,12 @@ export function ReactTestingLibraryDemo() {
     setRunning(true);
     setTestOutput([]);
     const steps = [
-      "⚡ RTL: render(<Counter />) inside isolated Virtual JSDOM...",
-      "🔍 RTL: Searching document body for label 'Count: 0'...",
-      "🎯 RTL: Found element: <button>Count: 0</button> ✅",
-      "🖱️ RTL: fireEvent.click(button) triggered successfully...",
-      "🔍 RTL: Searching body for updated label 'Count: 1'...",
-      "🎉 RTL: Assertion expect(button.textContent).toBe('Count: 1') PASSED! ✅"
+      "RTL: render(<Counter />) inside isolated Virtual JSDOM...",
+      "RTL: Searching document body for label 'Count: 0'...",
+      "RTL: Found element: <button>Count: 0</button> ",
+      "RTL: fireEvent.click(button) triggered successfully...",
+      "RTL: Searching body for updated label 'Count: 1'...",
+      "RTL: Assertion expect(button.textContent).toBe('Count: 1') PASSED! "
     ];
 
     steps.forEach((step, index) => {
@@ -34,10 +34,10 @@ export function ReactTestingLibraryDemo() {
       <p>Simulate running React Testing Library asserts against a simple counter page:</p>
       
       <button className="demo-btn" onClick={runTest} disabled={running}>
-        {running ? "Testing..." : "🟢 Run RTL Test Suite"}
+        {running ? "Testing..." : "Run RTL Test Suite"}
       </button>
 
-      <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "#1e1e1e", color: "#66bb6a", borderRadius: "6px", fontFamily: "monospace", fontSize: "11px", minHeight: "130px" }}>
+      <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "#1e1e1e", color: "var(--ok-solid)", borderRadius: "6px", fontFamily: "monospace", fontSize: "11px", minHeight: "130px" }}>
         <strong>RTL CLI Console:</strong>
         <div style={{ marginTop: "6px" }}>
           {testOutput.map((log, i) => <div key={i}>{log}</div>)}
@@ -84,7 +84,7 @@ export function JestDemo() {
       <p>Simulate running a Jest test runner to verify mathematical utility functions:</p>
       
       <button className="demo-btn" onClick={triggerJest} disabled={running}>
-        {running ? "Running..." : "🚀 Run Jest Test Runner"}
+        {running ? "Running..." : "Run Jest Test Runner"}
       </button>
 
       <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "#1e1e1e", color: "#e0e0e0", borderRadius: "6px", fontFamily: "monospace", fontSize: "11px", minHeight: "140px" }}>
@@ -93,7 +93,7 @@ export function JestDemo() {
           {testLog.map((log, i) => {
             const isPass = log.includes("PASS") || log.includes("✓");
             return (
-              <div key={i} style={{ color: isPass ? "#66bb6a" : "#e0e0e0" }}>
+              <div key={i} style={{ color: isPass ? "var(--ok-solid)" : "#e0e0e0" }}>
                 {log}
               </div>
             );
@@ -116,11 +116,11 @@ export function UnitTestingDemo() {
     setTesting(true);
     setRunLogs([]);
     const assertionSteps = [
-      "🛠️ Render badge component independently with props: theme='green' text='Status'",
-      "🔍 Search document body for cell containing text: 'Status'",
-      "Assert: Element exists? YES ✅",
-      "Assert: CSS background-color matches theme props? YES (rgba(102,187,106)) ✅",
-      "🎉 Component Unit Test PASSED successfully!"
+      "Render badge component independently with props: theme='green' text='Status'",
+      "Search document body for cell containing text: 'Status'",
+      "Assert: Element exists? YES ",
+      "Assert: CSS background-color matches theme props? YES (rgba(102,187,106)) ",
+      "Component Unit Test PASSED successfully!"
     ];
 
     assertionSteps.forEach((step, index) => {
@@ -138,7 +138,7 @@ export function UnitTestingDemo() {
       <p>Unit testing tests isolated components without parent or global stores context dependencies:</p>
       
       <button className="demo-btn" onClick={runUnitTest} disabled={testing}>
-        {testing ? "Testing..." : "🧪 Run Unit Test"}
+        {testing ? "Testing..." : "Run Unit Test"}
       </button>
 
       <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "#1e1e1e", color: "#29b6f6", borderRadius: "6px", fontFamily: "monospace", fontSize: "11px", minHeight: "110px" }}>
@@ -147,7 +147,7 @@ export function UnitTestingDemo() {
           {runLogs.map((log, i) => {
             const isSuccess = log.includes("PASSED") || log.includes("YES");
             return (
-              <div key={i} style={{ color: isSuccess ? "#66bb6a" : "#29b6f6" }}>
+              <div key={i} style={{ color: isSuccess ? "var(--ok-solid)" : "#29b6f6" }}>
                 {log}
               </div>
             );
@@ -170,13 +170,13 @@ export function IntegrationTestingDemo() {
     setRunning(true);
     setLogs([]);
     const steps = [
-      "🛠️ Render parent dashboard shell component containing inputs & list cards...",
-      "⌨️ Simulate user typing 'Study Testing' inside note input box...",
-      "🖱️ Simulate user clicking 'Submit Note' button...",
-      "🔄 Check that child list updates with the new item...",
-      "🔍 Search note list display for 'Study Testing' label...",
-      "Assert: Note item correctly visible in child card view? YES ✅",
-      "🎉 Component Integration workflow PASSED!"
+      "Render parent dashboard shell component containing inputs & list cards...",
+      "Simulate user typing 'Study Testing' inside note input box...",
+      "Simulate user clicking 'Submit Note' button...",
+      "Check that child list updates with the new item...",
+      "Search note list display for 'Study Testing' label...",
+      "Assert: Note item correctly visible in child card view? YES ",
+      "Component Integration workflow PASSED!"
     ];
 
     steps.forEach((step, index) => {
@@ -194,7 +194,7 @@ export function IntegrationTestingDemo() {
       <p>Integration testing checks that multiple connected sub-systems work together successfully:</p>
       
       <button className="demo-btn" onClick={runIntegrationTest} disabled={running}>
-        {running ? "Testing..." : "🛠️ Run Integration Workflow Test"}
+        {running ? "Testing..." : "Run Integration Workflow Test"}
       </button>
 
       <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "#1e1e1e", color: "#ab47bc", borderRadius: "6px", fontFamily: "monospace", fontSize: "11px", minHeight: "140px" }}>
@@ -203,7 +203,7 @@ export function IntegrationTestingDemo() {
           {logs.map((log, i) => {
             const isSuccess = log.includes("PASSED") || log.includes("YES");
             return (
-              <div key={i} style={{ color: isSuccess ? "#66bb6a" : "#ab47bc" }}>
+              <div key={i} style={{ color: isSuccess ? "var(--ok-solid)" : "#ab47bc" }}>
                 {log}
               </div>
             );

@@ -56,7 +56,7 @@ export function NotesPage() {
 
   return (
     <div className="notes-page-container">
-      <h2>📝 My Notes (Private Route Area)</h2>
+      <h2>My Notes (Private Route Area)</h2>
       <p className="notes-desc">
         Welcome to your private study notebook! Here you can save reminders about each React concept. 
         These notes are saved inside your browser's <code>localStorage</code>, so they will survive browser refreshes.
@@ -91,7 +91,7 @@ export function NotesPage() {
         </div>
 
         <button type="submit" className="add-note-btn">
-          ➕ Save Study Note
+          Save Study Note
         </button>
       </form>
 
@@ -101,7 +101,6 @@ export function NotesPage() {
         
         {notes.length === 0 ? (
           <div className="no-notes-card">
-            <span className="empty-icon">📂</span>
             <p>No study notes saved yet. Write your first note above!</p>
           </div>
         ) : (
@@ -117,7 +116,7 @@ export function NotesPage() {
                   className="delete-note-btn" 
                   onClick={() => handleDeleteNote(note.id)}
                 >
-                  🗑️ Delete Note
+                  Delete Note
                 </button>
               </div>
             ))}

@@ -6,19 +6,19 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 function ChildLifecycleComponent({ propVal, onLog }) {
   // Mount / Unmount hook:
   useEffect(() => {
-    onLog("👶 Child Lifecycle Component: Mounted!");
+    onLog("Child Lifecycle Component: Mounted!");
     return () => {
-      onLog("🪦 Child Lifecycle Component: Unmounted (Cleaned up)!");
+      onLog("Child Lifecycle Component: Unmounted (Cleaned up)!");
     };
   }, []); // Empty array = mount/unmount only
 
   // Update hook:
   useEffect(() => {
-    onLog(`🔄 Child Lifecycle Component: Prop updated to "${propVal}"`);
+    onLog(`Child Lifecycle Component: Prop updated to "${propVal}"`);
   }, [propVal]); // Runs when propVal updates
 
   return (
-    <div style={{ padding: "12px", border: "1px dashed var(--border-color)", borderRadius: "8px", backgroundColor: "rgba(0,0,0,0.02)", marginTop: "10px" }}>
+    <div style={{ padding: "12px", border: "1px dashed var(--border-color)", borderRadius: "8px", backgroundColor: "var(--tint)", marginTop: "10px" }}>
       <h5>Child Element Box</h5>
       <p>Prop Value received: <strong>"{propVal}"</strong></p>
     </div>
@@ -41,16 +41,16 @@ export function ComponentLifecycleDemo() {
       
       <div className="flex-row" style={{ gap: "10px", marginBottom: "15px" }}>
         <button className="demo-btn" onClick={() => setShowChild(!showChild)}>
-          {showChild ? "🗑️ Unmount Child" : "👶 Mount Child"}
+          {showChild ? "Unmount Child" : "Mount Child"}
         </button>
         <button 
           className="demo-btn" 
           disabled={!showChild}
           onClick={() => setPropText(Date.now().toString())}
         >
-          🔄 Send Prop Update
+          Send Prop Update
         </button>
-        <button className="demo-btn" style={{ backgroundColor: "#ef5350" }} onClick={() => setLogs([])}>🗑️ Clear Logs</button>
+        <button className="demo-btn" style={{ backgroundColor: "var(--bad-solid)" }} onClick={() => setLogs([])}>Clear Logs</button>
       </div>
 
       <div style={{ display: "flex", gap: "15px" }}>
@@ -65,8 +65,8 @@ export function ComponentLifecycleDemo() {
         </div>
 
         <div style={{ flex: 1 }}>
-          <h5>📋 Lifecycle Activity Logs:</h5>
-          <div style={{ padding: "8px", backgroundColor: "rgba(0,0,0,0.05)", borderRadius: "6px", fontFamily: "monospace", fontSize: "11px", minHeight: "100px", maxHeight: "150px", overflowY: "auto" }}>
+          <h5>Lifecycle Activity Logs:</h5>
+          <div style={{ padding: "8px", backgroundColor: "var(--tint)", borderRadius: "6px", fontFamily: "monospace", fontSize: "11px", minHeight: "100px", maxHeight: "150px", overflowY: "auto" }}>
             {logs.length === 0 ? (
               <div style={{ color: "var(--text-muted)" }}>No logs recorded yet. Tweak controls to see events.</div>
             ) : (
@@ -86,7 +86,7 @@ const StandardChildComponent = ({ count }) => {
   const renderCount = useRef(0);
   renderCount.current += 1;
   return (
-    <div style={{ padding: "12px", border: "1px dashed #ef5350", borderRadius: "8px", flex: 1, backgroundColor: "rgba(239, 83, 80, 0.02)" }}>
+    <div style={{ padding: "12px", border: "1px dashed var(--bad-solid)", borderRadius: "8px", flex: 1, backgroundColor: "rgba(239, 83, 80, 0.02)" }}>
       <h5>Normal Child Component</h5>
       <p>Re-renders on every parent change!</p>
       <div style={{ fontSize: "14px", fontWeight: "bold" }}>Renders: {renderCount.current}</div>
@@ -98,7 +98,7 @@ const MemoizedChildComponent = React.memo(({ count }) => {
   const renderCount = useRef(0);
   renderCount.current += 1;
   return (
-    <div style={{ padding: "12px", border: "1px dashed #66bb6a", borderRadius: "8px", flex: 1, backgroundColor: "rgba(102, 187, 106, 0.02)" }}>
+    <div style={{ padding: "12px", border: "1px dashed var(--ok-solid)", borderRadius: "8px", flex: 1, backgroundColor: "rgba(102, 187, 106, 0.02)" }}>
       <h5>Memoized Child Component</h5>
       <p>Skips re-renders if props are identical!</p>
       <div style={{ fontSize: "14px", fontWeight: "bold" }}>Renders: {renderCount.current}</div>
@@ -118,7 +118,7 @@ export function ReactMemoDemo() {
         <button className="demo-btn" onClick={() => setParentCount(parentCount + 1)}>
           1. Change Parent Count ({parentCount})
         </button>
-        <button className="demo-btn" style={{ backgroundColor: "#66bb6a" }} onClick={() => setChildCount(childCount + 1)}>
+        <button className="demo-btn" style={{ backgroundColor: "var(--ok-solid)" }} onClick={() => setChildCount(childCount + 1)}>
           2. Change Child Prop Count ({childCount})
         </button>
       </div>
