@@ -22,7 +22,7 @@ const account = { name: "Ada Test", email: "ada@example.com", password: "a-long-
 test("every table is created in the react_concepts schema and none in public", async () => {
   const rows = await db.query("select table_schema as s, table_name as t from information_schema.tables where table_schema in ('public','react_concepts')");
   assert.deepEqual(rows.filter((r) => r.s === "public"), []);
-  assert.deepEqual(rows.map((r) => r.t).sort(), ["attempts", "marks", "meta", "notes", "rate_limits", "sessions", "snippets", "users"]);
+  assert.deepEqual(rows.map((r) => r.t).sort(), ["attempts", "marks", "meta", "notes", "rate_limits", "sessions", "snippets", "states", "users"]);
   assert.match(qualify("select * from users u join sessions s on 1=1"), /from react_concepts\.users u join react_concepts\.sessions/);
 });
 
@@ -100,4 +100,33 @@ test("without a database the site still answers and says accounts are unavailabl
   const offline = client("n", null);
   assert.deepEqual((await offline("GET", "/me")).data, { user: null, accounts: false });
   assert.equal((await offline("POST", "/signin", { email: "a@b.co", password: "12345678" })).status, 503);
+});
+
+test("review cards, the study plan and playgrounds are kept per account, with limits", async () => {
+  const lin = client("d"), eve = client("e");
+  await lin("POST", "/signup", { ...account, email: "lin@example.com" });
+  await eve("POST", "/signup", { ...account, email: "eve@example.com" });
+  assert.equal((await lin("PUT", "/states/playground/p1", { value: { name: "Todo", code: "function App() {}" } })).status, 200);
+  assert.equal((await lin("PUT", "/states/plan/main", { value: { perDay: 3 } })).status, 200);
+  assert.equal((await lin("PUT", "/states/plan/other", { value: { perDay: 1 } })).status, 400);
+  assert.equal((await lin("PUT", "/states/secrets/x", { value: {} })).status, 400);
+  assert.equal((await lin("PUT", "/states/review/c1", { value: "text" })).status, 400);
+  assert.equal((await lin("PUT", "/states/review/c1", { value: { a: "x".repeat(700) } })).status, 400);
+  assert.equal((await lin("GET", "/data")).data.playground.p1.name, "Todo");
+  assert.deepEqual((await eve("GET", "/data")).data.playground, {});
+  await eve("DELETE", "/states/playground/p1");
+  assert.equal((await lin("GET", "/data")).data.plan.main.perDay, 3);
+  assert.equal((await lin("GET", "/data")).data.playground.p1.name, "Todo");
+  await lin("DELETE", "/states/playground/p1");
+  assert.deepEqual((await lin("GET", "/data")).data.playground, {});
+  const merged = await lin("POST", "/import", { plan: { main: { perDay: 9 } }, review: { c9: { reps: 1 } } });
+  assert.equal(merged.data.plan.main.perDay, 3);
+  assert.equal(merged.data.review.c9.reps, 1);
+});
+
+test("a second version of the schema is applied to a database that already has the first", async () => {
+  await db.query("drop table react_concepts.states");
+  await db.query("update meta set version=1");
+  await migrate(db);
+  assert.equal((await db.query("select count(*)::int as n from states"))[0].n, 0);
 });

@@ -12,7 +12,7 @@ export function ThemeProvider({ children }) {
   // If no cookie is set, default to "light".
   const [theme, setTheme] = useState(() => {
     const savedTheme = getCookie("app_theme");
-    return savedTheme ? savedTheme : "light";
+    return savedTheme ? savedTheme : "dark";
   });
 
   // useCallback: stable reference for toggleTheme — not recreated on every render

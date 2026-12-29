@@ -5,7 +5,7 @@ import { exercises } from "../data/exercises";
 import { ThemeContext } from "../context/ThemeContext";
 import { NAV } from "./Header";
 
-const pages = [["/", "Home"], ...NAV.slice(1), ["/settings", "Account settings"]];
+const pages = [["/", "Home"], ...NAV.slice(1), ["/sheet", "Revision sheet"], ["/settings", "Account settings"]];
 
 export default function CommandPalette({ open, onClose }) {
   const dialog = useRef(null);

@@ -2,7 +2,7 @@
 import { SCHEMA, SCHEMA_NAME, SCHEMA_VERSION } from "./schema.js";
 
 // Table names are qualified here because a pooled connection cannot rely on a session search_path.
-const TABLES = "meta|users|sessions|rate_limits|marks|notes|attempts|snippets";
+const TABLES = "meta|users|sessions|rate_limits|marks|notes|attempts|snippets|states";
 const TABLE_REF = new RegExp(`\\b(from|join|into|update|references|table if not exists)\\s+(${TABLES})\\b`, "gi");
 export const qualify = (sql) => sql.replace(TABLE_REF, `$1 ${SCHEMA_NAME}.$2`);
 

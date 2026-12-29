@@ -20,7 +20,8 @@ export default function Scene3D({ load, data, onEvent, fallback, className = "",
           view.current = create(host.current, (event) => latest.current.onEvent?.(event));
           view.current.update?.(latest.current.data);
           if (control) control.current = view.current;
-          setStatus("ready");
+          // The picture is revealed once its lighting has arrived.
+          Promise.resolve(view.current.ready).then(() => { if (!cancelled) setStatus("ready"); }, () => { if (!cancelled) setStatus("failed"); });
         })
         .catch((e) => { console.warn("3D view unavailable:", e.message); if (!cancelled) setStatus("failed"); });
     }, { rootMargin: "200px" });

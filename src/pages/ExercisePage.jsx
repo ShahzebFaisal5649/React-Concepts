@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { exercises } from "../data/exercises";
 import { saveCode, setMark, useLearner } from "../store/learner";
 import { toast } from "../store/toast";
+import CodeEditor from "../components/CodeEditor";
 
 const SANDBOX = `${import.meta.env.BASE_URL}sandbox.html`;
 
@@ -83,26 +84,7 @@ function Workbench({ exercise }) {
     if (ready) execute(exercise.checks);
     else { pending.current = true; setRunning(true); }
   };
-  const onKey = (e) => {
-    const area = e.target;
-    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) { e.preventDefault(); check(); return; }
-    if (e.key === "Escape") { area.blur(); return; }
-    if (e.key === "Tab" && !e.shiftKey) {
-      e.preventDefault();
-      area.setRangeText("  ", area.selectionStart, area.selectionEnd, "end");
-      setDraft(area.value);
-    }
-    if (e.key === "Enter") {
-      e.preventDefault();
-      const before = area.value.slice(0, area.selectionStart);
-      const line = before.slice(before.lastIndexOf("\n") + 1);
-      const indent = line.match(/^\s*/)[0] + (/[{([>]\s*$/.test(line) && !/\/>\s*$|<\/\w+>\s*$/.test(line) ? "  " : "");
-      area.setRangeText(`\n${indent}`, area.selectionStart, area.selectionEnd, "end");
-      setDraft(area.value);
-    }
-  };
   const passed = results?.filter((r) => r.pass).length ?? 0;
-  const lines = code.split("\n").length;
 
   return (
     <div className="workbench">
@@ -121,14 +103,7 @@ function Workbench({ exercise }) {
           <button className="btn small line" aria-expanded={showSolution} onClick={() => setShowSolution((s) => !s)}>{showSolution ? "Hide solution" : "Solution"}</button>
           <button className="btn small amber" onClick={check} disabled={running}>{running ? "Running" : "Run checks"}</button>
         </div>
-        <div className="code-area">
-          <pre className="gutter" aria-hidden="true">{Array.from({ length: lines }, (_, i) => i + 1).join("\n")}</pre>
-          <textarea
-            value={code} rows={Math.max(lines, 14)} spellCheck="false" autoCapitalize="off" autoCorrect="off" wrap="off"
-            aria-label="Your component code. Press Control and Enter to run. Press Escape to leave the editor."
-            onChange={(e) => setDraft(e.target.value)} onKeyDown={onKey}
-          />
-        </div>
+        <CodeEditor code={code} onChange={setDraft} onRun={check} />
         <p className="hint">Ctrl + Enter runs the checks. Hooks are already in scope, so no imports are needed.</p>
         {showSolution && <pre className="solution"><code>{exercise.solution}</code></pre>}
       </section>

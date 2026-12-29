@@ -15,6 +15,7 @@ export default function LabPage() {
           <li><b>Set state in App.</b> Everything renders. Then press “Memo every child” and do it again.</li>
           <li><b>Tick “new fn prop” on Sidebar</b> with memo still on. An inline function is a new value each time, so memo no longer helps.</li>
           <li><b>Change theme context.</b> Consumers render even behind memo.</li>
+          <li><b>Work through the challenges.</b> Each is ticked off the moment the tree does what it asks.</li>
         </ol>
         <p>Related: <Link to="/topic/react-memo">React.memo</Link>, <Link to="/topic/usecallback-hook">useCallback</Link>, <Link to="/practice/memo-child">the memo exercise</Link>.</p>
       </section>

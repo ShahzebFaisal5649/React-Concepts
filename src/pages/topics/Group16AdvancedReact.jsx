@@ -174,9 +174,9 @@ export function SsrBasicsDemo() {
         <div style={{ flex: 1, border: "1px solid var(--border-color)", padding: "12px", borderRadius: "8px", backgroundColor: "var(--tint)" }}>
           <h5>Client-Side (CSR / Vite default)</h5>
           
-          <div style={{ margin: "10px 0", height: "80px", border: "1px solid #ccc", borderRadius: "4px", display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: csrPhase === "rendered" ? "var(--main-bg)" : "#eee" }}>
+          <div style={{ margin: "10px 0", height: "80px", border: "1px solid var(--border-color)", borderRadius: "4px", display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: csrPhase === "rendered" ? "var(--main-bg)" : "#eee" }}>
             {csrPhase === "start" && "Requesting..."}
-            {csrPhase === "html-loaded" && <span style={{ color: "#777" }}>Blank HTML (loading JS...)</span>}
+            {csrPhase === "html-loaded" && <span style={{ color: "var(--text-muted)" }}>Blank HTML (loading JS...)</span>}
             {csrPhase === "js-loaded" && <span style={{ color: "var(--primary-color)" }}>Rendering Page...</span>}
             {csrPhase === "rendered" && <span style={{ fontWeight: "bold", color: "green" }}>Full visible and interactive!</span>}
             {csrPhase === "idle" && "Click run to test..."}
@@ -190,7 +190,7 @@ export function SsrBasicsDemo() {
         <div style={{ flex: 1, border: "1px solid var(--border-color)", padding: "12px", borderRadius: "8px", backgroundColor: "var(--tint)" }}>
           <h5>Server-Side (SSR / Next.js)</h5>
           
-          <div style={{ margin: "10px 0", height: "80px", border: "1px solid #ccc", borderRadius: "4px", display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: (ssrPhase === "html-loaded" || ssrPhase === "js-loaded" || ssrPhase === "rendered") ? "var(--main-bg)" : "#eee" }}>
+          <div style={{ margin: "10px 0", height: "80px", border: "1px solid var(--border-color)", borderRadius: "4px", display: "flex", alignItems: "center", justifyContent: "center", backgroundColor: (ssrPhase === "html-loaded" || ssrPhase === "js-loaded" || ssrPhase === "rendered") ? "var(--main-bg)" : "#eee" }}>
             {ssrPhase === "start" && "Requesting..."}
             {ssrPhase === "html-loaded" && <span style={{ color: "orange" }}>Visible layout! (Static reading)</span>}
             {ssrPhase === "js-loaded" && <span style={{ color: "orange" }}>Visible layout! (Hydrating...)</span>}

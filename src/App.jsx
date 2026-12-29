@@ -18,10 +18,14 @@ const LabPage = lazy(() => import("./pages/LabPage"));
 const QuizPage = lazy(() => import("./pages/QuizPage"));
 const ProgressPage = lazy(() => import("./pages/ProgressPage"));
 const LibraryPage = lazy(() => import("./pages/LibraryPage"));
+const PlaygroundPage = lazy(() => import("./pages/PlaygroundPage"));
+const ReviewPage = lazy(() => import("./pages/ReviewPage"));
+const PlanPage = lazy(() => import("./pages/PlanPage"));
+const SheetPage = lazy(() => import("./pages/SheetPage"));
 const AuthPage = lazy(() => import("./pages/AuthPage"));
 const SettingsPage = lazy(() => import("./pages/SettingsPage"));
 
-const TITLES = { practice: "Practice", lab: "Render lab", quiz: "Quiz", progress: "Progress", library: "Notes", login: "Sign in", signup: "Create account", settings: "Account" };
+const TITLES = { practice: "Practice", lab: "Render lab", quiz: "Quiz", progress: "Progress", library: "Notes", playground: "Playground", review: "Review", plan: "Study plan", sheet: "Revision sheet", login: "Sign in", signup: "Create account", settings: "Account" };
 
 // The persistent frame: header, the topic sidebar on topic pages, and the Outlet for the page.
 function Layout({ filteredTopics, onTopicSelect, setSearchQuery }) {
@@ -63,7 +67,7 @@ function Layout({ filteredTopics, onTopicSelect, setSearchQuery }) {
         {menuOpen && <button className="scrim" aria-label="Close topic list" onClick={toggleMenu} />}
 
         <main className="main-content" id="content" tabIndex={-1}>
-          <div className="route" key={pathname}>
+          <div className="route" key={section === "playground" ? section : pathname}>
             <Suspense fallback={<div className="page skeleton" aria-busy="true"><span /><span /><span /></div>}>
               <Outlet />
             </Suspense>
@@ -102,6 +106,11 @@ export function App() {
         <Route path="practice" element={<PracticePage />} />
         <Route path="practice/:id" element={<ExercisePage />} />
         <Route path="lab" element={<LabPage />} />
+        <Route path="playground" element={<PlaygroundPage />} />
+        <Route path="playground/:id" element={<PlaygroundPage />} />
+        <Route path="review" element={<ReviewPage />} />
+        <Route path="plan" element={<PlanPage />} />
+        <Route path="sheet" element={<SheetPage />} />
         <Route path="quiz" element={<QuizPage />} />
         <Route path="progress" element={<ProgressPage />} />
         <Route path="library" element={<LibraryPage />} />

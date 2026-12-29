@@ -1,6 +1,15 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { setMark, useLearner } from "../store/learner";
 import { NODES, explain } from "./tree";
 import Scene3D from "../components/Scene3D";
+
+// Goals to reach by arranging memo and props, each checked against the model as you play.
+const CHALLENGES = [
+  ["lab-only-app", "Set state in App and render nothing but App.", (l, n) => l.trigger === "App" && n === 1],
+  ["lab-context-two", "Change the theme context and render only two components.", (l, n) => l.trigger === "context" && n === 2],
+  ["lab-defeat-memo", "Keep memo on Sidebar, yet make it render when App changes.", (l) => l.trigger === "App" && l.memo.has("Sidebar") && l.unstable.has("Sidebar")],
+  ["lab-one-page", "Set state in TopicPage and render one component only.", (l, n) => l.trigger === "TopicPage" && n === 1],
+];
 
 const loadScene = () => import("./scene");
 const start = { trigger: null, memo: new Set(), unstable: new Set(), counts: {}, commit: 0, history: [] };
@@ -11,6 +20,11 @@ export default function RenderLab() {
   const why = useMemo(() => explain(trigger, memo, unstable), [trigger, memo, unstable]);
   const active = useMemo(() => new Set(why.keys()), [why]);
   const data = useMemo(() => ({ active, memo, counts, commit }), [active, memo, counts, commit]);
+
+  const solved = useLearner((s) => s.data.solved);
+  useEffect(() => {
+    for (const [id, , met] of CHALLENGES) if (met(lab, active.size)) setMark("solved", id, true);
+  }, [lab, active]);
 
   // One state change is one commit: count it and remember it.
   const fire = (next) => setLab((l) => {
@@ -35,7 +49,7 @@ export default function RenderLab() {
           label="3D view of the component tree. The list beside it holds the same controls and results."
           fallback={<p>The 3D view needs WebGL. The list of components works the same way.</p>}
         />
-        <p className="lab-hint">Click a block to set state in it. Drag sideways to turn the board. A blue case marks React.memo.</p>
+        <p className="lab-hint">Click a block to set state in it. Drag sideways to look around. A glass cover marks React.memo.</p>
         <div className="lab-controls">
           <p className="lab-result" aria-live="polite">
             {!trigger ? "Pick a component to change its state." : (
@@ -54,6 +68,11 @@ export default function RenderLab() {
           </ol>
         )}
       </div>
+      <div className="lab-side">
+      <section className="panel challenges" aria-label="Challenges">
+        <h2>Challenges <small>{CHALLENGES.filter(([id]) => solved[id]).length} of {CHALLENGES.length} met</small></h2>
+        <ol>{CHALLENGES.map(([id, text]) => <li key={id} className={solved[id] ? "met" : ""}>{text}{solved[id] && <b> Met.</b>}</li>)}</ol>
+      </section>
       <ul className="lab-list">
         {NODES.map((n) => (
           <li key={n.id} style={{ "--depth": n.depth }} className={active.has(n.id) ? "on" : ""}>
@@ -74,6 +93,7 @@ export default function RenderLab() {
           </li>
         ))}
       </ul>
+      </div>
     </div>
   );
 }

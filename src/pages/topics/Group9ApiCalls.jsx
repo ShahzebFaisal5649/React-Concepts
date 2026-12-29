@@ -461,7 +461,7 @@ export function FetchErrorCodesDemo() {
         <button className="demo-btn" style={{ backgroundColor: "var(--bad-solid)" }} onClick={() => testFetch("500")} disabled={loading}>
           500 Server Error
         </button>
-        <button className="demo-btn" style={{ backgroundColor: "#9c27b0" }} onClick={() => testFetch("network-error")} disabled={loading}>
+        <button className="demo-btn" style={{ backgroundColor: "var(--info-solid)" }} onClick={() => testFetch("network-error")} disabled={loading}>
           Network Error (DNS fail)
         </button>
         <button className="demo-btn" style={{ backgroundColor: "var(--neutral-solid)" }} onClick={() => setLog([])} disabled={loading}>
@@ -485,7 +485,7 @@ export function FetchErrorCodesDemo() {
         {log.map((entry, i) => (
           <div key={i} style={{
             marginTop: "4px",
-            color: entry.startsWith("") ? "var(--ok)" : entry.startsWith("") ? "var(--bad)" : entry.startsWith("") ? "#b00020" : entry.startsWith("") ? "#6366f1" : "inherit",
+            color: entry.startsWith("Success") ? "var(--ok)" : /^(HTTP Error|Network Error|Timeout)/.test(entry) ? "var(--bad)" : entry.startsWith("Note") ? "var(--primary-color)" : "inherit",
             whiteSpace: "pre-wrap"
           }}>
             {entry}

@@ -37,11 +37,11 @@ export function ReactTestingLibraryDemo() {
         {running ? "Testing..." : "Run RTL Test Suite"}
       </button>
 
-      <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "#1e1e1e", color: "var(--ok-solid)", borderRadius: "6px", fontFamily: "monospace", fontSize: "11px", minHeight: "130px" }}>
+      <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "var(--code-bg)", color: "var(--ok-solid)", borderRadius: "6px", fontFamily: "monospace", fontSize: "11px", minHeight: "130px" }}>
         <strong>RTL CLI Console:</strong>
         <div style={{ marginTop: "6px" }}>
           {testOutput.map((log, i) => <div key={i}>{log}</div>)}
-          {!running && testOutput.length === 0 && <div style={{ color: "#aaa" }}>Click above to execute test asserts...</div>}
+          {!running && testOutput.length === 0 && <div style={{ color: "#a9c0c2" }}>Click above to execute test asserts...</div>}
         </div>
       </div>
     </div>
@@ -87,7 +87,7 @@ export function JestDemo() {
         {running ? "Running..." : "Run Jest Test Runner"}
       </button>
 
-      <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "#1e1e1e", color: "#e0e0e0", borderRadius: "6px", fontFamily: "monospace", fontSize: "11px", minHeight: "140px" }}>
+      <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "var(--code-bg)", color: "#e0e0e0", borderRadius: "6px", fontFamily: "monospace", fontSize: "11px", minHeight: "140px" }}>
         <strong>Jest test output logs:</strong>
         <div style={{ marginTop: "6px" }}>
           {testLog.map((log, i) => {
@@ -98,7 +98,7 @@ export function JestDemo() {
               </div>
             );
           })}
-          {!running && testLog.length === 0 && <div style={{ color: "#aaa" }}>Click button to boot Jest compiler...</div>}
+          {!running && testLog.length === 0 && <div style={{ color: "#a9c0c2" }}>Click button to boot Jest compiler...</div>}
         </div>
       </div>
     </div>
@@ -141,18 +141,18 @@ export function UnitTestingDemo() {
         {testing ? "Testing..." : "Run Unit Test"}
       </button>
 
-      <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "#1e1e1e", color: "#29b6f6", borderRadius: "6px", fontFamily: "monospace", fontSize: "11px", minHeight: "110px" }}>
+      <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "var(--code-bg)", color: "#9fd6e0", borderRadius: "6px", fontFamily: "monospace", fontSize: "11px", minHeight: "110px" }}>
         <strong>Unit testing output logs:</strong>
         <div style={{ marginTop: "6px" }}>
           {runLogs.map((log, i) => {
             const isSuccess = log.includes("PASSED") || log.includes("YES");
             return (
-              <div key={i} style={{ color: isSuccess ? "var(--ok-solid)" : "#29b6f6" }}>
+              <div key={i} style={{ color: isSuccess ? "var(--ok-solid)" : "#9fd6e0" }}>
                 {log}
               </div>
             );
           })}
-          {!testing && runLogs.length === 0 && <div style={{ color: "#aaa" }}>Click to verify isolated component props renders...</div>}
+          {!testing && runLogs.length === 0 && <div style={{ color: "#a9c0c2" }}>Click to verify isolated component props renders...</div>}
         </div>
       </div>
     </div>
@@ -197,18 +197,18 @@ export function IntegrationTestingDemo() {
         {running ? "Testing..." : "Run Integration Workflow Test"}
       </button>
 
-      <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "#1e1e1e", color: "#ab47bc", borderRadius: "6px", fontFamily: "monospace", fontSize: "11px", minHeight: "140px" }}>
+      <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "var(--code-bg)", color: "#9fd6e0", borderRadius: "6px", fontFamily: "monospace", fontSize: "11px", minHeight: "140px" }}>
         <strong>Integration testing logs:</strong>
         <div style={{ marginTop: "6px" }}>
           {logs.map((log, i) => {
             const isSuccess = log.includes("PASSED") || log.includes("YES");
             return (
-              <div key={i} style={{ color: isSuccess ? "var(--ok-solid)" : "#ab47bc" }}>
+              <div key={i} style={{ color: isSuccess ? "var(--ok-solid)" : "#9fd6e0" }}>
                 {log}
               </div>
             );
           })}
-          {!running && logs.length === 0 && <div style={{ color: "#aaa" }}>Click to test parent-child message data stream integrations...</div>}
+          {!running && logs.length === 0 && <div style={{ color: "#a9c0c2" }}>Click to test parent-child message data stream integrations...</div>}
         </div>
       </div>
     </div>

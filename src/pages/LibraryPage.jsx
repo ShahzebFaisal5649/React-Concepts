@@ -45,6 +45,7 @@ export default function LibraryPage() {
         <button role="tab" aria-selected={tab === "notes"} onClick={() => setTab("notes")}>Notes ({notes.length})</button>
         <button role="tab" aria-selected={tab === "bookmarks"} onClick={() => setTab("bookmarks")}>Bookmarks ({Object.keys(bookmarks).length})</button>
         <input type="search" placeholder="Search" aria-label={`Search ${tab}`} value={query} onChange={(e) => setQuery(e.target.value)} />
+        <Link className="btn small ghost" to="/sheet">Make a revision sheet</Link>
         {tab === "notes" && <button className="btn small ghost" disabled={!notes.length} onClick={() => exportNotes(notes)}>Export as Markdown</button>}
       </div>
 

@@ -950,7 +950,7 @@ const submit = () => console.log(inputRef.current.value);
 <NavLink to="/about" className={({ isActive }) => isActive ? 'highlight' : ''}>
   About Page
 </NavLink>`,
-    howThisAppUsesIt: "We use NavLink in Sidebar.jsx to render sidebar topics. The currently active topic automatically highlights in purple because React Router injects the 'active' class into its style tag.",
+    howThisAppUsesIt: "We use NavLink in Sidebar.jsx to render sidebar topics. The currently active topic is highlighted automatically because React Router injects the 'active' class into its style tag.",
     outcomeToCheck: "Hover and click the example links below. You will notice that NavLink links change color automatically when clicked, while standard Links do not change styling on selection."
   },
   {

@@ -1,31 +1,54 @@
 # React Concepts
 
-Learn React by watching it work: 79 topics with an explanation, code and something to try, exercises that run and check your component in the browser, a 3D render lab, a quiz, notes and progress.
+Learn React by watching it work: 79 topics with an explanation, code and something to try, exercises that run and check your component in the browser, a playground, review cards, a study plan, a 3D render lab, a quiz, notes and progress.
 
-Live: <https://shahzebfaisal5649.github.io/React-Concepts/> (static hosting works signed out; accounts need the serverless deployment below)
+Live: <https://react-concepts-gamma.vercel.app> (also buildable for static hosting, where it works signed out)
+
+![Home page](docs/screenshots/home.jpg)
+
+Full documentation: [docs/React-Concepts-Documentation.pdf](docs/React-Concepts-Documentation.pdf)
 
 ## Features
 
-* Topics with a common mistake, an interview question, bookmarks, "learned" marks and personal notes
-* 13 code exercises run in an isolated frame and checked by clicking and typing in the result
-* Render lab: change state, add `React.memo`, pass new function props and see what re-renders and why
-* Quiz with 50 explained questions by part, plus a "name the topic" mode and score history
-* Progress page with a 3D view of the course, streak and recent activity
-* Search palette (Ctrl+K), light and dark themes, keyboard access
+* **Topics**: 79 of them, each with a common mistake, an interview question, bookmarks, "learned" marks and personal notes
+* **Practice**: 13 code exercises run in an isolated frame and checked by clicking and typing in the result
+* **Playground**: write any component, watch its console, start from a template, save it, delete it, download it as `App.jsx` or send it as a link (the code is compressed into the address and waits for Run)
+* **Review**: spaced-repetition flash cards made from the interview questions of your topics and the quiz questions you missed
+* **Study plan**: choose parts, days and pace; the dates rearrange as you learn, with a calendar (.ics) download
+* **Revision sheet**: chosen parts with mistakes, answers, code and your notes, to print, save as PDF or download as Markdown
+* **Render lab**: change state, add `React.memo`, pass new function props, see what re-renders and why, and work through four challenges
+* **Quiz** with 50 explained questions by part, plus a "name the topic" mode and score history
+* **Progress** as a 3D bookshelf with one book per topic, streak and recent activity
+* Search palette (Ctrl+K), teal and paper themes, keyboard access
 * Optional accounts that keep everything server-side; signed out, it is saved on this device
+
+| Playground | Render lab | Progress |
+| --- | --- | --- |
+| ![Playground](docs/screenshots/playground.jpg) | ![Render lab](docs/screenshots/lab.jpg) | ![Progress](docs/screenshots/progress.jpg) |
 
 ## Running it
 
 ```bash
 npm install
 npm run dev      # site and API on an embedded local database
-npm test         # API tests
+npm test         # API and study logic tests
 npm run build && npm start
 ```
 
 ## Deploying
 
-Vercel serves the built site and `api/index.js`. Set `DATABASE_URL` (or `POSTGRES_URL`) to a Postgres database; all tables are created in the `react_concepts` schema on first request. Without it the site works signed out and says accounts are unavailable.
+Vercel serves the built site and `api/index.js`. Set `DATABASE_URL` (or `POSTGRES_URL`) to a Postgres database; all tables are created in the `react_concepts` schema on first request, and a database from the earlier version gets the new `states` table automatically. Without a database the site works signed out and says accounts are unavailable.
+
+## Limits
+
+* No password reset and no email of any kind.
+* An account holds up to 500 notes, 300 quiz results, 600 review cards and 40 playground snippets (12,000 characters each).
+* Playground and exercise code has no imports: React hooks, `memo`, `forwardRef` and `createPortal` are provided.
+* The 3D views need WebGL; without it each page shows the same information as text. With reduced motion they are still pictures.
+
+## Credits
+
+The wood and cloth textures, studio HDR and desk models (lamp, plant, encyclopedias, magnifying glass) in `public/scene` are CC0 assets from [Poly Haven](https://polyhaven.com): `dark_wood`, `fabric_pattern_07`, `photo_studio_loft_hall`, `desk_lamp_arm_01`, `potted_plant_04`, `book_encyclopedia_set_01`, `magnifying_glass_01`. Textures are reduced in size. Fonts: Bricolage Grotesque, Atkinson Hyperlegible and JetBrains Mono (SIL OFL).
 
 ## What It Teaches (79 topics)
 
@@ -122,12 +145,15 @@ api/            Serverless entry point
 server/         Routes, database access and schema
 src/pages/      Screens and the per-topic examples
 src/components/ Header, sidebar, search palette, topic page
-src/lab/        Render lab (component tree model and 3D scene)
-src/three/      Shared 3D setup, landing and progress scenes
+src/lab/        Render lab (component tree model)
+src/three/      Shared 3D setup, the desk scene and the bookshelf
+src/lib/        Review scheduling, study plan, calendar and link encoding
+public/scene/   3D models, textures and studio lighting
 src/sandbox/    Runs and checks exercise code inside an isolated frame
 src/store/      Sign-in state and saved data
-src/data/       Topics, exercises, questions
-tests/          API tests
+src/data/       Topics, exercises, questions, templates
+tests/          API and study logic tests
+docs/           Documentation and screenshots
 ```
 
 The API examples in the lessons call [JSONPlaceholder](https://jsonplaceholder.typicode.com), a public placeholder REST API.

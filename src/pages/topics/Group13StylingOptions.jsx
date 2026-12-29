@@ -57,11 +57,11 @@ export function TailwindCssDemo() {
           maxWidth: "320px",
           margin: "0 auto"
         }}>
-          <span style={{ fontSize: "11px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1px", color: "#4f46e5" }}>Tailwind Style Card</span>
+          <span style={{ fontSize: "11px", fontWeight: "bold", textTransform: "uppercase", letterSpacing: "1px", color: "#0c5a68" }}>Tailwind Style Card</span>
           <h4 style={{ fontSize: "18px", fontWeight: "bold", margin: "6px 0", color: "#111827" }}>Learning React 19</h4>
           <p style={{ fontSize: "13px", color: "#4b5563", margin: "0 0 15px 0" }}>Build lightning fast web pages using standard React components.</p>
           <button style={{ 
-            backgroundColor: "#4f46e5", 
+            backgroundColor: "#0c5a68", 
             color: "#ffffff", 
             padding: "8px 16px", 
             borderRadius: "8px", 
@@ -120,7 +120,7 @@ export function InlineStylesDemo() {
 
   const computedStyle = {
     padding: `${padding}px`,
-    backgroundColor: `rgba(98, 0, 238, ${bgAlpha / 100})`,
+    backgroundColor: `rgba(12, 90, 104, ${bgAlpha / 100})`,
     color: textColor,
     border: "2px solid",
     borderRadius: "8px",
@@ -173,9 +173,9 @@ export function InlineStylesDemo() {
               onChange={(e) => setTextColor(e.target.value)}
               style={{ width: "100%", padding: "6px", backgroundColor: "var(--main-bg)", color: "var(--text-color)", border: "1px solid var(--border-color)" }}
             >
-              <option value="var(--primary-color)">Purple (#6200ee)</option>
-              <option value="#ff007f">Pink (#ff007f)</option>
-              <option value="var(--ok-solid)">Green (#4caf50)</option>
+              <option value="var(--primary-color)">Accent</option>
+              <option value="var(--info-solid)">Teal</option>
+              <option value="var(--ok-solid)">Green</option>
             </select>
           </div>
         </div>
@@ -190,7 +190,7 @@ export function InlineStylesDemo() {
 {`// Inline style code generated:
 <div style={{
   padding: "${padding}px",
-  backgroundColor: "rgba(98, 0, 238, ${bgAlpha / 100})",
+  backgroundColor: "rgba(12, 90, 104, ${bgAlpha / 100})",
   color: "${textColor}"
 }}>`}
           </pre>

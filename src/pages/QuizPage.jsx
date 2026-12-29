@@ -2,7 +2,8 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { topics } from "../data/topics";
 import { questions } from "../data/questions";
-import { addAttempt, useLearner } from "../store/learner";
+import { addAttempt, saveState, useLearner } from "../store/learner";
+import { questionCardId } from "../lib/cards";
 import { CountUp } from "../components/Reveal";
 
 const shuffle = (list) => {
@@ -45,6 +46,8 @@ function Round({ items, mode, onExit, onAgain }) {
     if (picked !== null) return;
     setPicked(option);
     setRight((r) => [...r, option === item.correct]);
+    // A missed concept question joins the review deck, due now.
+    if (mode !== "topics" && option !== item.correct) saveState("review", questionCardId(item.prompt), { reps: 0, interval: 0, ease: 2.3, due: Date.now() });
   };
   const next = () => {
     if (index === items.length - 1) addAttempt(mode, score, items.length);
@@ -73,6 +76,7 @@ function Round({ items, mode, onExit, onAgain }) {
           <button className="btn" onClick={onAgain}>Another round</button>
           <button className="btn ghost" onClick={onExit}>Choose a different quiz</button>
           <Link className="btn ghost" to="/progress">See progress</Link>
+          {score < items.length && mode !== "topics" && <Link className="btn ghost" to="/review">Review what you missed</Link>}
         </div>
       </div>
     );

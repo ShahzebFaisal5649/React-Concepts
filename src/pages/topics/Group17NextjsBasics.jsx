@@ -230,15 +230,15 @@ export function ApiRoutesDemo() {
         {/* API Output */}
         <div style={{ flex: 1 }}>
           <h5>Serverless Response Console:</h5>
-          <div className="sim-log-box" style={{ fontSize: "11px", backgroundColor: "#1e1e1e", color: "var(--ok-solid)", minHeight: "95px" }}>
-            {loading && <div style={{ color: "#aaa" }}>Awaiting server response...</div>}
+          <div className="sim-log-box" style={{ fontSize: "11px", backgroundColor: "var(--code-bg)", color: "var(--ok-solid)", minHeight: "95px" }}>
+            {loading && <div style={{ color: "#a9c0c2" }}>Awaiting server response...</div>}
             {response && (
               <div>
                 <div>HTTP Status: {response.status} OK</div>
                 <pre style={{ margin: "5px 0 0 0", color: "#e0e0e0" }}>{JSON.stringify(response.body, null, 2)}</pre>
               </div>
             )}
-            {!loading && !response && <div style={{ color: "#aaa" }}>Send request to view response JSON payloads.</div>}
+            {!loading && !response && <div style={{ color: "#a9c0c2" }}>Send request to view response JSON payloads.</div>}
           </div>
         </div>
 
@@ -327,7 +327,7 @@ export function VercelDeploymentDemo() {
         {deploying ? "Deploying..." : "Push to Deploy on Vercel"}
       </button>
 
-      <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "#000", color: "#fff", borderRadius: "6px", fontFamily: "monospace", fontSize: "11px", minHeight: "150px" }}>
+      <div className="sim-log-box" style={{ marginTop: "12px", padding: "8px", backgroundColor: "var(--code-bg)", color: "#fff", borderRadius: "6px", fontFamily: "monospace", fontSize: "11px", minHeight: "150px" }}>
         <strong>Vercel Pipeline Console:</strong>
         <div style={{ marginTop: "6px" }}>
           {pipelineLogs.map((log, i) => {
@@ -338,7 +338,7 @@ export function VercelDeploymentDemo() {
               </div>
             );
           })}
-          {!deploying && pipelineLogs.length === 0 && <div style={{ color: "#888" }}>Awaiting deployment trigger...</div>}
+          {!deploying && pipelineLogs.length === 0 && <div style={{ color: "#a9c0c2" }}>Awaiting deployment trigger...</div>}
         </div>
       </div>
     </div>

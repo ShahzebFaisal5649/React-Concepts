@@ -1,5 +1,5 @@
-import React, { useContext } from "react";
-import { Link, NavLink } from "react-router-dom";
+import React, { useContext, useEffect } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import styled from "styled-components";
 import { UserContext } from "../context/UserContext";
 import { useLearner } from "../store/learner";
@@ -14,10 +14,10 @@ const SidebarContainer = styled.aside`
   border-right: 1px solid var(--border-color);
   display: flex;
   flex-direction: column;
-  height: calc(100dvh - 64px);
+  height: calc(100dvh - var(--head));
   position: fixed;
   left: 0;
-  top: 64px;
+  top: var(--head);
   overflow-y: auto;
   z-index: 100;
 `;
@@ -55,7 +55,7 @@ const StyledTopicItem = styled.li`
 const SidebarLink = styled(NavLink)`
   display: block;
   padding: 10px 12px;
-  border-radius: 3px;
+  border-radius: 8px;
   color: var(--text-color);
   text-decoration: none;
   font-size: 13.5px;
@@ -140,6 +140,16 @@ export const Sidebar = React.memo(function Sidebar({ topics, onTopicSelect }) {
 
   // Read user profile from UserContext (no prop drilling needed!)
   const { user } = useContext(UserContext);
+
+  // Bring the open topic into view inside the list, without moving the page.
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const link = document.querySelector(".sidebar a.active");
+    const box = link?.closest(".sidebar");
+    if (!box) return;
+    const top = link.getBoundingClientRect().top - box.getBoundingClientRect().top;
+    if (top < 0 || top > box.clientHeight - 120) box.scrollTop += top - box.clientHeight / 3;
+  }, [pathname]);
 
   // Group the flat topics array into an object keyed by group name
   const groupedTopics = topics.reduce((groups, topic) => {

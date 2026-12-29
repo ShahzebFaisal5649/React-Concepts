@@ -8,6 +8,8 @@ const COOKIE = "rc_session";
 const SESSION_DAYS = 30;
 const KINDS = ["learned", "bookmark", "solved"];
 const LIMITS = { notes: 500, attempts: 300, marks: 500, snippets: 60 };
+// How many documents of each kind an account may hold, and how large one may be (characters).
+const STATES = { review: { count: 600, size: 600 }, plan: { count: 1, size: 4000 }, playground: { count: 40, size: 14000 } };
 
 class HttpError extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -74,13 +76,15 @@ async function room(q, table, userId, limit, extra = "") {
 }
 
 async function readData(q, userId) {
-  const [marks, notes, attempts, snippets] = await Promise.all([
+  const [marks, notes, attempts, snippets, states] = await Promise.all([
     q("select kind, item_id, created_at from marks where user_id=$1", [userId]),
     q("select id, topic_id, body, created_at, updated_at from notes where user_id=$1", [userId]),
     q("select id, mode, score, total, created_at from attempts where user_id=$1 order by created_at", [userId]),
     q("select exercise_id, code, updated_at from snippets where user_id=$1", [userId]),
+    q("select kind, id, value from states where user_id=$1", [userId]),
   ]);
-  const data = { learned: {}, bookmark: {}, solved: {}, notes: {}, attempts: [], code: {} };
+  const data = { learned: {}, bookmark: {}, solved: {}, notes: {}, attempts: [], code: {}, review: {}, plan: {}, playground: {} };
+  for (const s of states) data[s.kind][s.id] = JSON.parse(s.value);
   for (const m of marks) data[m.kind][m.item_id] = m.created_at;
   for (const n of notes) data.notes[n.id] = { id: n.id, topicId: n.topic_id, body: n.body, createdAt: n.created_at, updatedAt: n.updated_at };
   data.attempts = attempts.map((a) => ({ id: a.id, mode: a.mode, score: a.score, total: a.total, at: a.created_at }));
@@ -101,6 +105,14 @@ const saveSnippet = (q, userId, id, code) => q(
   `insert into snippets (user_id, exercise_id, code) values ($1,$2,$3)
    on conflict (user_id, exercise_id) do update set code=excluded.code, updated_at=now()`,
   [userId, slug(id, "Exercise"), typeof code === "string" && code.length <= 8000 ? code : fail(400, "That code is too long to save.")]);
+const kindOf = (kind) => (Object.hasOwn(STATES, kind) ? kind : fail(400, "That list is not valid."));
+const saveState = (q, userId, kind, id, value) => {
+  if (!value || typeof value !== "object" || Array.isArray(value)) fail(400, "Nothing to save.");
+  const text = JSON.stringify(value);
+  if (text.length > STATES[kind].size) fail(400, "That is too long to save.");
+  return q(`insert into states (user_id, kind, id, value) values ($1,$2,$3,$4)
+   on conflict (user_id, kind, id) do update set value=excluded.value, updated_at=now()`, [userId, kind, slug(id), text]);
+};
 const saveMark = (q, userId, kind, id, at) => q(
   "insert into marks (user_id, kind, item_id, created_at) values ($1,$2,$3,$4) on conflict (user_id, kind, item_id) do nothing",
   [userId, kind, slug(id), when(at)]);
@@ -209,6 +221,22 @@ const routes = [
     return { ok: true };
   }],
 
+  ["PUT", "/states/:kind/:id", async ({ db, me, params, body }) => {
+    const kind = kindOf(params.kind);
+    const [found] = await db.query("select 1 as x from states where user_id=$1 and kind=$2 and id=$3", [me.id, kind, params.id]);
+    if (!found) {
+      const [row] = await db.query("select count(*)::int as n from states where user_id=$1 and kind=$2", [me.id, kind]);
+      if (row.n >= STATES[kind].count) fail(400, "You have reached the storage limit for this list. Delete some entries first.");
+    }
+    await saveState(db.query, me.id, kind, params.id, body.value);
+    return { ok: true };
+  }],
+
+  ["DELETE", "/states/:kind/:id", async ({ db, me, params }) => {
+    await db.query("delete from states where user_id=$1 and kind=$2 and id=$3", [me.id, kindOf(params.kind), params.id]);
+    return { ok: true };
+  }],
+
   // Adds what was saved on this device to the account. Existing account entries win for code.
   ["POST", "/import", async (ctx) => {
     const { db, me, body } = ctx;
@@ -220,6 +248,15 @@ const routes = [
       for (const a of (Array.isArray(body.attempts) ? body.attempts : []).slice(-100)) await saveAttempt(q, me.id, a || {});
       const have = new Set((await q("select exercise_id from snippets where user_id=$1", [me.id])).map((r) => r.exercise_id));
       for (const [id, s] of entries(body.code).slice(0, LIMITS.snippets)) if (!have.has(id)) await saveSnippet(q, me.id, id, s?.code);
+      // What the account already holds wins.
+      const known = new Set((await q("select kind, id from states where user_id=$1", [me.id])).map((r) => `${r.kind}/${r.id}`));
+      for (const [kind, { count }] of Object.entries(STATES)) {
+        let room = count - [...known].filter((k) => k.startsWith(`${kind}/`)).length;
+        for (const [id, value] of entries(body[kind])) {
+          if (room <= 0) break;
+          if (!known.has(`${kind}/${id}`)) { await saveState(q, me.id, kind, id, value); room--; }
+        }
+      }
       return readData(q, me.id);
     });
   }],

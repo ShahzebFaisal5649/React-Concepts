@@ -14,7 +14,7 @@ export function ReactRouterDemo() {
       {/* Mock URL Bar */}
       <div className="mock-browser-bar" style={{ display: "flex", gap: "8px", alignItems: "center", backgroundColor: "var(--tint)", padding: "6px 12px", borderRadius: "6px", fontSize: "12px", fontFamily: "monospace", border: "1px solid var(--border-color)", marginBottom: "12px" }}>
         <span className="dot" style={{ color: "var(--bad-solid)" }}>●</span>
-        <span className="dot" style={{ color: "#ffca28" }}>●</span>
+        <span className="dot" style={{ color: "var(--warn-solid)" }}>●</span>
         <span className="dot" style={{ color: "var(--ok-solid)" }}>●</span>
         <div className="mock-address-input" style={{ flex: 1, backgroundColor: "var(--main-bg)", padding: "4px 8px", borderRadius: "4px", border: "1px solid var(--border-color)" }}>
           https://example.com/<strong>{mockRoute.toLowerCase()}</strong>
@@ -29,7 +29,7 @@ export function ReactRouterDemo() {
       </div>
 
       {/* Simulated Outlet viewport */}
-      <div className="mock-outlet-view" style={{ border: "2px dashed var(--primary-color)", padding: "16px", borderRadius: "8px", backgroundColor: "rgba(98, 0, 238, 0.02)", minHeight: "80px", textAlign: "center" }}>
+      <div className="mock-outlet-view" style={{ border: "2px dashed var(--primary-color)", padding: "16px", borderRadius: "8px", backgroundColor: "var(--primary-glow)", minHeight: "80px", textAlign: "center" }}>
         <span style={{ fontSize: "11px", color: "var(--text-muted)", display: "block", marginBottom: "6px" }}>MOCK OUTLET VIEWPORT</span>
         {mockRoute === "Home" && <div><h3>Welcome to Home Screen</h3><p>This is public content.</p></div>}
         {mockRoute === "Settings" && <div><h3>Configure Settings</h3><p>Manage system options.</p></div>}
@@ -187,7 +187,7 @@ export function PrivateRouteTimingDemo() {
       </p>
 
       {/* Key answer box */}
-      <div style={{ backgroundColor: "var(--info-bg)", border: "1px solid #6366f1", borderRadius: "8px", padding: "12px", marginBottom: "16px", fontSize: "13px" }}>
+      <div style={{ backgroundColor: "var(--info-bg)", border: "1px solid var(--info-solid)", borderRadius: "8px", padding: "12px", marginBottom: "16px", fontSize: "13px" }}>
         <strong>The Answer: No, the private page is NOT shown.</strong>
         <ul style={{ margin: "8px 0 0", paddingLeft: "18px" }}>
           <li>During auth check → show a <strong>loading/skeleton screen</strong> (not the private content)</li>

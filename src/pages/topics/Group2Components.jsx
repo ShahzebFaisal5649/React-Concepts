@@ -95,7 +95,7 @@ export function StatelessStatefulDemo() {
 // ==========================================
 // Styled component button definition:
 const CustomStyledButton = styled.button`
-  background: #b4235a;
+  background: #a4521a;
   color: white;
   border: none;
   padding: 12px 24px;
@@ -146,7 +146,7 @@ export function JsxJsSyntaxDemo() {
     "button",
     {
       className: "demo-btn",
-      style: { backgroundColor: "#ff5722", color: "#fff" },
+      style: { backgroundColor: "#a4521a", color: "#fff" },
       onClick: () => setJsCount(jsCount + 1)
     },
     `Raw JS Button Count: ${jsCount}`
@@ -192,7 +192,7 @@ export function JsxJsDifferenceDemo() {
         </div>
         <div style={{ flex: 1 }}>
           <h5>What Browser Runs (Compiled JS)</h5>
-          <pre className="code-block" style={{ fontSize: "11px", backgroundColor: "#1e1e1e" }}>
+          <pre className="code-block" style={{ fontSize: "11px", backgroundColor: "var(--code-bg)" }}>
 {`React.createElement("div", { className: "card" },
   React.createElement("h2", null, "Welcome"),
   React.createElement("button", { onClick: click }, "Ok")
@@ -320,8 +320,8 @@ export function ListsKeysDemo() {
       {/* Visual Warning Banner — visible in the page, not just the console */}
       {useIndexAsKey && (
         <div style={{
-          backgroundColor: "#fff3cd",
-          border: "2px solid #f0ad4e",
+          backgroundColor: "var(--warn-bg)",
+          border: "2px solid var(--warn-solid)",
           borderRadius: "6px",
           padding: "10px 14px",
           marginBottom: "12px",
@@ -456,7 +456,7 @@ const MyBtn = () => (
             </div>
             <div style={{ flex: 1 }}>
               <strong style={{ fontSize: "12px" }}>What the browser runs (compiled JS):</strong>
-              <pre style={{ backgroundColor: "#1e1e1e", color: "#d4d4d4", padding: "10px", borderRadius: "6px", fontSize: "11px", marginTop: "6px" }}>{`// After Vite's ESBuild compiles it:
+              <pre style={{ backgroundColor: "var(--code-bg)", color: "var(--code-text)", padding: "10px", borderRadius: "6px", fontSize: "11px", marginTop: "6px" }}>{`// After Vite's ESBuild compiles it:
 const MyBtn = () => (
   React.createElement("button",
     { className: "btn", onClick: click },
@@ -465,7 +465,7 @@ const MyBtn = () => (
 );`}</pre>
             </div>
           </div>
-          <div style={{ marginTop: "10px", backgroundColor: "var(--info-bg)", border: "1px solid #6366f1", padding: "10px", borderRadius: "6px", fontSize: "12px" }}>
+          <div style={{ marginTop: "10px", backgroundColor: "var(--info-bg)", border: "1px solid var(--info-solid)", padding: "10px", borderRadius: "6px", fontSize: "12px" }}>
             <strong>Key facts:</strong>
             <ul style={{ margin: "6px 0 0", paddingLeft: "18px" }}>
               <li>JSX is a <em>syntax extension</em> — not a separate language, just sugar over <code>React.createElement()</code></li>
@@ -537,7 +537,7 @@ function MyBtn() {
             </div>
             <div style={{ flex: 1 }}>
               <strong style={{ fontSize: "12px" }}>VS Code expands to:</strong>
-              <pre style={{ backgroundColor: "#1e1e1e", color: "#d4d4d4", padding: "10px", borderRadius: "6px", fontSize: "11px", marginTop: "6px" }}>{`import React from 'react'
+              <pre style={{ backgroundColor: "var(--code-bg)", color: "var(--code-text)", padding: "10px", borderRadius: "6px", fontSize: "11px", marginTop: "6px" }}>{`import React from 'react'
 
 const MyComponent = () => {
   return (
@@ -548,7 +548,7 @@ const MyComponent = () => {
 export default MyComponent`}</pre>
             </div>
           </div>
-          <div style={{ backgroundColor: "var(--info-bg)", border: "1px solid #6366f1", padding: "10px", borderRadius: "6px", fontSize: "12px" }}>
+          <div style={{ backgroundColor: "var(--info-bg)", border: "1px solid var(--info-solid)", padding: "10px", borderRadius: "6px", fontSize: "12px" }}>
             <strong>Common VS Code React Snippets:</strong>
             <table style={{ width: "100%", borderCollapse: "collapse", marginTop: "6px", fontSize: "11px" }}>
               <thead>

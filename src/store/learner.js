@@ -6,9 +6,9 @@ import { api, UNAVAILABLE } from "./api";
 import { toast } from "./toast";
 
 const KEY = "rc_data_v1";
-const empty = () => ({ learned: {}, bookmark: {}, solved: {}, notes: {}, attempts: [], code: {} });
+const empty = () => ({ learned: {}, bookmark: {}, solved: {}, notes: {}, attempts: [], code: {}, review: {}, plan: {}, playground: {} });
 const parse = (key) => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
-const uid = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+export const uid = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
 // Reads device data, bringing across what earlier versions of this site saved.
 function loadDevice() {
@@ -24,7 +24,7 @@ function loadDevice() {
   }
   return data;
 }
-const isEmpty = (d) => !d.attempts.length && ["learned", "bookmark", "solved", "notes", "code"].every((k) => !Object.keys(d[k]).length);
+const isEmpty = (d) => !d.attempts.length && ["learned", "bookmark", "solved", "notes", "code", "review", "plan", "playground"].every((k) => !Object.keys(d[k]).length);
 
 let state = { loading: true, user: null, accounts: true, data: loadDevice() };
 const listeners = new Set();
@@ -133,10 +133,18 @@ export function saveCode(id, code) {
   commit((d) => ({ code: { ...d.code, [id]: { code, updatedAt: new Date().toISOString() } } }), () => api("PUT", `/snippets/${id}`, { code }));
 }
 
+// Review cards, the study plan and saved playgrounds.
+export function saveState(kind, id, value) {
+  commit((d) => ({ [kind]: { ...d[kind], [id]: value } }), () => api("PUT", `/states/${kind}/${id}`, { value }));
+}
+export function removeState(kind, id) {
+  commit((d) => ({ [kind]: without(d[kind], id) }), () => api("DELETE", `/states/${kind}/${id}`));
+}
+
 // Consecutive days, ending today or yesterday, with something saved.
 export function streakOf(data, today = new Date()) {
   const dayKey = (d) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
-  const stamps = [...Object.values(data.learned), ...Object.values(data.solved), ...Object.values(data.notes).map((n) => n.updatedAt), ...data.attempts.map((a) => a.at)];
+  const stamps = [...Object.values(data.learned), ...Object.values(data.solved), ...Object.values(data.notes).map((n) => n.updatedAt), ...data.attempts.map((a) => a.at), ...Object.values(data.review || {}).map((c) => c.seen).filter(Boolean)];
   const days = new Set(stamps.map((s) => dayKey(new Date(s))));
   const cursor = new Date(today);
   if (!days.has(dayKey(cursor))) cursor.setDate(cursor.getDate() - 1);

@@ -1,5 +1,5 @@
 // Every table lives in the "react_concepts" schema because the database is shared with other apps.
-export const SCHEMA_VERSION = 1;
+export const SCHEMA_VERSION = 2;
 export const SCHEMA_NAME = "react_concepts";
 
 export const SCHEMA = [
@@ -26,4 +26,8 @@ export const SCHEMA = [
   `create table if not exists snippets (
      user_id int not null references users(id) on delete cascade, exercise_id text not null, code text not null,
      updated_at timestamptz not null default now(), primary key (user_id, exercise_id))`,
+  // Review cards, the study plan and saved playgrounds: one small JSON document each.
+  `create table if not exists states (
+     user_id int not null references users(id) on delete cascade, kind text not null check (kind in ('review','plan','playground')),
+     id text not null, value text not null, updated_at timestamptz not null default now(), primary key (user_id, kind, id))`,
 ];

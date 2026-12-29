@@ -19,7 +19,7 @@ export function DashboardLayoutDemo() {
           onClick={() => setActiveSegment("Header")}
           style={{ 
             height: "40px", 
-            backgroundColor: activeSegment === "Header" ? "rgba(98, 0, 238, 0.2)" : "var(--tint)",
+            backgroundColor: activeSegment === "Header" ? "var(--primary-glow)" : "var(--tint)",
             borderBottom: "1px solid var(--border-color)", 
             display: "flex", 
             alignItems: "center", 
@@ -41,7 +41,7 @@ export function DashboardLayoutDemo() {
             onClick={() => setActiveSegment("Sidebar")}
             style={{ 
               width: "80px", 
-              backgroundColor: activeSegment === "Sidebar" ? "rgba(3, 218, 198, 0.2)" : "var(--tint)",
+              backgroundColor: activeSegment === "Sidebar" ? "var(--info-bg)" : "var(--tint)",
               borderRight: "1px solid var(--border-color)", 
               display: "flex", 
               alignItems: "center", 

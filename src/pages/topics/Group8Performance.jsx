@@ -293,7 +293,7 @@ export function PreloadPrefetchPreflightDiffDemo() {
       {/* Summary cards */}
       <p>Summary diagram of preloading, prefetching, and preflights:</p>
       <div className="flex-row" style={{ gap: "10px", marginBottom: "16px" }}>
-        <div style={{ flex: 1, border: "2px solid var(--primary-color)", padding: "10px", borderRadius: "6px", backgroundColor: "rgba(98, 0, 238, 0.04)" }}>
+        <div style={{ flex: 1, border: "2px solid var(--primary-color)", padding: "10px", borderRadius: "6px", backgroundColor: "var(--primary-glow)" }}>
           <h5 style={{ color: "var(--primary-color)" }}>Preload</h5>
           <ul style={{ paddingLeft: "15px", fontSize: "11.5px", margin: 0 }}>
             <li>Runs on: Current Page</li>
@@ -335,7 +335,7 @@ export function PreloadPrefetchPreflightDiffDemo() {
           className="demo-btn" 
           onClick={startSimulation}
           disabled={simRunning}
-          style={{ backgroundColor: simRunning ? "#9e9e9e" : "var(--ok-solid)" }}
+          style={{ backgroundColor: simRunning ? "var(--neutral-solid)" : "var(--ok-solid)" }}
         >
           {simRunning ? "Running..." : "Start Simulation"}
         </button>

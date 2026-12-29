@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { useMemo, useState } from "react";
 import { topics } from "../data/topics";
 import { exercises } from "../data/exercises";
 import { questions } from "../data/questions";
@@ -9,16 +9,24 @@ import Reveal, { CountUp } from "../components/Reveal";
 import CodeBlock from "../components/CodeBlock";
 
 const loadHero = () => import("../three/heroScene");
-const PHASES = [["render", "Render", "State changed, so React builds a new tree."], ["diff", "Compare", "It walks both trees to find what differs."], ["commit", "Commit", "Only that difference reaches the DOM."]];
+const loadShelf = () => import("../three/shelfScene");
 const groups = [...new Set(topics.map((t) => t.group))];
 const groupName = (g) => g.split("— ")[1] || g;
+const TOOLS = [
+  ["/playground", "Playground", "Write any component, watch its console, save it and send it as a link."],
+  ["/review", "Review cards", "Interview questions and the quiz answers you missed, returning on a schedule."],
+  ["/plan", "Study plan", "Pick parts and days, get a dated plan and add it to your calendar."],
+  ["/sheet", "Revision sheet", "The parts you choose, with mistakes, answers and your notes, ready to print."],
+];
 
 export default function HomePage({ lastTopicId }) {
   const learned = useLearner((s) => s.data.learned);
   const last = topics.find((t) => t.id === lastTopicId) || topics[0];
   const count = Object.keys(learned).length;
-  const [step, setStep] = useState({ phase: "render", tag: "button", total: 8 });
-  const order = ["render", "diff", "commit", "done"];
+  const [step, setStep] = useState({ trigger: "Sidebar", size: 3, total: 10 });
+  const [book, setBook] = useState(null);
+  const navigate = useNavigate();
+  const shelf = useMemo(() => groups.map((g) => ({ name: groupName(g), items: topics.filter((t) => t.group === g).map((t) => ({ id: t.id, title: t.title, done: !!learned[t.id] })) })), [learned]);
 
   return (
     <div className="landing">
@@ -28,29 +36,25 @@ export default function HomePage({ lastTopicId }) {
           <p>{topics.length} topics that explain, show the code and let you try it. Write components in the browser, have them checked, and see exactly what re-renders.</p>
           <div className="actions">
             <Link className="btn amber" to={`/topic/${last.id}`}>{count || lastTopicId !== "reconciliation" ? "Continue reading" : "Start with topic one"}</Link>
-            <Link className="btn line" to="/practice">Write some code</Link>
+            <Link className="btn line" to="/playground">Open the playground</Link>
           </div>
           <p className="hero-note">{count ? <>You have learned <b>{count}</b> of {topics.length}.</> : "No account needed. Sign in only if you want it on every device."}</p>
         </div>
         <figure className="hero-stage">
           <Scene3D
             load={loadHero} onEvent={setStep}
-            label="Three stacked trees showing a previous render, the next render and the real DOM. One changed node is patched into the DOM."
-            fallback={<p>React renders a new tree, compares it with the previous one and patches only the differences into the DOM.</p>}
+            label="A component tree built on a desk: blocks joined by cables. When one changes state, it and its children lift and light up, except the ones under a glass memo cover."
+            fallback={<p>When state changes, React renders that component and its children again, skipping memoised ones whose props are unchanged.</p>}
           />
-          <figcaption>
-            <ol className="phases">
-              {PHASES.map(([id, title, text]) => (
-                <li key={id} className={order.indexOf(step.phase) >= order.indexOf(id) ? "on" : ""}><b>{title}</b><span>{text}</span></li>
-              ))}
-            </ol>
-            <p>Patched <code>&lt;{step.tag}&gt;</code>: 1 of {step.total} nodes. Click a block in the middle layer to change it yourself.</p>
+          <figcaption aria-live="off">
+            <p><code>{step.trigger}</code> changed state: <b>{step.size} of {step.total}</b> components render. Glass covers are <code>React.memo</code>.</p>
+            <p>Click any block to change its state yourself.</p>
           </figcaption>
         </figure>
       </section>
 
       <Reveal as="section" className="band">
-        <dl className="figures">
+        <dl className="figures panel">
           <div><dt>Topics</dt><dd><CountUp value={topics.length} /></dd></div>
           <div><dt>Checked exercises</dt><dd><CountUp value={exercises.length} /></dd></div>
           <div><dt>Quiz questions</dt><dd><CountUp value={questions.length} /></dd></div>
@@ -69,13 +73,23 @@ export default function HomePage({ lastTopicId }) {
           </ul>
           <Link className="text-link" to="/practice">All {exercises.length} exercises</Link>
         </Reveal>
-        <Reveal delay={120} className="code-preview">
+        <Reveal delay={120} className="code-preview panel">
           <CodeBlock code={exercises[1].solution} />
           <ul className="checks">
             {exercises[1].checks.map((c) => <li key={c.label} className="pass">{c.label}</li>)}
           </ul>
         </Reveal>
       </section>
+
+      <Reveal as="section" className="band split">
+        <div>
+          <h2>Practise between reading</h2>
+          <p>Reading a topic is the start. These bring it back until it sticks.</p>
+        </div>
+        <ul className="row-list panel">
+          {TOOLS.map(([to, title, text]) => <li key={to}><Link to={to}><b>{title}</b><span className="wrap">{text}</span></Link></li>)}
+        </ul>
+      </Reveal>
 
       <Reveal as="section" className="band dark-band">
         <div>
@@ -91,9 +105,18 @@ export default function HomePage({ lastTopicId }) {
 
       <section className="band">
         <Reveal>
-          <h2>A path through React</h2>
-          <p>Seventeen parts, from reconciliation to Next.js. Jump in anywhere; your place is remembered.</p>
+          <h2>A shelf you fill</h2>
+          <p>Seventeen parts, {topics.length} topics. Each book turns apricot when you mark its topic learned.</p>
         </Reveal>
+        <div className="shelf">
+          <Scene3D
+            className="shelf-stage" load={loadShelf} data={shelf}
+            onEvent={(e) => (e.type === "open" ? navigate(`/topic/${e.info.id}`) : setBook(e.info || null))}
+            label="A bookshelf with one book per topic. The list of parts below leads to the same topics."
+            fallback={<p>The 3D shelf needs WebGL. Use the list of parts below.</p>}
+          />
+          <p aria-live="polite">{book ? <><b>{book.title}</b> Part {book.group + 1}, {book.name}. Click to open it.</> : "Point at a book to read its title, click to open it."}</p>
+        </div>
         <ol className="path">
           {groups.map((g, i) => {
             const items = topics.filter((t) => t.group === g);
@@ -113,9 +136,9 @@ export default function HomePage({ lastTopicId }) {
       </section>
 
       <footer className="site-foot">
-        <p>React Concepts</p>
+        <p>React Concepts <small>Studio lighting, wood, models and textures: Poly Haven, CC0.</small></p>
         <nav aria-label="Footer">
-          <Link to="/practice">Practice</Link><Link to="/quiz">Quiz</Link><Link to="/progress">Progress</Link><Link to="/library">Notes</Link>
+          <Link to="/practice">Practice</Link><Link to="/playground">Playground</Link><Link to="/sheet">Revision sheet</Link><Link to="/quiz">Quiz</Link><Link to="/progress">Progress</Link><Link to="/library">Notes</Link>
           <a href="https://react.dev/learn" target="_blank" rel="noreferrer">Official React docs</a>
         </nav>
       </footer>

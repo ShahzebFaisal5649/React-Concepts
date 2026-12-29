@@ -76,7 +76,7 @@ export function WhatIsHookDemo() {
           className="demo-btn"
           onClick={triggerViolation}
           disabled={showViolation}
-          style={{ backgroundColor: showViolation ? "#9e9e9e" : "var(--bad-solid)" }}
+          style={{ backgroundColor: showViolation ? "var(--neutral-solid)" : "var(--bad-solid)" }}
         >
           Trigger Hook Rule Violation
         </button>
@@ -297,7 +297,7 @@ export function UseEffectDemo() {
         >
           {timerOn ? "Stop Timer (runs cleanup)" : "Start Timer (registers interval)"}
         </button>
-        <button className="demo-btn" style={{ backgroundColor: "#9e9e9e" }} onClick={() => setSeconds(0)}>
+        <button className="demo-btn" style={{ backgroundColor: "var(--neutral-solid)" }} onClick={() => setSeconds(0)}>
           Reset
         </button>
         <div className="sim-log-box" style={{ padding: "8px 14px", fontFamily: "monospace", fontSize: "14px", fontWeight: "bold", minWidth: "90px", textAlign: "center" }}>
@@ -351,7 +351,7 @@ export function UseEffectDemo() {
       </p>
 
       {/* Simple stale closure concept box */}
-      <div style={{ backgroundColor: "var(--info-bg)", border: "1px solid #6366f1", borderRadius: "6px", padding: "12px", fontSize: "12px", marginBottom: "14px" }}>
+      <div style={{ backgroundColor: "var(--info-bg)", border: "1px solid var(--info-solid)", borderRadius: "6px", padding: "12px", fontSize: "12px", marginBottom: "14px" }}>
         <strong>Easy analogy: The Ice Cream Scoop Problem</strong>
         <p style={{ margin: "6px 0 0" }}>
           Imagine you take a photo of an ice cream scoop. Then someone eats half of it. 
@@ -375,7 +375,7 @@ export function UseEffectDemo() {
           <div className="sim-log-box" style={{ marginTop: "10px", padding: "8px", fontSize: "12px", fontFamily: "monospace", backgroundColor: "#fff8e1" }}>
             {staleMsg}
           </div>
-          <p style={{ fontSize: "11px", color: "#b45309", marginTop: "6px" }}>
+          <p style={{ fontSize: "11px", color: "var(--warn)", marginTop: "6px" }}>
             This interval captured <code>frozenCount = 0</code> at mount. <br />
             No matter how many times you increment, it's stuck!
           </p>
@@ -393,7 +393,7 @@ export function UseEffectDemo() {
           <div className="sim-log-box" style={{ marginTop: "10px", padding: "8px", fontSize: "12px", fontFamily: "monospace", backgroundColor: "var(--ok-bg)" }}>
             Live count is always current: <strong>{liveCount}</strong>
           </div>
-          <p style={{ fontSize: "11px", color: "#166534", marginTop: "6px" }}>
+          <p style={{ fontSize: "11px", color: "var(--ok)", marginTop: "6px" }}>
             This just reads state from React's render cycle directly — always fresh!
           </p>
         </div>
