@@ -4,7 +4,7 @@
     { "source": "/(.*)", "headers": [
       { "key": "X-Content-Type-Options", "value": "nosniff" },
       { "key": "Referrer-Policy", "value": "same-origin" },
-      { "key": "Content-Security-Policy", "value": "frame-ancestors 'self'" }
+      { "key": "Content-Security-Policy", "value": "frame-ancestors 'self' https://my-portfolio-hazel-seven-40.vercel.app" }
     ] },
     { "source": "/assets/(.*)", "headers": [{ "key": "Access-Control-Allow-Origin", "value": "*" }] }
   ]
