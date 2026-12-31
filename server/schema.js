@@ -1,5 +1,5 @@
 // Every table lives in the "react_concepts" schema because the database is shared with other apps.
-export const SCHEMA_VERSION = 2;
+export const SCHEMA_VERSION = 3;
 export const SCHEMA_NAME = "react_concepts";
 
 export const SCHEMA = [
@@ -30,4 +30,6 @@ export const SCHEMA = [
   `create table if not exists states (
      user_id int not null references users(id) on delete cascade, kind text not null check (kind in ('review','plan','playground')),
      id text not null, value text not null, updated_at timestamptz not null default now(), primary key (user_id, kind, id))`,
+  // Version 3: a one-time code that sets a new password, kept only as a hash. Empty for older accounts.
+  `alter table users add column if not exists recovery_hash text`,
 ];

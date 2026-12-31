@@ -130,3 +130,45 @@ test("a second version of the schema is applied to a database that already has t
   await migrate(db);
   assert.equal((await db.query("select count(*)::int as n from states"))[0].n, 0);
 });
+
+test("a recovery code sets a new password once and signs out other devices", async () => {
+  const me = client("r1"), other = client("r2"), away = client("r3");
+  const who = { name: "Reset Test", email: "reset@example.com", password: "first-password" };
+  const made = await me("POST", "/signup", who);
+  const code = made.data.recoveryCode;
+  assert.match(code, /^[A-Z2-9]{4}(-[A-Z2-9]{4}){3}$/);
+  assert.equal(made.data.user.recovery, true);
+  const [row] = await db.query("select recovery_hash from users where email=$1", [who.email]);
+  assert.ok(row.recovery_hash && !row.recovery_hash.includes(code.replaceAll("-", "")));
+  await other("POST", "/signin", who);
+
+  const wrong = await away("POST", "/reset", { email: who.email, code: "AAAA-AAAA-AAAA-AAAA", password: "second-password" });
+  assert.equal(wrong.status, 401);
+  assert.equal((await away("POST", "/reset", { email: "nobody@example.com", code, password: "second-password" })).data.error, wrong.data.error);
+
+  const done = await away("POST", "/reset", { email: "RESET@example.com", code: code.toLowerCase().replaceAll("-", " "), password: "second-password" });
+  assert.equal(done.status, 200);
+  assert.notEqual(done.data.recoveryCode, code);
+  assert.equal((await away("GET", "/me")).data.user.email, who.email);
+  assert.equal((await me("GET", "/me")).data.user, null);
+  assert.equal((await other("GET", "/me")).data.user, null);
+  assert.equal((await me("POST", "/reset", { email: who.email, code, password: "third-password" })).status, 401);
+  assert.equal((await me("POST", "/signin", who)).status, 401);
+  assert.equal((await me("POST", "/signin", { ...who, password: "second-password" })).status, 200);
+
+  assert.equal((await me("POST", "/account/recovery", { password: "nope-nope" })).status, 400);
+  const renewed = (await me("POST", "/account/recovery", { password: "second-password" })).data.recoveryCode;
+  assert.equal((await away("POST", "/reset", { email: who.email, code: done.data.recoveryCode, password: "third-password" })).status, 401);
+  assert.equal((await away("POST", "/reset", { email: who.email, code: renewed, password: "third-password" })).status, 200);
+});
+
+test("an earlier database gains the recovery column and keeps its accounts", async () => {
+  const old = await connectPglite();
+  await migrate(old);
+  await old.query("alter table users drop column recovery_hash");
+  await old.query("insert into users (email, name, password_hash) values ('old@example.com','Old','x')");
+  await old.query("update meta set version=2");
+  await migrate(old);
+  assert.deepEqual(await old.query("select email, recovery_hash from users"), [{ email: "old@example.com", recovery_hash: null }]);
+  await old.close();
+});

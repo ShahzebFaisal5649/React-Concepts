@@ -1,5 +1,5 @@
 // A small router over plain request and response objects, shared by Vercel, local dev and tests.
-import { createHash, randomBytes, scrypt, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, randomInt, scrypt, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 import { getDb } from "./db.js";
 
@@ -68,7 +68,12 @@ async function startSession(q, ctx, userId) {
     [tokenHash(token), userId, SESSION_DAYS]);
   ctx.setCookie(token, SESSION_DAYS * 86400);
 }
-const publicUser = (u) => ({ name: u.name, email: u.email, createdAt: u.created_at });
+const publicUser = (u) => ({ name: u.name, email: u.email, createdAt: u.created_at, recovery: !!u.recovery_hash });
+
+// Recovery codes: 16 characters without look-alikes (about 80 bits), shown once. Spaces, dashes and case do not matter.
+const CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const newRecoveryCode = () => Array.from({ length: 16 }, (_, i) => (i && i % 4 === 0 ? "-" : "") + CODE_ALPHABET[randomInt(CODE_ALPHABET.length)]).join("");
+const codeHash = (code) => tokenHash(String(code || "").slice(0, 64).toUpperCase().replace(/[^A-Z0-9]/g, ""));
 
 async function room(q, table, userId, limit, extra = "") {
   const [row] = await q(`select count(*)::int as n from ${table} where user_id=$1 ${extra}`, [userId]);
@@ -126,12 +131,33 @@ const routes = [
     const name = str(body.name, "Your name", 60, 2);
     const email = emailOf(body.email);
     const hash = await hashPassword(passwordOf(body.password));
+    const recoveryCode = newRecoveryCode();
     return db.tx(async (q) => {
       const [user] = await q(
-        "insert into users (email, name, password_hash) values ($1,$2,$3) on conflict (email) do nothing returning *", [email, name, hash]);
+        "insert into users (email, name, password_hash, recovery_hash) values ($1,$2,$3,$4) on conflict (email) do nothing returning *",
+        [email, name, hash, codeHash(recoveryCode)]);
       if (!user) fail(409, "An account with this email already exists. Sign in instead.");
       await startSession(q, ctx, user.id);
-      return { user: publicUser(user) };
+      return { user: publicUser(user), recoveryCode };
+    });
+  }, { public: true }],
+
+  // A forgotten password: the recovery code stands in for it, once. No email is involved.
+  ["POST", "/reset", async (ctx) => {
+    const { db, body } = ctx;
+    const email = emailOf(body.email);
+    await rateLimit(db, `reset:${ctx.ip}:${email}`, 8, 900);
+    await rateLimit(db, `reset-ip:${ctx.ip}`, 30, 900);
+    const hash = await hashPassword(passwordOf(body.password));
+    const recoveryCode = newRecoveryCode();
+    return db.tx(async (q) => {
+      // One statement checks and replaces the code, so it cannot be used twice.
+      const [user] = await q("update users set password_hash=$1, recovery_hash=$2 where email=$3 and recovery_hash=$4 returning *",
+        [hash, codeHash(recoveryCode), email, codeHash(body.code)]);
+      if (!user) fail(401, "That email and recovery code do not match.");
+      await q("delete from sessions where user_id=$1", [user.id]);
+      await startSession(q, ctx, user.id);
+      return { user: publicUser(user), recoveryCode };
     });
   }, { public: true }],
 
@@ -173,6 +199,15 @@ const routes = [
       await startSession(q, ctx, me.id);
       return { ok: true };
     });
+  }],
+
+  // Replaces the recovery code. Accounts made before codes existed get their first one here.
+  ["POST", "/account/recovery", async ({ db, me, body }) => {
+    await rateLimit(db, `recovery:${me.id}`, 8, 900);
+    if (!(await verifyPassword(String(body.password || "").slice(0, 128), me.password_hash))) fail(400, "Your password is not correct.");
+    const recoveryCode = newRecoveryCode();
+    await db.query("update users set recovery_hash=$1 where id=$2", [codeHash(recoveryCode), me.id]);
+    return { recoveryCode };
   }],
 
   ["DELETE", "/account", async (ctx) => {

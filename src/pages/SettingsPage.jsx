@@ -1,6 +1,7 @@
 import { useContext, useState } from "react";
 import { ThemeContext } from "../context/ThemeContext";
-import { changePassword, deleteAccount, getLearner, signOut, updateName, useLearner } from "../store/learner";
+import RecoveryCode from "../components/RecoveryCode";
+import { changePassword, deleteAccount, getLearner, renewRecoveryCode, signOut, updateName, useLearner } from "../store/learner";
 import { toast } from "../store/toast";
 
 // One form, one request: shows the server's message if it refuses.
@@ -34,6 +35,7 @@ function exportData() {
 
 export default function SettingsPage() {
   const user = useLearner((s) => s.user);
+  const recoveryCode = useLearner((s) => s.recoveryCode);
   const { theme, toggleTheme } = useContext(ThemeContext);
   if (!user) return null;
 
@@ -56,6 +58,14 @@ export default function SettingsPage() {
         <label>Current password<input name="current" type="password" autoComplete="current-password" required /></label>
         <label>New password<input name="password" type="password" autoComplete="new-password" minLength="8" maxLength="128" required /></label>
       </Section>
+      {recoveryCode ? <RecoveryCode code={recoveryCode} /> : (
+        <Section title="Recovery code"
+          note={user.recovery ? "A forgotten password can only be reset with your code. Making a new one cancels the old one." : "You do not have one yet. Without it a forgotten password cannot be reset."}
+          button={user.recovery ? "Make a new code" : "Create a code"}
+          onSubmit={async (f, form) => { await renewRecoveryCode(f.password); form.reset(); }}>
+          <label>Password<input name="password" type="password" autoComplete="current-password" required /></label>
+        </Section>
+      )}
       <Section title="Delete account" note="Removes your account and everything saved in it. This cannot be undone." button="Delete my account" danger
         onSubmit={async (f) => { await deleteAccount(f.password); toast("Your account was deleted."); }}>
         <label>Password<input name="password" type="password" autoComplete="current-password" required /></label>

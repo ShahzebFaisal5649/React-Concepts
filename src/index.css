@@ -394,6 +394,8 @@ code.inline { font-size: .86em; background: var(--tint); border: 1px solid var(-
 .auth-card { display: grid; gap: 14px; padding: 30px; border: 1px solid var(--border-color); border-radius: 16px; background: var(--card-bg); }
 .auth-card label, .settings label { display: grid; gap: 4px; font-size: .86rem; font-weight: 600; }
 .auth-card input, .settings input { font-weight: 400; }
+.recovery-code { font-size: 1.15rem; letter-spacing: .06em; user-select: all; overflow-wrap: anywhere; }
+.settings + .auth-card, .auth-card + .settings { margin-top: 16px; }
 .password { display: flex; gap: 10px; align-items: center; }
 .password input { flex: 1; min-width: 0; }
 .settings { display: grid; gap: 12px; margin-bottom: 16px; justify-items: start; }

@@ -71,7 +71,10 @@ export async function init() {
 
 export async function authenticate(mode, form) {
   try {
-    const { user } = await api("POST", mode === "signup" ? "/signup" : "/signin", form);
+    const path = { signup: "/signup", signin: "/signin", reset: "/reset" }[mode];
+    const { user, recoveryCode } = await api("POST", path, form);
+    // Held in memory only, until the person says they have saved it. Set first, so it shows even if loading fails.
+    if (recoveryCode) set({ recoveryCode });
     await signedIn(user);
     return user;
   } catch (e) {
@@ -80,7 +83,7 @@ export async function authenticate(mode, form) {
   }
 }
 
-const signedOutState = () => { clearDevice(); set({ user: null, data: empty() }); };
+const signedOutState = () => { clearDevice(); set({ user: null, data: empty(), recoveryCode: null }); };
 export async function signOut() {
   try { await api("POST", "/signout"); } catch (e) { toast(e.message, "bad"); return; }
   signedOutState();
@@ -91,6 +94,11 @@ export async function updateName(name) {
   set({ user });
 }
 export const changePassword = (current, password) => api("POST", "/account/password", { current, password });
+export async function renewRecoveryCode(password) {
+  const { recoveryCode } = await api("POST", "/account/recovery", { password });
+  set({ recoveryCode, user: { ...state.user, recovery: true } });
+}
+export const dismissRecoveryCode = () => set({ recoveryCode: null });
 export async function deleteAccount(password) {
   await api("DELETE", "/account", { password });
   signedOutState();

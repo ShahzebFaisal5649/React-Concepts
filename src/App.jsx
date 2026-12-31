@@ -25,7 +25,7 @@ const SheetPage = lazy(() => import("./pages/SheetPage"));
 const AuthPage = lazy(() => import("./pages/AuthPage"));
 const SettingsPage = lazy(() => import("./pages/SettingsPage"));
 
-const TITLES = { practice: "Practice", lab: "Render lab", quiz: "Quiz", progress: "Progress", library: "Notes", playground: "Playground", review: "Review", plan: "Study plan", sheet: "Revision sheet", login: "Sign in", signup: "Create account", settings: "Account" };
+const TITLES = { practice: "Practice", lab: "Render lab", quiz: "Quiz", progress: "Progress", library: "Notes", playground: "Playground", review: "Review", plan: "Study plan", sheet: "Revision sheet", login: "Sign in", reset: "New password", signup: "Create account", settings: "Account" };
 
 // The persistent frame: header, the topic sidebar on topic pages, and the Outlet for the page.
 function Layout({ filteredTopics, onTopicSelect, setSearchQuery }) {
@@ -117,6 +117,7 @@ export function App() {
         <Route path="notes" element={<Navigate to="/library" replace />} />
         <Route path="login" element={<AuthPage mode="signin" />} />
         <Route path="signup" element={<AuthPage mode="signup" />} />
+        <Route path="reset" element={<AuthPage key="reset" mode="reset" />} />
 
         {/* Private route: needs an account */}
         <Route element={<PrivateRoute />}>

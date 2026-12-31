@@ -37,11 +37,11 @@ npm run build && npm start
 
 ## Deploying
 
-Vercel serves the built site and `api/index.js`. Set `DATABASE_URL` (or `POSTGRES_URL`) to a Postgres database; all tables are created in the `react_concepts` schema on first request, and a database from the earlier version gets the new `states` table automatically. Without a database the site works signed out and says accounts are unavailable.
+Vercel serves the built site and `api/index.js`. Set `DATABASE_URL` (or `POSTGRES_URL`) to a Postgres database; all tables are created in the `react_concepts` schema on first request, and a database from an earlier version gets the new `states` table and `users.recovery_hash` column automatically. Without a database the site works signed out and says accounts are unavailable.
 
 ## Limits
 
-* No password reset and no email of any kind.
+* No email of any kind. A forgotten password is reset with the one-time recovery code shown at sign-up; accounts made before codes existed create one on the Account page. Without the code the password cannot be reset.
 * An account holds up to 500 notes, 300 quiz results, 600 review cards and 40 playground snippets (12,000 characters each).
 * Playground and exercise code has no imports: React hooks, `memo`, `forwardRef` and `createPortal` are provided.
 * The 3D views need WebGL; without it each page shows the same information as text. With reduced motion they are still pictures.
